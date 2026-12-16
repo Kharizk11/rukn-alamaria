@@ -239,7 +239,7 @@ body.dark .offbadge{background:#3b1220;color:#fda4af;border-color:#5b2135}
 }
 
 
-/* إصدار 13.1: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
+/* إصدار 13.2: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
 .aprod{grid-template-columns:26px 64px minmax(0,1fr)}
 .aprod.sel{background:var(--chip);border-radius:14px;margin-inline:-8px;padding-inline:8px}
 .aprod-check{width:22px;height:22px;margin-top:6px;flex:none}
@@ -281,7 +281,7 @@ body.dark .offbadge{background:#3b1220;color:#fda4af;border-color:#5b2135}
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
-/* ركن العمارية — إصدار 13.1 — كل شيء داخل التطبيق بعيدًا عن واتساب.
+/* ركن العمارية — إصدار 13.2 — كل شيء داخل التطبيق بعيدًا عن واتساب.
    ============================================================
    ربط Supabase (يا خالد، هنا فقط):
    مشروع Rukn Al Amaria الحي مربوط أدناه بالمفتاح المنشور فقط.
@@ -294,7 +294,7 @@ body.dark .offbadge{background:#3b1220;color:#fda4af;border-color:#5b2135}
    ============================================================ */
 const SUPABASE={url:"https://kqahtcycfofwipndrhio.supabase.co",publishableKey:"sb_publishable_hWRM_Hp1LbL-ZC29NnAiRw_ITn3xrMj"};
 const DEFAULT_CATS=["مجمدات","مبردات","أجبان","صوصات","مقليات","لحوم","دجاج","ربيان","بطاطس"];
-const CATCOLOR={"مجمدات":"linear-gradient(150deg,#bae6fd,#e0f2fe)","مبردات":"linear-gradient(150deg,#a5f3fc,#ecfeff)","أجبان":"linear-gradient(150deg,#fde68a,#fff7ed)","صوصات":"linear-gradient(150deg,#fecaca,#fff1f2)","مقليات":"linear-gradient(150deg,#fed7aa,#fff7ed)","لحوم":"linear-gradient(150deg,#fecdd3,#fff1f2)","دجاج":"linear-gradient(150deg,#fef08a,#fefce8)","ربيان":"linear-gradient(150deg,#fbcfe8,#fdf2f8)","بطاطس":"linear-gradient(150deg,#d9f99d,#f7fee7)","معلبات":"linear-gradient(150deg,#cbd5e1,#f1f5f9)","مشروبات":"linear-gradient(150deg,#bae6fd,#eff6ff)","خضروات":"linear-gradient(150deg,#bbf7d0,#f0fdf4)","فواكه":"linear-gradient(150deg,#fecdd3,#fff7ed)","مخبوزات":"linear-gradient(150deg,#fde68a,#fffbeb)","منظفات":"linear-gradient(150deg,#bfdbfe,#eff6ff)","مواد أساسية":"linear-gradient(150deg,#fde68a,#fefce8)","عروض":"linear-gradient(150deg,#fecaca,#fff1f2)"};
+const CATCOLOR={"مجمدات":"linear-gradient(150deg,#bae6fd,#e0f2fe)","مبردات":"linear-gradient(150deg,#a5f3fc,#ecfeff)","أجبان":"linear-gradient(150deg,#fde68a,#fff7ed)","صوصات":"linear-gradient(150deg,#fecaca,#fff1f2)","مقليات":"linear-gradient(150deg,#fed7aa,#fff7ed)","لحوم":"linear-gradient(150deg,#fecdd3,#fff1f2)","دجاج":"linear-gradient(150deg,#fef08a,#fefce8)","ربيان":"linear-gradient(150deg,#fbcfe8,#fdf2f8)","بطاطس":"linear-gradient(150deg,#d9f99d,#f7fee7)","معلبات":"linear-gradient(150deg,#cbd5e1,#f1f5f9)","مشروبات":"linear-gradient(150deg,#bae6fd,#eff6ff)","خضروات":"linear-gradient(150deg,#bbf7d0,#f0fdf4)","فواكه":"linear-gradient(150deg,#fecdd3,#fff7ed)","مخبوزات":"linear-gradient(150deg,#fde68a,#fffbeb)","منظفات":"linear-gradient(150deg,#bfdbfe,#eff6ff)","مواد أساسية":"linear-gradient(150deg,#fde68a,#fefce8)","عروض":"linear-gradient(150deg,#fecaca,#fff1f2)","دجاج مبرد":"linear-gradient(150deg,#fef9c3,#ecfeff)","خضار وفواكه مجمدة":"linear-gradient(150deg,#bbf7d0,#e0f2fe)","معلبات ومخللات":"linear-gradient(150deg,#d9f99d,#f1f5f9)"};
 const SEED=[
 ["صدور دجاج مجمدة","دجاج","كيس 2 كجم",42,120,0],
 ["دجاج كامل مجمد","دجاج","حبة 1100 جم",19.5,200,1],
@@ -339,7 +339,10 @@ const ICONS={
 "مخبوزات":'<path d="M12 40c-4-14 8-24 20-24s24 10 20 24c-1 5-6 8-11 8H23c-5 0-10-3-11-8z" fill="#d97706"/><path d="M24 28l6 6M36 26l6 6" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/>',
 "منظفات":'<path d="M24 18h16v36a5 5 0 0 1-5 5h-6a5 5 0 0 1-5-5z" fill="#60a5fa"/><path d="M24 18l14-10h12v8H38l-6 6" fill="#2563eb"/><circle cx="32" cy="38" r="7" fill="#dbeafe"/>',
 "مواد أساسية":'<path d="M16 24h32l4 34H12z" fill="#d6a94f"/><path d="M16 24c6-8 26-8 32 0" fill="#b98a35"/><path d="M24 38h16M24 47h16" stroke="#fff7ed" stroke-width="4" stroke-linecap="round"/>',
-"عروض":'<path d="M14 14h24l14 14-24 24-14-14z" fill="#dc2626"/><circle cx="24" cy="24" r="5" fill="#fff"/>'
+"عروض":'<path d="M14 14h24l14 14-24 24-14-14z" fill="#dc2626"/><circle cx="24" cy="24" r="5" fill="#fff"/>',
+"دجاج مبرد":'<ellipse cx="30" cy="38" rx="19" ry="15" fill="#fde68a"/><circle cx="47" cy="24" r="8" fill="#fde68a"/><path d="M54 24l8 3-8 4z" fill="#f97316"/><circle cx="49" cy="22" r="1.8" fill="#17202a"/><path d="M14 5v18M5 14h18M8 8l12 12M20 8L8 20" stroke="#0284c7" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+"خضار وفواكه مجمدة":'<circle cx="24" cy="42" r="14" fill="#ef4444"/><circle cx="45" cy="44" r="11" fill="#f97316"/><path d="M24 28c0-8 6-12 14-12-2 8-7 12-14 12z" fill="#16a34a"/><path d="M51 3v16M43 11h16M45 5l12 12M57 5L45 17" stroke="#0284c7" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+"معلبات ومخللات":'<rect x="8" y="16" width="24" height="40" rx="5" fill="#94a3b8"/><rect x="8" y="27" width="24" height="15" fill="#f59e0b"/><ellipse cx="20" cy="16" rx="12" ry="4" fill="#cbd5e1"/><path d="M40 14h16v5l2 4v29a5 5 0 0 1-5 5h-10a5 5 0 0 1-5-5V23l2-4z" fill="#bbf7d0"/><ellipse cx="45" cy="39" rx="3.5" ry="10" fill="#16a34a" transform="rotate(-12 45 39)"/><ellipse cx="52" cy="39" rx="3.5" ry="10" fill="#22c55e" transform="rotate(12 52 39)"/><rect x="39" y="8" width="18" height="6" rx="2" fill="#65a30d"/>'
 };
 function icon(cat){return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(ICONS[cat]||ICONS["مجمدات"])+'</svg>';}
 function catImage(c){const x=(S.catImages||{})[c];return x&&typeof x==="object"?x:{image:"",icon:ICONS[c]?c:"مجمدات"};}
@@ -448,6 +451,8 @@ function currentUser(){return S.users.find(u=>u.phone===S.session)||null;}
 function cartKey(id,pack){return id+"|"+(pack==="carton"?"carton":"piece");}
 function parseCartKey(k){const a=String(k).split("|");return {id:a[0],pack:a[1]==="carton"?"carton":"piece"};}
 function piecesPer(p){return Math.max(1,Math.round(+p.piecesPerCarton||1));}
+function allowedPack(p,pack){if(p.sellUnit==="carton")return "carton";if(p.sellUnit==="piece")return "piece";
+  return pack==="carton"?"carton":"piece";}
 function isExpired(p,now){if(!p.expiry)return false;const d=new Date(p.expiry+"T23:59:59");return !isNaN(d)&&d<(now||new Date());}
 function expirySoon(p){if(!p.expiry||isExpired(p))return false;return (new Date(p.expiry)-new Date())<45*864e5;}
 function availability(p){if(!p.active)return {code:"hidden",label:"موقوف",canBuy:false};
@@ -464,8 +469,9 @@ function packPrice(p,pack,type){const w=type==="wholesale";
   if(pack==="carton")return w?(+p.cartonWholesale||+p.cartonRetail||+p.cartonPrice||0):(+p.cartonRetail||+p.cartonPrice||0);
   return w?(+p.pieceWholesale||+p.pieceRetail||+p.piecePrice||0):(+p.pieceRetail||+p.piecePrice||0);}
 function unitPrice(p,type){return packPrice(p,"piece",type);}
-function cartLines(state){return Object.keys(state.cart).map(key=>{const {id,pack}=parseCartKey(key);
+function cartLines(state){return Object.keys(state.cart).map(key=>{const {id}=parseCartKey(key);
   const p=state.products.find(x=>x.id===id);if(!p)return null;
+  const pack=allowedPack(p,parseCartKey(key).pack);
   const qty=Math.max(0,Math.round(+state.cart[key]||0));if(!qty)return null;
   const price=packPrice(p,pack,stateType(state));
   return {key,p,pack,qty,pieces:qty*(pack==="carton"?piecesPer(p):1),price,
@@ -1495,15 +1501,16 @@ function selPack(p){if(p.sellUnit==="carton")return "carton";if(p.sellUnit==="pi
 function prodVisual(p,cls){return p.image?'<img class="prodimg" src="'+esc(p.image)+'" alt="">':icon(p.iconCat||p.cat);}
 function offerBadges(p){const os=(S.offers||[]).filter(o=>offerAppliesTo(o,p));
   return os.map(o=>'<span class="offbadge">🔥 '+esc(o.name)+'</span>').join(" ");}
-function priceHTML(p,pack){pack=pack||selPack(p);const t=curType();
+function priceHTML(p,pack){pack=allowedPack(p,pack||selPack(p));const t=curType();
   const price=packPrice(p,pack,t);
-  const other=pack==="carton"
-    ?"الحبة "+money(packPrice(p,"piece",t))+" · يعادل "+money(price/piecesPer(p))+"/حبة"
+  const other=p.sellUnit==="carton"?"الحبة داخل الكرتون ≈ "+money(price/piecesPer(p))
+    :p.sellUnit==="piece"?""
+    :pack==="carton"?"الحبة "+money(packPrice(p,"piece",t))+" · يعادل "+money(price/piecesPer(p))+"/حبة"
     :"الكرتون "+money(packPrice(p,"carton",t))+" ("+piecesPer(p)+" حبة)";
   return '<div class="price">'+money(price)+' <small>/ '+(pack==="carton"?"كرتون":"حبة")+'</small>'
   +(p.oldPrice&&pack==="piece"&&t==="retail"?'<span class="old">'+money(p.oldPrice)+'</span>':"")+'</div>'
-  +'<div class="wnote">'+other+'</div>';}
-function qtyCtl(p,pack){pack=pack||selPack(p);const key=cartKey(p.id,pack);const q=S.cart[key]||0;
+  +(other?'<div class="wnote">'+other+'</div>':"");}
+function qtyCtl(p,pack){pack=allowedPack(p,pack||selPack(p));const key=cartKey(p.id,pack);const q=S.cart[key]||0;
   const av=availability(p);
   if(!av.canBuy)return '<button class="addbtn" disabled>'+esc(av.label)+'</button>';
   if(!q)return '<button class="addbtn" onclick="addCart(\''+p.id+'\',\''+pack+'\')">＋ '+esc(T('addToCart'))+'</button>';
@@ -1521,10 +1528,10 @@ function pCard(p){const pack=selPack(p),av=availability(p);
   +(p.cat?' · <button class="minilink" onclick="openCategoryIdx('+S.cats.indexOf(p.cat)+')">'+esc(p.cat)+'</button>':"")
   +(p.company?' · <button class="minilink" onclick="openCompanyIdx('+S.companies.indexOf(p.company)+')">'+esc(p.company)+'</button>':"")
   +'</div>'
-  +'<div class="punit">📦 الكرتون: <b>'+piecesPer(p)+' حبة</b></div>'
+  +(p.sellUnit==="piece"?"":'<div class="punit">📦 الكرتون: <b>'+piecesPer(p)+' حبة</b></div>')
   +(offerBadges(p)?'<div>'+offerBadges(p)+'</div>':"")
   +packSeg(p)+priceHTML(p,pack)
-  +'<div class="stock'+(av.code==="low"||!av.canBuy?" low":"")+'">'+av.label+' · '+p.stock+' حبة ('+Math.floor(p.stock/piecesPer(p))+' كرتون)'
+  +'<div class="stock'+(av.code==="low"||!av.canBuy?" low":"")+'">'+av.label+' · '+p.stock+' حبة'+(p.sellUnit==="piece"?"":" ("+Math.floor(p.stock/piecesPer(p))+" كرتون)")
   +(p.expiry?'<br>'+(expirySoon(p)?"⚠️ ":"")+'الانتهاء: '+esc(p.expiry):"")+'</div>'+qtyCtl(p,pack)+'</div>';}
 function branchesHTML(){const st=S.settings;if(!st.branches||!st.branches.length)return "";
   return '<div class="card" style="margin-top:16px"><b>🏪 فروعنا وأوقات العمل</b>'
@@ -1567,7 +1574,7 @@ function renderList(){let list=filterList(S.products,{cat,company,query,offerId:
         :"الكتالوج فارغ حاليًا — لم تُضف منتجات بعد.")
       :"لا توجد منتجات مطابقة")+'</div>';}
 function addCart(id,pack){const p=S.products.find(x=>x.id===id);if(!p)return;
-  pack=pack||selPack(p);const key=cartKey(id,pack);
+  pack=allowedPack(p,pack||selPack(p));const key=cartKey(id,pack);
   if(S.cart[key]){chgQty(key,1);return;}
   const want=1;
   const maxPack=Math.floor(p.stock/(pack==="carton"?piecesPer(p):1));
@@ -1588,6 +1595,7 @@ function detail(id,pack){const p=S.products.find(x=>x.id===id);if(!p)return;
   $("sheet").innerHTML='<button class="x" onclick="closeModal()">✕</button>'
   +'<div class="detailhero" style="background:'+(p.image?"#fff":(CATCOLOR[p.cat]||"#e2e8f0"))+'">'+prodVisual(p)
   +(p.offer?'<span class="offtag">عرض</span>':"")+'</div>'
+  +'<p class="note" style="text-align:center;margin:6px 0 0">الصورة للتوضيح</p>'
   +'<h2 class="detailname">'+esc(p.name)+'</h2>'
   +(p.nameEn?'<p class="detailen">'+esc(p.nameEn)+'</p>':"")
   +'<div class="linkchips">'
@@ -1603,9 +1611,12 @@ function detail(id,pack){const p=S.products.find(x=>x.id===id);if(!p)return;
     +os.map(o=>'<div class="trow" role="button" style="cursor:pointer" onclick="openOffer(\''+esc(o.id)+'\')"><span>'+esc(o.name)+'</span><span class="save">'+esc(offerDesc(o))+'</span></div>').join("")+'</div>':"")
   +'<div class="spec">'
   +'<div><span>حجم الحبة</span><b>'+esc(p.pieceSize||p.unit)+'</b></div>'
-  +'<div><span>الكرتون به</span><b>'+piecesPer(p)+' حبة</b></div>'
-  +'<div><span>سعر الحبة ('+(curType()==="wholesale"?"جملة":"تجزئة")+')</span><b>'+money(packPrice(p,"piece",curType()))+'</b></div>'
-  +'<div><span>سعر الكرتون ('+(curType()==="wholesale"?"جملة":"تجزئة")+')</span><b>'+money(packPrice(p,"carton",curType()))+'</b></div>'
+  +(p.sellUnit==="piece"?"":'<div><span>الكرتون به</span><b>'+piecesPer(p)+' حبة</b></div>')
+  +(p.sellUnit==="carton"
+    ?'<div><span>الحبة داخل الكرتون ≈</span><b>'+money(packPrice(p,"carton",curType())/piecesPer(p))+'</b></div>'
+    :'<div><span>سعر الحبة ('+(curType()==="wholesale"?"جملة":"تجزئة")+')</span><b>'+money(packPrice(p,"piece",curType()))+'</b></div>')
+  +(p.sellUnit==="piece"?""
+    :'<div><span>سعر الكرتون ('+(curType()==="wholesale"?"جملة":"تجزئة")+')</span><b>'+money(packPrice(p,"carton",curType()))+'</b></div>')
   +'<div><span>التوفر</span><b>'+av.label+' · '+p.stock+' حبة</b></div>'
   +'<div><span>تاريخ الانتهاء</span><b>'+esc(p.expiry||"غير محدد")+'</b></div></div>'
   +'<div style="margin-top:14px">'+(p.sellUnit==="both"
@@ -2536,7 +2547,7 @@ function adminSettings(){const st=S.settings;
       :'<input id="tx_'+f[0]+'" value="'+esc(T(f[0]))+'">')).join("")
   +'<button class="ghostbtn" onclick="resetTexts()">↩️ إعادة تعيين النصوص للافتراضي</button></div>'
   +'<button class="bigbtn" onclick="saveSettings()">حفظ كل الإعدادات</button>'
-  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.1</p>';}
+  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.2</p>';}
 async function resetTexts(){if(!confirm("إعادة كل نصوص الواجهة للافتراضي؟"))return;
   S.settings.texts=defaultTexts();
   if(sbConfigured()){try{await sbSaveSettings();}
@@ -2598,7 +2609,7 @@ function init(){load();$("logoIc").innerHTML=LOGO;$("splashLogo").innerHTML=LOGO
       sbCompleteOAuth(op).then(start,start);
     }else start();}}
 if(typeof document!=="undefined")init();
-if(typeof module!=="undefined"&&module.exports){module.exports={SEED,seedProducts,seedOffers,normalizeProduct,availability,offerActive,offerDesc,computeOffers,freshState,migrate,defaultSettings,defaultTexts,unitPrice,packPrice,stateType,cartKey,cartLines,totals,placeOrder,registerUser,loginUser,parseCSV,parseXlsx,validateImport,applyImport,templateRows,exportRows,toCSV,makeXlsx,SUPABASE,sbConfigured,sbMapProduct,sbMapOffer,sbProductRow,sbOfferRow,sbCategoryRow,sbCompanyRow,sbSettingsRows,sbAvailToDb,sbAvailFromDb,sbApplySettings,appThemeOf,filterList,PF_DRAFT_KEY,pfDraftSaveTo,pfDraftLoadFrom,pfDraftClearIn,applyPricePercent,selectedExportRows,isStoreAdmin,sbSetLocalUser,sbParseOAuthParams,sbProviderKnownEnabled,sbUpsertProducts};}
+if(typeof module!=="undefined"&&module.exports){module.exports={SEED,seedProducts,seedOffers,normalizeProduct,availability,offerActive,offerDesc,computeOffers,freshState,migrate,defaultSettings,defaultTexts,unitPrice,packPrice,allowedPack,stateType,cartKey,cartLines,totals,placeOrder,registerUser,loginUser,parseCSV,parseXlsx,validateImport,applyImport,templateRows,exportRows,toCSV,makeXlsx,SUPABASE,sbConfigured,sbMapProduct,sbMapOffer,sbProductRow,sbOfferRow,sbCategoryRow,sbCompanyRow,sbSettingsRows,sbAvailToDb,sbAvailFromDb,sbApplySettings,appThemeOf,filterList,PF_DRAFT_KEY,pfDraftSaveTo,pfDraftLoadFrom,pfDraftClearIn,applyPricePercent,selectedExportRows,isStoreAdmin,sbSetLocalUser,sbParseOAuthParams,sbProviderKnownEnabled,sbUpsertProducts};}
 </script>
 </body>
 </html>
