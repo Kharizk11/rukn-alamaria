@@ -239,7 +239,7 @@ body.dark .offbadge{background:#3b1220;color:#fda4af;border-color:#5b2135}
 }
 
 
-/* إصدار 13.11: واجهة رئيسية نظيفة وصور أقسام من منتجاتها وفلتر شركات منسدل. 13.10: نافذة في السلة ومشاركة برابط واشترِ الآن. 13.9: صفحة منتج احترافية وسعر شامل الضريبة موضّح. 13.8: لوجو وبيانات شركة ورقم ضريبي وفاتورة شراء وإيميل. 13.7: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
+/* إصدار 13.12: صفحة إدارة منفصلة admin.html للمالك فقط بنفس كود التطبيق. 13.11: واجهة رئيسية نظيفة وصور أقسام من منتجاتها وفلتر شركات منسدل. 13.10: نافذة في السلة ومشاركة برابط واشترِ الآن. 13.9: صفحة منتج احترافية وسعر شامل الضريبة موضّح. 13.8: لوجو وبيانات شركة ورقم ضريبي وفاتورة شراء وإيميل. 13.7: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
 .aprod{grid-template-columns:26px 64px minmax(0,1fr)}
 .aprod.sel{background:var(--chip);border-radius:14px;margin-inline:-8px;padding-inline:8px}
 .aprod-check{width:22px;height:22px;margin-top:6px;flex:none}
@@ -343,6 +343,12 @@ body.dark .ro-warn{background:#451a03;color:#fcd34d}
 .pcard{gap:6px}.pcard .tile{height:110px;background:#fff}
 .pcard .tile img.prodimg{object-fit:contain;background:#fff}
 @media(max-width:480px){.grid{grid-template-columns:repeat(2,1fr)}.catgrid{grid-template-columns:repeat(3,1fr);gap:9px}.catcard{font-size:13.5px}.catcard .tile{height:78px}}
+/* 13.12 صفحة إدارة منفصلة: بلا واجهة متجر */
+body.adminpage .dnav,body.adminpage .dsearch,body.adminpage #tabbar,body.adminpage .webfoot,body.adminpage .cartdrawer,body.adminpage .drawerback{display:none!important}
+body.adminpage main{padding-bottom:40px}
+.admingate{max-width:440px;margin:24px auto}
+.adminbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.adminbar .ghostbtn{width:auto;margin:0}
 </style>
 </head>
 <body>
@@ -371,7 +377,7 @@ body.dark .ro-warn{background:#451a03;color:#fcd34d}
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
-/* ركن العمارية — إصدار 13.11 — كل شيء داخل التطبيق بعيدًا عن واتساب.
+/* ركن العمارية — إصدار 13.12 — كل شيء داخل التطبيق بعيدًا عن واتساب.
    ============================================================
    ربط Supabase (يا خالد، هنا فقط):
    مشروع Rukn Al Amaria الحي مربوط أدناه بالمفتاح المنشور فقط.
@@ -979,7 +985,7 @@ function makeXlsx(rows){const sheet='<?xml version="1.0" encoding="UTF-8" standa
    - Storage bucket: rukn-product-images (قراءة عامة، كتابة للطاقم).
    كل خطأ يظهر كتنبيه toast، وفشل حفظ المنتج لا يمسح النموذج. */
 let sbSession=null,sbStatus="idle",sbLastError="";
-let sbVerifiedRole=null,sbVerifiedUserId=null;
+let sbVerifiedRole=null,sbVerifiedUserId=null,sbProfileChecked=false;
 let sbCatIdByName={},sbCompanyIdByName={},sbCatNameById={},sbCompanyNameById={};
 const SB_SESSION_KEY="rukn_sb_session_v1",SB_PENDING_KEY="rukn_pending_order_v1";
 function sbConfigured(){const u=String(SUPABASE.url||"").trim(),k=String(SUPABASE.publishableKey||"").trim();
@@ -993,7 +999,7 @@ function sbBase(){return String(SUPABASE.url||"").trim().replace(/\/+$/,"");}
 function sbSaveSession(s){const prevId=sbSession&&sbSession.user&&sbSession.user.id;
   sbSession=s&&s.access_token?s:null;
   const nextId=sbSession&&sbSession.user&&sbSession.user.id;
-  if(!sbSession||nextId!==prevId){sbVerifiedRole=null;sbVerifiedUserId=null;}
+  if(!sbSession||nextId!==prevId){sbVerifiedRole=null;sbVerifiedUserId=null;sbProfileChecked=false;}
   try{if(sbSession)localStorage.setItem(SB_SESSION_KEY,JSON.stringify(sbSession));
     else localStorage.removeItem(SB_SESSION_KEY);}catch(e){}}
 function sbLoadSession(){try{const r=localStorage.getItem(SB_SESSION_KEY);
@@ -1103,7 +1109,7 @@ async function sbCompleteOAuth(params){
     const u=sbSetLocalUser(user,profile,{});
     if(u.blocked){await sbSignOut();S.session=null;S.customerType="retail";
       save();render();toast("هذا الحساب موقوف، تواصل مع المحل");return false;}
-    save();go("home");
+    save();go(ADMIN_PAGE?"admin":"home");
     toast("أهلًا "+u.name+(u.type==="wholesale"?" — أسعار الجملة مفعّلة 🏪":" 🎉"));
     return true;
   }catch(e){toast("تعذر إكمال تسجيل الدخول، حاول مجددًا");return false;}}
@@ -1127,7 +1133,7 @@ function sbSetLocalUser(user,profile,meta){meta=meta||{};
   const m=(user&&user.user_metadata)||{};
   /* الدور من صف قاعدة البيانات فقط؛ metadata والاختيار في الواجهة لا يمنحان صلاحية. */
   const role=profile&&["owner","admin","staff","wholesale","retail"].includes(profile.role)?profile.role:null;
-  sbVerifiedRole=role;sbVerifiedUserId=role?user.id:null;
+  sbVerifiedRole=role;sbVerifiedUserId=role?user.id:null;sbProfileChecked=true;
   const type=["owner","admin","staff","wholesale"].includes(role)?"wholesale":"retail";
   const phone=(profile&&profile.phone)||meta.phone||m.phone||user.email;
   const u={name:(profile&&profile.name)||meta.name||m.name||user.email,phone,email:user.email,
@@ -1135,6 +1141,15 @@ function sbSetLocalUser(user,profile,meta){meta=meta||{};
     blocked:!!(profile&&profile.active===false),created:new Date().toISOString(),_sbId:user.id};
   S.users=S.users.filter(x=>x._sbId!==user.id&&x.phone!==phone);
   S.users.push(u);S.session=phone;S.customerType=u.type;return u;}
+/* 13.12: admin.html نفس هذا الملف بعلم RUKN_ADMIN_PAGE (يُولَّد آليًا، لا نسخة منطق ثانية).
+   القرار نقي قابل للاختبار: متجر / دخول / مرفوض / إدارة. */
+const ADMIN_PAGE=typeof window!=="undefined"&&typeof location!=="undefined"
+  &&(window.RUKN_ADMIN_PAGE===true||/\/admin\.html$/.test(location.pathname||""));
+function adminPageDecision(adminPage,hasSession,role,checked){
+  if(!adminPage)return "store";
+  if(role==="owner"||role==="admin")return "admin";
+  if(!hasSession)return "login";
+  return checked?"denied":"checking";}
 function isStoreAdmin(){const u=currentUser();
   return !!(sbConfigured()&&sbSession&&sbSession.user&&u&&u._sbId===sbSession.user.id
     &&sbVerifiedUserId===sbSession.user.id
@@ -1144,8 +1159,9 @@ async function sbVerifyStoreAdmin(){
   const profile=await sbFetchProfile(sbSession.user.id);
   if(!profile){sbVerifiedRole=null;sbVerifiedUserId=null;return false;}
   sbSetLocalUser(sbSession.user,profile,{});save();return isStoreAdmin();}
-function denyAdminAccess(){adminOK=false;view="home";
-  try{location.hash="home";}catch(e){}
+function denyAdminAccess(){adminOK=false;
+  if(ADMIN_PAGE){view="adminGate";try{location.hash="admin";}catch(e){}}
+  else{view="home";try{location.hash="home";}catch(e){}}
   render();window.scrollTo(0,0);}
 async function openAdmin(){
   if(await sbVerifyStoreAdmin()){adminOK=true;view="admin";location.hash="admin";render();window.scrollTo(0,0);}
@@ -1653,7 +1669,7 @@ async function sbInit(){if(!sbConfigured())return;
       const profile=await sbFetchProfile(sbSession.user.id);
       sbSetLocalUser(sbSession.user,profile,{});save();}
     else if(sbSession&&!sbSession.user)sbSaveSession(null);}
-  await sbLoadCatalog(false);openDeepLinkProduct();}
+  await sbLoadCatalog(false);if(!ADMIN_PAGE)openDeepLinkProduct();else render();}
 
 /* ===== المبيعات وتقفيل اليوم 13.5 (قابل للاختبار) =====
    قواعد خالد: العجز والزيادة لا يُقاصّان أبدًا (لا صافي)،
@@ -2072,7 +2088,7 @@ function makeBackup(state){const data={};
     state[k]==null?(k==="settings"?{}:[]):state[k]));});
   data.catImages=JSON.parse(JSON.stringify(state.catImages||{}));
   data.closingSettings=JSON.parse(JSON.stringify(state.closingSettings||{}));
-  return {app:"rukn-alamaria",kind:"full-backup",version:"13.11",
+  return {app:"rukn-alamaria",kind:"full-backup",version:"13.12",
     exportedAt:new Date().toISOString(),data};}
 function backupCounts(b){const d=(b&&b.data)||{};const out={};
   BACKUP_SECTIONS.forEach(k=>{out[k]=Array.isArray(d[k])?d[k].length
@@ -2111,7 +2127,9 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>(+n).toFixed(2).replace(/\.00$/,"")+" "+((S.settings&&S.settings.currency)||"ر.س");
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2400);}
-function go(v){if(["admin","productEdit","offerEdit"].includes(v)&&!isStoreAdmin()){denyAdminAccess();return;}
+function go(v){
+  if(ADMIN_PAGE&&!["admin","productEdit","offerEdit"].includes(v))v="admin";
+  if(["admin","productEdit","offerEdit"].includes(v)&&!isStoreAdmin()){denyAdminAccess();return;}
   view=v;location.hash=v;render();window.scrollTo(0,0);}
 function openCart(){if(window.innerWidth>=900){fillCartDrawer();$("cartDrawer").classList.add("open");$("drawerBack").classList.add("open");}else go('cart');}
 function closeCartDrawer(){$("cartDrawer").classList.remove("open");$("drawerBack").classList.remove("open");}
@@ -2119,7 +2137,11 @@ function fillCartDrawer(){const t=totals(S,"pickup");$("cartDrawer").innerHTML='
  +(t.lines.length?linesHTML(t.lines,true)+offersRowsHTML(t)+taxRowsHTML(t)+'<div class="trow total"><span>المجموع</span><span>'+money(t.total)+'</span></div><button class="bigbtn" onclick="closeCartDrawer();go(\'checkout\')">إتمام الطلب</button><button class="ghostbtn" onclick="closeCartDrawer();go(\'cart\')">عرض السلة كاملة</button>'
  :'<div class="empty"><span class="big">🛒</span>'+esc(T('emptyCart'))+'</div>');}
 function cartCount(){return Object.values(S.cart).reduce((a,b)=>a+b,0);}
-function render(){if(["admin","productEdit","offerEdit"].includes(view)&&!isStoreAdmin()){
+function render(){
+  if(ADMIN_PAGE){document.body.classList.add("adminpage");
+    if(isStoreAdmin()){if(!["admin","productEdit","offerEdit"].includes(view))view="admin";}
+    else{adminOK=false;view="adminGate";}}
+  else if(["admin","productEdit","offerEdit"].includes(view)&&!isStoreAdmin()){
     adminOK=false;view="home";try{location.hash="home";}catch(e){}}
   document.body.classList.toggle("dark",S.theme==="dark");
   document.body.dataset.appTheme=appThemeOf(S.settings);
@@ -2128,7 +2150,7 @@ function render(){if(["admin","productEdit","offerEdit"].includes(view)&&!isStor
   if($("logoIc")&&$("logoIc").innerHTML!==_logo)$("logoIc").innerHTML=_logo;
   if($("splashLogo")&&$("splashLogo").innerHTML!==_logo)$("splashLogo").innerHTML=_logo;
   if($("appTagline"))$("appTagline").textContent=T("tagline");
-  document.title=T("appName")+" — "+T("tagline");
+  document.title=ADMIN_PAGE?"إدارة "+T("appName"):T("appName")+" — "+T("tagline");
   document.querySelectorAll("#tabbar button").forEach(b=>{const labels={home:T("homeLabel"),cats:T("catsTitle"),cart:T("cartTitle"),orders:T("ordersTitle"),account:T("accountTitle")};
     if(labels[b.dataset.tab])b.childNodes[1].textContent=labels[b.dataset.tab];});
   $("themeBtn").textContent=S.theme==="dark"?"☀️":"🌙";
@@ -2137,7 +2159,7 @@ function render(){if(["admin","productEdit","offerEdit"].includes(view)&&!isStor
   document.querySelectorAll("[data-dtab]").forEach(b=>b.classList.toggle("on",b.dataset.dtab===view));
   if($("footName"))$("footName").textContent=T("appName"); if($("footTag"))$("footTag").textContent=T("tagline");
 if($("footMode"))$("footMode").textContent="حبة أو كرتون · عروض تطبق تلقائيًا في السلة";
-  ({home:vHome,cats:vCats,catpage:vCatPage,trader:vTrader,favs:vFavs,cart:vCart,checkout:vCheckout,orders:vOrders,account:vAccount,admin:vAdmin,productEdit:vProductEdit,offerEdit:vOfferEdit}[view]||vHome)();
+  ({home:vHome,cats:vCats,catpage:vCatPage,trader:vTrader,favs:vFavs,cart:vCart,checkout:vCheckout,orders:vOrders,account:vAccount,admin:vAdmin,adminGate:vAdminGate,productEdit:vProductEdit,offerEdit:vOfferEdit}[view]||vHome)();
   if($("cartDrawer")&&$("cartDrawer").classList.contains("open"))fillCartDrawer();}
 let packSel={};
 function curType(){return stateType(S);}
@@ -2659,7 +2681,10 @@ function vAccount(){const u=currentUser();
     +'<button class="bigbtn" onclick="'+(authMode==="register"?"doRegister()":"doLogin()")+'">'+(authMode==="register"?"إنشاء الحساب":"تسجيل الدخول")+'</button>'
     +'<button class="ghostbtn" onclick="go(\'home\')">👀 المتابعة كزائر</button></div>';}
   if(isStoreAdmin())h+='<div class="card"><b>🏪 إدارة المتجر</b><p class="note">أنت مسجل بحساب صاحب المحل ('+esc(sbVerifiedRole)+')، فتظهر لك الإدارة وحدك: الطلبات والمنتجات والاستيراد من إكسل والأقسام والشركات والعروض والعملاء والإعدادات.</p>'
-  +'<button class="ghostbtn" onclick="openAdmin()">فتح لوحة الإدارة</button></div>';
+  +'<button class="ghostbtn" onclick="openAdmin()">فتح لوحة الإدارة داخل التطبيق</button>'
+  +(/^https?:$/.test(location.protocol)
+    ?'<a class="ghostbtn" style="display:block;text-align:center;text-decoration:none" href="admin.html">🏪 صفحة إدارة منفصلة</a>':"")
+  +'</div>';
   +branchesHTML()+'<p class="note" style="text-align:center">'+esc(T('footerNote'))+'</p>';
   $("view").innerHTML=h;}
 async function doRegister(){
@@ -2680,7 +2705,7 @@ async function doRegister(){
         await sbSyncProfile(user,meta);
         const profile=await sbFetchProfile(user.id);
         const u=sbSetLocalUser(user,profile,{name,phone,address,type:authType});
-        save();go("home");
+        save();go(ADMIN_PAGE?"admin":"home");
         toast("أهلًا "+u.name+(u.type==="wholesale"?" — أسعار الجملة مفعّلة 🏪":" 🎉"));
       }else{
         authMode="login";render();
@@ -2702,7 +2727,7 @@ async function doLogin(){
       const u=sbSetLocalUser(data.user,profile,{});
       if(u.blocked){await sbSignOut();S.session=null;S.customerType="retail";save();render();
         return toast("هذا الحساب موقوف، تواصل مع المحل");}
-      save();go("home");
+      save();go(ADMIN_PAGE?"admin":"home");
       toast("أهلًا بعودتك "+u.name+(u.type==="wholesale"?" — أسعار الجملة مفعّلة 🏪":" 👋"));
     }catch(e){toast(sbAuthError(e));}
     return;}
@@ -2711,7 +2736,7 @@ async function doLogin(){
 async function doLogout(){
   if(sbConfigured())await sbSignOut();
   sbVerifiedRole=null;sbVerifiedUserId=null;adminOK=false;
-  S.session=null;S.customerType="retail";save();go("home");toast("تم تسجيل الخروج");}
+  S.session=null;S.customerType="retail";save();go(ADMIN_PAGE?"admin":"home");toast("تم تسجيل الخروج");}
 function saveProfile(){const u=currentUser();if(!u)return;u.address=$("acAddr").value.trim();save();toast("تم حفظ بياناتك ✅");}
 function downloadFile(name,bytes,mime){let b64="";const CH=0x8000;
   for(let i=0;i<bytes.length;i+=CH)b64+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
@@ -2780,6 +2805,25 @@ async function checkNewOrders(announce){
 function startOrderPolling(){if(orderPollTimer||!isStoreAdmin())return;
   checkNewOrders(false);
   orderPollTimer=setInterval(()=>{if(isStoreAdmin())checkNewOrders(true);},60000);}
+function vAdminGate(){
+  const d=adminPageDecision(true,!!(sbSession&&sbSession.user),sbVerifiedRole,sbProfileChecked);
+  let h='<div class="admingate"><h2 class="sec">🏪 إدارة '+esc(T("appName"))+'</h2>';
+  if(d==="checking"){
+    h+='<div class="card" style="text-align:center"><div class="spin" style="margin:8px auto"></div><p class="note">جارٍ التحقق من حساب المالك…</p></div>';
+  }else if(d==="denied"){
+    h+='<div class="card"><b>⛔ هذه الصفحة لصاحب المحل فقط</b>'
+      +'<p class="note">الحساب المسجل حاليًا ليس مالكًا ولا مديرًا للمتجر، فلن تظهر أي بيانات إدارة. سجّل الخروج ثم ادخل بحساب المالك.</p>'
+      +'<button class="bigbtn" onclick="doLogout()">تسجيل الخروج</button>'
+      +'<a class="ghostbtn" style="display:block;text-align:center;text-decoration:none" href="./">عودة للمتجر</a></div>';
+  }else{
+    h+='<div class="card"><p class="note" style="margin-top:0">سجّل دخولك بحساب صاحب المحل للوصول إلى إدارة المتجر كاملة: الطلبات والمنتجات والمبيعات والتقفيل والجرد والطلبيات والعروض والإعدادات.</p>'
+      +(sbConfigured()?socialAuthHTML():"")
+      +'<label class="f">البريد الإلكتروني</label><input id="acEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com">'
+      +'<label class="f">كلمة المرور</label><input id="acPass" type="password" placeholder="••••" onkeydown="if(event.key===\'Enter\')doLogin()">'
+      +'<button class="bigbtn" onclick="doLogin()">تسجيل دخول المالك</button>'
+      +'<a class="ghostbtn" style="display:block;text-align:center;text-decoration:none" href="./">عودة للمتجر</a></div>';
+  }
+  $("view").innerHTML=h+"</div>";}
 function vAdmin(){if(!isStoreAdmin()){denyAdminAccess();return;}
   adminOK=true;startOrderPolling();
   if(adminTab==="orders"&&sbOrdersLoaded)markOrdersSeen();
@@ -2793,7 +2837,10 @@ function vAdmin(){if(!isStoreAdmin()){denyAdminAccess();return;}
   +'<div class="stat"><b>'+low+'</b><span>منتج قرب ينفد</span></div></div>'
   +'<div class="tabs">'+tabs.map(t=>'<button class="tab'+(adminTab===t[0]?" on":"")+'" onclick="adminTab=\''+t[0]+'\';render()">'+t[1]+'</button>').join("")+'</div>';
   h+=({orders:adminOrders,products:adminProducts,import:adminImport,cats:adminCats,companies:adminCompanies,offers:adminOffers,customers:adminCustomers,sales:adminSales,stocktake:adminStocktake,purchases:adminPurchases,settings:adminSettings}[adminTab]||adminOrders)();
-  h+='<button class="ghostbtn" onclick="go(\'account\')">رجوع لحسابي</button>';
+  h+=ADMIN_PAGE
+    ?'<div class="adminbar"><a class="ghostbtn" style="text-decoration:none" href="./">👀 عودة للمتجر</a>'
+      +'<button class="ghostbtn" onclick="doLogout()">تسجيل الخروج</button></div>'
+    :'<button class="ghostbtn" onclick="go(\'account\')">رجوع لحسابي</button>';
   $("view").innerHTML=h;}
 function adminOrders(){return S.orders.length?S.orders.map(o=>'<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
   +'<b>'+o.id+' — '+esc(o.name)+'</b>'
@@ -4096,7 +4143,7 @@ function adminSettings(){const st=S.settings;
   +'<input type="file" accept=".json,application/json" onchange="previewBackup(this)">'
   +'<div id="backupPreview"></div></div>'
   +'<button class="bigbtn" onclick="saveSettings()">حفظ كل الإعدادات</button>'
-  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.11</p>';}
+  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.12</p>';}
 let pendingBackup=null;
 function exportBackup(){const b=makeBackup(S);
   downloadFile("نسخة-ركن-العمارية-"+todayRiyadh()+".json",
@@ -4219,24 +4266,26 @@ function init(){load();$("logoIc").innerHTML=LOGO;$("splashLogo").innerHTML=LOGO
   $("themeBtn").onclick=()=>{S.theme=S.theme==="dark"?"light":"dark";save();render();};
   $("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
   const h=(location.hash||"").replace("#","");
-  if(["admin","productEdit","offerEdit"].includes(h)){view="home";location.hash="home";}
+  if(ADMIN_PAGE){view="adminGate";hideSplash();try{sbLoadSession();}catch(e){}}
+  else if(["admin","productEdit","offerEdit"].includes(h)){view="home";location.hash="home";}
   else if(["home","cats","catpage","trader","favs","cart","orders","account"].includes(h))view=h;
   window.addEventListener("hashchange",()=>{const hh=(location.hash||"").replace("#","");
-    if(["admin","productEdit","offerEdit"].includes(hh)){if(isStoreAdmin()){view=hh;render();}else denyAdminAccess();}
+    if(ADMIN_PAGE){if(["admin","productEdit","offerEdit"].includes(hh)&&isStoreAdmin()){view=hh;render();}else render();}
+    else if(["admin","productEdit","offerEdit"].includes(hh)){if(isStoreAdmin()){view=hh;render();}else denyAdminAccess();}
     else if(["home","cats","catpage","trader","favs","cart","orders","account"].includes(hh)&&hh!==view){view=hh;render();}});
-  render();openDeepLinkProduct();
+  render();if(!ADMIN_PAGE)openDeepLinkProduct();
   if(sbConfigured()){
     const start=()=>sbInit().catch(e=>{sbStatus="error";sbLastError=e.message;render();
       toast("تعذر الاتصال بـ Supabase: "+e.message);});
     const op=sbParseOAuthParams(location.search+location.hash);
     if(op.access_token||op.error||op.error_description){
-      try{history.replaceState(null,"",location.pathname+"#home");}catch(e){location.hash="home";}
-      view="home";render();
+      try{history.replaceState(null,"",location.pathname+(ADMIN_PAGE?"#admin":"#home"));}catch(e){location.hash=ADMIN_PAGE?"admin":"home";}
+      view=ADMIN_PAGE?"adminGate":"home";render();
       sbCompleteOAuth(op).then(start,start);
     }else start();}}
 if(typeof document!=="undefined")init();
 if(typeof module!=="undefined"&&module.exports){module.exports={SEED,seedProducts,seedOffers,normalizeProduct,availability,offerActive,offerDesc,computeOffers,freshState,migrate,defaultSettings,defaultTexts,unitPrice,packPrice,allowedPack,stateType,cartKey,cartLines,totals,placeOrder,registerUser,loginUser,parseCSV,parseXlsx,validateImport,applyImport,templateRows,exportRows,toCSV,makeXlsx,SUPABASE,sbConfigured,sbMapProduct,sbMapOffer,sbProductRow,sbOfferRow,sbCategoryRow,sbCompanyRow,sbSettingsRows,sbAvailToDb,sbAvailFromDb,sbApplySettings,appThemeOf,filterList,PF_DRAFT_KEY,pfDraftSaveTo,pfDraftLoadFrom,pfDraftClearIn,applyPricePercent,selectedExportRows,adminFilterProducts,adminProductStats,adminQtyGroup,isStoreAdmin,sbSetLocalUser,sbParseOAuthParams,sbProviderKnownEnabled,sbUpsertProducts,riyadhDay,shiftDay,salesSummary,salesPeriods,salesByDay,topProducts,salesBreakdown,expectedCash,closingCalc,closingsMonthTotals,findClosing,closingText,sbMapOrder,IMPORT_HEADERS,stocktakeLine,stocktakeReport,applyStocktake,stocktakeText,STOCKTAKE_HEADERS,stocktakeSheetRows,stocktakeTemplateRows,parseStocktakeRows,stocktakeImportConflicts,applyStocktakeImport,PURCHASE_HEADERS,purchaseTemplateRows,parsePurchaseRows,purchaseTotals,applyPurchase,cancelPurchase,BACKUP_SECTIONS,makeBackup,backupCounts,
-parseBackup,applyBackupLocal,newOrdersSince,orderSeenIds,validVatNumber,taxInPrice,discountInfo,similarProducts,productRef,productLink,parseProductRef,findProductByRef,shareText,catRepImage,maxPackFor,reorderPlan,companyInfo,invoiceModel,invoiceText,invoiceMailto};}
+parseBackup,applyBackupLocal,newOrdersSince,orderSeenIds,validVatNumber,taxInPrice,discountInfo,similarProducts,productRef,productLink,parseProductRef,findProductByRef,shareText,catRepImage,maxPackFor,reorderPlan,companyInfo,invoiceModel,invoiceText,invoiceMailto,adminPageDecision};}
 </script>
 </body>
 </html>
