@@ -4,11 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>إدارة ركن العمارية</title>
+<link rel="icon" type="image/png" href="logo-mark.png">
+<link rel="apple-touch-icon" href="logo-mark.png">
 <style>
-:root{--bg:#f7f5ec;--card:#fff;--text:#123524;--muted:#68796d;--line:#e4e7d8;--brand:#0a6b35;--brand2:#044d24;--brand3:#0d7a3d;--deep:#033d1c;--gold:#c9a227;--gold2:#e7c65a;--accent:#c9a227;--danger:#dc2626;--ok:#0a7a3c;--chip:#e9f3e9;--shadow:0 3px 14px rgba(4,61,28,.10)}
+:root{--bg:#f4f7fb;--card:#fff;--text:#16324f;--muted:#64788c;--line:#dce6f0;--brand:#1d4e89;--brand2:#17457c;--brand3:#2a63a5;--deep:#123a6d;--gold:#c1272d;--gold2:#e0585e;--accent:#c1272d;--danger:#c1272d;--ok:#3f9142;--chip:#e7eff8;--shadow:0 3px 14px rgba(18,58,109,.12)}
 body[data-app-theme="blue"]{--bg:#eef4fb;--text:#12283f;--muted:#64788c;--line:#d8e4f0;--brand:#1463b8;--brand2:#0b4a8a;--brand3:#1d7bd6;--deep:#07335f;--gold:#e8a33d;--gold2:#f5c26b;--accent:#1463b8;--ok:#1463b8;--chip:#e2edf9;--shadow:0 3px 14px rgba(7,51,95,.12)}
 body[data-app-theme="red"]{--bg:#fbf1ef;--text:#3d1712;--muted:#8a6a64;--line:#f0dcd6;--brand:#c0271b;--brand2:#961c12;--brand3:#d63a2a;--deep:#6d130c;--gold:#e8a33d;--gold2:#f5c26b;--accent:#c0271b;--ok:#b45309;--chip:#f9e4df;--shadow:0 3px 14px rgba(109,19,12,.12)}
-body.dark{--bg:#071f13;--card:#0e2f1e;--text:#f2f5ec;--muted:#a9bda9;--line:#1e4630;--chip:#143a26;--shadow:0 2px 10px rgba(0,0,0,.4)}
+body.dark{--bg:#081a30;--card:#102c4c;--text:#eef4fb;--muted:#a7bfd6;--line:#1d4468;--chip:#163a61;--shadow:0 2px 10px rgba(0,0,0,.4)}
 body.dark[data-app-theme="blue"]{--bg:#06182b;--card:#0d2a47;--muted:#a7bfd6;--line:#1d4468;--chip:#123657}
 body.dark[data-app-theme="red"]{--bg:#260d0a;--card:#401a14;--muted:#d3aca3;--line:#5c2a20;--chip:#4d2119}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -26,9 +28,9 @@ main{max-width:900px;margin:auto;padding:14px}
 .banner{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--deep) 0%,var(--brand2) 55%,var(--brand3) 100%);color:#fff;border-radius:22px;padding:22px 20px;box-shadow:var(--shadow);border-bottom:4px solid var(--gold)}
 .banner::after{content:"🧺";position:absolute;inset-inline-end:8px;bottom:-18px;font-size:96px;opacity:.22;transform:rotate(-8deg)}
 .banner>*{position:relative;z-index:1}
-.banner .shopnow{background:linear-gradient(120deg,var(--gold2),var(--gold));color:#2c2100;font-weight:900;border-radius:999px;padding:8px 18px;margin-top:10px;font-size:14px;min-height:40px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.banner .shopnow{background:linear-gradient(120deg,var(--gold2),var(--gold));color:#fff;font-weight:900;border-radius:999px;padding:8px 18px;margin-top:10px;font-size:14px;min-height:40px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .banner h1{margin:0 0 6px;font-size:23px}.banner p{margin:0;opacity:.92;font-size:14px;line-height:1.7}
-.demo{display:inline-block;background:linear-gradient(120deg,var(--gold2),var(--gold));color:#2c2100;font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.demo{display:inline-block;background:linear-gradient(120deg,var(--gold2),var(--gold));color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px;margin-bottom:8px}
 .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:14px 0;box-shadow:var(--shadow)}
 .seg button{flex:1;padding:8px;border-radius:11px;background:transparent;color:var(--muted);font-weight:800;font-size:14.5px;min-height:40px}
 .seg button.on{background:var(--brand);color:#fff}
@@ -49,7 +51,7 @@ main{max-width:900px;margin:auto;padding:14px}
 .old{font-size:13px;color:var(--muted);text-decoration:line-through;margin-inline-start:6px;font-weight:600}
 .wnote{font-size:11.5px;color:var(--accent);font-weight:800}
 .stock{font-size:11.5px;color:var(--muted)}.stock.low{color:var(--danger);font-weight:800}
-.addbtn{margin-top:auto;background:linear-gradient(120deg,var(--brand3),var(--brand2));color:#fff;font-weight:800;font-size:13.5px;border-radius:12px;padding:8px 6px;width:100%;min-height:40px;white-space:nowrap;box-shadow:0 3px 8px rgba(4,77,36,.22)}
+.addbtn{margin-top:auto;background:linear-gradient(120deg,#d63a3f,#b91f27);color:#fff;font-weight:800;font-size:13.5px;border-radius:12px;padding:8px 6px;width:100%;min-height:40px;white-space:nowrap;box-shadow:0 3px 8px rgba(4,77,36,.22)}
 .addbtn:disabled{background:#9aa7b4}
 .qtyrow{display:flex;align-items:center;gap:8px;margin-top:auto}
 .qtyrow button{width:36px;height:36px;border-radius:10px;background:var(--chip);color:var(--brand2);font-size:18px;font-weight:900;flex:none}
@@ -61,8 +63,8 @@ h2.sec{font-size:20px;margin:6px 0 12px}
 .packchoice button{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:11px 8px;color:var(--text);font-weight:900;font-size:15px;box-shadow:var(--shadow)}
 .packchoice button .ic{display:block;font-size:23px;margin-bottom:3px}
 .packchoice button small{display:block;color:var(--muted);font-weight:700;font-size:12.5px;margin-top:3px}
-.packchoice button.on{border-color:var(--gold);background:linear-gradient(160deg,#fdf6dd,var(--card));color:var(--brand2)}
-body.dark .packchoice button.on{background:linear-gradient(160deg,#3a2f08,var(--card));color:var(--gold2)}
+.packchoice button.on{border-color:var(--gold);background:linear-gradient(160deg,#eaf1f9,var(--card));color:var(--brand2)}
+body.dark .packchoice button.on{background:linear-gradient(160deg,#163a61,var(--card));color:#fff}
 .catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
 .catcard{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:8px 6px 10px;text-align:center;color:var(--text);box-shadow:var(--shadow);font-weight:900;font-size:15px;line-height:1.35}
 .catcard .tile{display:grid;place-items:center;width:100%;height:96px;border-radius:14px;margin-bottom:9px;overflow:hidden;border:1px solid rgba(4,77,36,.12)}
@@ -239,7 +241,7 @@ body.dark .offbadge{background:#3b1220;color:#fda4af;border-color:#5b2135}
 }
 
 
-/* إصدار 13.12: صفحة إدارة منفصلة admin.html للمالك فقط بنفس كود التطبيق. 13.11: واجهة رئيسية نظيفة وصور أقسام من منتجاتها وفلتر شركات منسدل. 13.10: نافذة في السلة ومشاركة برابط واشترِ الآن. 13.9: صفحة منتج احترافية وسعر شامل الضريبة موضّح. 13.8: لوجو وبيانات شركة ورقم ضريبي وفاتورة شراء وإيميل. 13.7: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
+/* إصدار 13.14: علامة AM بلا اسم أيقونة تطبيق ومتصفح ورأس صغير، واللوجو الكامل للفاتورة والبداية. 13.13: لوجو ركن العمارية الحقيقي AM افتراضيًا وهوية أزرق/أحمر/أخضر. 13.12: صفحة إدارة منفصلة admin.html للمالك فقط بنفس كود التطبيق. 13.11: واجهة رئيسية نظيفة وصور أقسام من منتجاتها وفلتر شركات منسدل. 13.10: نافذة في السلة ومشاركة برابط واشترِ الآن. 13.9: صفحة منتج احترافية وسعر شامل الضريبة موضّح. 13.8: لوجو وبيانات شركة ورقم ضريبي وفاتورة شراء وإيميل. 13.7: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
 .aprod{grid-template-columns:26px 64px minmax(0,1fr)}
 .aprod.sel{background:var(--chip);border-radius:14px;margin-inline:-8px;padding-inline:8px}
 .aprod-check{width:22px;height:22px;margin-top:6px;flex:none}
@@ -303,7 +305,7 @@ body.dark .pd-save{background:#14532d;color:#bbf7d0}
 /* 13.11 نافذة في السلة / مشاركة / اشترِ الآن */
 .pd-bar{gap:8px}.pd-bar .qtyrow{flex:none;width:104px}.pd-bar .qtyrow button{width:32px;height:40px}
 .pd-buy{flex:1;min-height:48px;border-radius:14px;background:var(--brand2,#123a6d);color:#fff;font-weight:900;font-size:15px}
-.pd-add{flex:1;min-height:48px;border-radius:14px;background:var(--brand,#044d24);color:#fff;font-weight:900;font-size:15px}
+.pd-add{flex:1;min-height:48px;border-radius:14px;background:linear-gradient(120deg,#d63a3f,#b91f27);color:#fff;font-weight:900;font-size:15px}
 .pd-buy:disabled,.pd-add:disabled{opacity:.45}
 .ac-head{display:flex;align-items:center;gap:12px}
 .ac-head .tile{width:64px;height:64px;flex:none;border-radius:14px;overflow:hidden;display:grid;place-items:center;position:relative}
@@ -447,6 +449,10 @@ function catRepImage(products,c){const list=(products||[]).filter(p=>p&&p.active
   const pick=list.find(p=>p.stock>0)||list[0];return pick?pick.image:"";}
 function catVisual(c){const x=catImage(c);const img=x.image||catRepImage(S.products,c);
   return img?'<img class="prodimg" loading="lazy" src="'+esc(img)+'" alt="">':icon(x.icon||c);}
+const DEFAULT_LOGO="logo-rukn.jpg";
+const DEFAULT_MARK="logo-mark.png";
+function logoSrc(st){return (st&&st.logoUrl)||DEFAULT_LOGO;}
+function markSrc(st){return (st&&st.logoUrl)||DEFAULT_MARK;}
 const LOGO='<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 34 L60 12 L106 34" fill="none" stroke="#c9a227" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 46h8l7 34h52l8-26H34" fill="none" stroke="#044d24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 58v14M58 58v14M74 58v14M38 66h52" stroke="#0a6b35" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="94" r="7" fill="#044d24"/><circle cx="84" cy="94" r="7" fill="#044d24"/><path d="M78 30c2-10 12-16 24-15-1 12-8 20-20 21-3 0-5-2-4-6z" fill="#16a34a"/><path d="M80 34c6-6 13-10 20-12" stroke="#044d24" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
 function hideSplash(){const el=document.getElementById("splash");if(el)el.classList.add("hide");}
 const KEY="rukn_alamaria_v1";
@@ -714,7 +720,7 @@ function placeOrder(state,info){const t=totals(state,info.fulfill);if(!t.lines.l
 /* ===== فاتورة الشراء وبيانات الشركة 13.8 (قابلة للاختبار) ===== */
 function validVatNumber(v){return /^3\d{13}3$/.test(String(v||"").replace(/[\s-]/g,""));}
 function companyInfo(st){st=Object.assign(defaultSettings(),st||{});
-  return {name:st.storeName||"ركن العمارية",logoUrl:st.logoUrl||"",
+  return {name:st.storeName||"ركن العمارية",logoUrl:logoSrc(st),
     vatNumber:String(st.vatNumber||"").replace(/[\s-]/g,""),
     commercialRegister:st.commercialRegister||"",address:st.companyAddress||"",
     phone:st.phone||"",email:st.companyEmail||"",hours:st.workingHours||"",
@@ -2147,8 +2153,9 @@ function render(){
   document.body.classList.toggle("dark",S.theme==="dark");
   document.body.dataset.appTheme=appThemeOf(S.settings);
   if($("appName"))$("appName").textContent=T("appName");
-  const _logo=S.settings.logoUrl?'<img src="'+esc(S.settings.logoUrl)+'" alt="لوجو الشركة">':LOGO;
-  if($("logoIc")&&$("logoIc").innerHTML!==_logo)$("logoIc").innerHTML=_logo;
+  const _mark='<img src="'+esc(markSrc(S.settings))+'" alt="علامة ركن العمارية" onerror="this.outerHTML=LOGO">';
+  const _logo='<img src="'+esc(logoSrc(S.settings))+'" alt="لوجو ركن العمارية" onerror="this.outerHTML=LOGO">';
+  if($("logoIc")&&$("logoIc").innerHTML!==_mark)$("logoIc").innerHTML=_mark;
   if($("splashLogo")&&$("splashLogo").innerHTML!==_logo)$("splashLogo").innerHTML=_logo;
   if($("appTagline"))$("appTagline").textContent=T("tagline");
   document.title=ADMIN_PAGE?"إدارة "+T("appName"):T("appName")+" — "+T("tagline");
@@ -2950,7 +2957,7 @@ function findOrder(id){return S.orders.find(o=>String(o.id)===String(id))||null;
 function invoiceHTML(order){const m=invoiceModel(order,S.settings),c=m.company;
   const row=(a,b)=>'<div class="trow"><span>'+a+'</span><span>'+b+'</span></div>';
   return '<div class="invoice"><div class="ihead">'
-  +(c.logoUrl?'<img src="'+esc(c.logoUrl)+'" alt="لوجو الشركة">':"")
+  +(c.logoUrl?'<img src="'+esc(c.logoUrl)+'" alt="لوجو ركن العمارية" onerror="this.remove()">':"")
   +'<div><b style="font-size:19px">'+esc(c.name)+'</b><br>فاتورة شراء — طلب '+esc(m.id)
   +'<br><small>'+esc(m.date)+'</small>'
   +(c.vatNumber?'<br><small>الرقم الضريبي: '+esc(c.vatNumber)+'</small>':"")
@@ -4083,7 +4090,7 @@ function adminSettings(){const st=S.settings;
   return '<div class="card"><b>🎨 ثيم التطبيق</b>'
   +'<p class="note">يظهر لكل العملاء فور الحفظ، ويعمل مع الوضع النهاري والليلي.</p>'
   +'<div class="themesw">'
-  +[["green","أخضر","linear-gradient(120deg,#033d1c,#0a6b35)"],
+  +[["green","هوية اللوجو","linear-gradient(120deg,#123a6d,#1d4e89 60%,#c1272d)"],
     ["blue","أزرق","linear-gradient(120deg,#07335f,#1463b8)"],
     ["red","أحمر","linear-gradient(120deg,#6d130c,#c0271b)"]]
     .map(t=>'<label><i style="background:'+t[2]+'"></i>'
@@ -4097,13 +4104,12 @@ function adminSettings(){const st=S.settings;
   +'<label class="f">أوقات العمل العامة</label><input id="stHours" value="'+esc(st.workingHours||"")+'"></div>'
 
   +'<div class="card"><b>🏢 بيانات الشركة واللوجو</b>'
-  +'<p class="note">تظهر في رأس المتجر وفاتورة الشراء. اللوجو يُرفع من جهازك أو برابط.</p>'
+  +'<p class="note">تظهر في رأس المتجر وفاتورة الشراء. اللوجو الافتراضي هو لوجو ركن العمارية الحقيقي، ورفع لوجو آخر يسبقه، وحذفه يعيد الافتراضي.</p>'
   +'<div style="display:flex;gap:12px;align-items:center">'
-  +(st.logoUrl?'<img id="stLogoPreview" src="'+esc(st.logoUrl)+'" alt="لوجو الشركة" style="width:72px;height:72px;object-fit:contain;border:1px solid var(--line);border-radius:14px">'
-    :'<img id="stLogoPreview" alt="" style="display:none;width:72px;height:72px;object-fit:contain;border:1px solid var(--line);border-radius:14px">')
+  +'<img id="stLogoPreview" src="'+esc(logoSrc(st))+'" alt="لوجو ركن العمارية" style="width:72px;height:72px;object-fit:contain;border:1px solid var(--line);border-radius:14px;background:#fff">'
   +'<div style="flex:1"><label class="f">رفع لوجو من الجهاز</label>'
   +'<input type="file" accept="image/*" onchange="logoFile(this)">'
-  +(st.logoUrl?'<button class="ghostbtn" onclick="clearLogo()">حذف اللوجو</button>':"")+'</div></div>'
+  +(st.logoUrl?'<button class="ghostbtn" onclick="clearLogo()">حذف اللوجو المرفوع (عودة للافتراضي)</button>':"")+'</div></div>'
   +'<label class="f">أو رابط اللوجو</label><input id="stLogoUrl" dir="ltr" style="text-align:left" value="'+esc(st.logoUrl||"")+'" placeholder="https://…/logo.png" oninput="logoUrlPreview(this.value)">'
   +'<label class="f">الرقم الضريبي (VAT)</label><input id="stVatNumber" inputmode="numeric" dir="ltr" style="text-align:left" value="'+esc(st.vatNumber||"")+'" placeholder="3xxxxxxxxxxxx3">'
   +'<p class="note" id="stVatNote">'+(st.vatNumber?(validVatNumber(st.vatNumber)?"✅ صيغة الرقم الضريبي سعودية صحيحة (15 رقمًا يبدأ وينتهي بـ3)":"⚠️ الرقم الضريبي السعودي 15 رقمًا يبدأ وينتهي بـ3 — راجعه"):"الرقم الضريبي السعودي 15 رقمًا يبدأ وينتهي بـ3")+'</p>'
@@ -4196,10 +4202,10 @@ async function resetTexts(){if(!confirm("إعادة كل نصوص الواجهة
   save();render();toast("رجعت النصوص للافتراضي ↩️");}
 let pendingLogoUrl=null;
 function logoUrlPreview(v){pendingLogoUrl=v.trim();const im=$("stLogoPreview");
-  if(im){im.src=pendingLogoUrl;im.style.display=pendingLogoUrl?"":"none";}}
+  if(im){im.src=pendingLogoUrl||DEFAULT_LOGO;im.style.display="";}}
 function clearLogo(){pendingLogoUrl="";if($("stLogoUrl"))$("stLogoUrl").value="";
-  const im=$("stLogoPreview");if(im)im.style.display="none";
-  toast("سيُحذف اللوجو عند حفظ الإعدادات");}
+  const im=$("stLogoPreview");if(im){im.src=DEFAULT_LOGO;im.style.display="";}
+  toast("سيعود اللوجو الافتراضي عند حفظ الإعدادات");}
 async function logoFile(input){const f=input.files&&input.files[0];input.value="";
   if(!f)return;
   if(f.size>2000000)return toast("اللوجو كبير، اختر صورة أصغر من 2 ميجا");
@@ -4262,7 +4268,7 @@ async function setStatus(id,st){const o=S.orders.find(x=>x.id===id);if(!o)return
        body:JSON.stringify({status:SB_STATUS_TO[st]})}).catch(()=>{});}
 function openDeepLinkProduct(){try{const ref=parseProductRef(location.search,location.hash);
   const p=findProductByRef(S.products,ref);if(p)detail(p.id);}catch(e){}}
-function init(){load();$("logoIc").innerHTML=LOGO;$("splashLogo").innerHTML=LOGO;
+function init(){load();$("logoIc").innerHTML='<img src="'+DEFAULT_LOGO+'" alt="لوجو ركن العمارية" onerror="this.outerHTML=LOGO">';$("splashLogo").innerHTML=$("logoIc").innerHTML;
   setTimeout(hideSplash,1600);
   $("themeBtn").onclick=()=>{S.theme=S.theme==="dark"?"light":"dark";save();render();};
   $("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
@@ -4286,7 +4292,7 @@ function init(){load();$("logoIc").innerHTML=LOGO;$("splashLogo").innerHTML=LOGO
     }else start();}}
 if(typeof document!=="undefined")init();
 if(typeof module!=="undefined"&&module.exports){module.exports={SEED,seedProducts,seedOffers,normalizeProduct,availability,offerActive,offerDesc,computeOffers,freshState,migrate,defaultSettings,defaultTexts,unitPrice,packPrice,allowedPack,stateType,cartKey,cartLines,totals,placeOrder,registerUser,loginUser,parseCSV,parseXlsx,validateImport,applyImport,templateRows,exportRows,toCSV,makeXlsx,SUPABASE,sbConfigured,sbMapProduct,sbMapOffer,sbProductRow,sbOfferRow,sbCategoryRow,sbCompanyRow,sbSettingsRows,sbAvailToDb,sbAvailFromDb,sbApplySettings,appThemeOf,filterList,PF_DRAFT_KEY,pfDraftSaveTo,pfDraftLoadFrom,pfDraftClearIn,applyPricePercent,selectedExportRows,adminFilterProducts,adminProductStats,adminQtyGroup,isStoreAdmin,sbSetLocalUser,sbParseOAuthParams,sbProviderKnownEnabled,sbUpsertProducts,riyadhDay,shiftDay,salesSummary,salesPeriods,salesByDay,topProducts,salesBreakdown,expectedCash,closingCalc,closingsMonthTotals,findClosing,closingText,sbMapOrder,IMPORT_HEADERS,stocktakeLine,stocktakeReport,applyStocktake,stocktakeText,STOCKTAKE_HEADERS,stocktakeSheetRows,stocktakeTemplateRows,parseStocktakeRows,stocktakeImportConflicts,applyStocktakeImport,PURCHASE_HEADERS,purchaseTemplateRows,parsePurchaseRows,purchaseTotals,applyPurchase,cancelPurchase,BACKUP_SECTIONS,makeBackup,backupCounts,
-parseBackup,applyBackupLocal,newOrdersSince,orderSeenIds,validVatNumber,taxInPrice,discountInfo,similarProducts,productRef,productLink,parseProductRef,findProductByRef,shareText,catRepImage,maxPackFor,reorderPlan,companyInfo,invoiceModel,invoiceText,invoiceMailto,adminPageDecision};}
+parseBackup,applyBackupLocal,newOrdersSince,orderSeenIds,validVatNumber,taxInPrice,discountInfo,similarProducts,productRef,productLink,parseProductRef,findProductByRef,shareText,catRepImage,maxPackFor,reorderPlan,companyInfo,logoSrc,markSrc,DEFAULT_LOGO,DEFAULT_MARK,invoiceModel,invoiceText,invoiceMailto,adminPageDecision};}
 </script>
 </body>
 </html>
