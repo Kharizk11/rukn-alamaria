@@ -239,7 +239,7 @@ body.dark .offbadge{background:#3b1220;color:#fda4af;border-color:#5b2135}
 }
 
 
-/* إصدار 13.2: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
+/* إصدار 13.3: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
 .aprod{grid-template-columns:26px 64px minmax(0,1fr)}
 .aprod.sel{background:var(--chip);border-radius:14px;margin-inline:-8px;padding-inline:8px}
 .aprod-check{width:22px;height:22px;margin-top:6px;flex:none}
@@ -281,7 +281,7 @@ body.dark .offbadge{background:#3b1220;color:#fda4af;border-color:#5b2135}
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
-/* ركن العمارية — إصدار 13.2 — كل شيء داخل التطبيق بعيدًا عن واتساب.
+/* ركن العمارية — إصدار 13.3 — كل شيء داخل التطبيق بعيدًا عن واتساب.
    ============================================================
    ربط Supabase (يا خالد، هنا فقط):
    مشروع Rukn Al Amaria الحي مربوط أدناه بالمفتاح المنشور فقط.
@@ -1053,6 +1053,30 @@ async function sbEnsureCompany(name){
   if(id!=null){sbCompanyNameById[id]=name;
     if(!S.companies.includes(name))S.companies.push(name);}
   return id;}
+/* إنشاء كل الأسماء الناقصة دفعة واحدة: جلب الجدول مرة + POST واحد،
+   بدل GET+POST لكل اسم (114 شركة جديدة = 228 طلبًا في الاستيراد الكبير) */
+async function sbEnsureNamedBatch(table,map,names,rowFn,register){
+  const missing=[...new Set(names.filter(n=>n&&map[n]==null))];
+  if(!missing.length)return;
+  try{const rows=await sbFetch("/rest/v1/"+table+"?select=id,name_ar&limit=1000");
+    (Array.isArray(rows)?rows:[]).forEach(r=>{if(r&&r.name_ar&&r.id!=null&&map[r.name_ar]==null){
+      map[r.name_ar]=r.id;register(r.name_ar,r.id);}});}catch(e){}
+  const create=missing.filter(n=>map[n]==null);
+  if(!create.length)return;
+  try{const r=await sbPost(table,create.map(n=>rowFn(n)),null,null);
+    (Array.isArray(r)?r:[r]).forEach(row=>{if(row&&row.name_ar&&row.id!=null){
+      map[row.name_ar]=row.id;register(row.name_ar,row.id);}});}
+  catch(e){/* عزل الفاشل: محاولة فردية لكل اسم */
+    for(const n of create){try{await sbEnsureNamed(table,map,n,rowFn);
+      if(map[n]!=null)register(n,map[n]);}catch(e2){}}}}
+async function sbEnsureCatsCompanies(list){
+  await sbEnsureNamedBatch("rukn_categories",sbCatIdByName,
+    list.map(p=>p.cat).filter(c=>c&&c!=="غير مصنف"),sbCategoryRow,
+    (name,id)=>{sbCatNameById[id]=name;if(!S.cats.includes(name))S.cats.push(name);});
+  await sbEnsureNamedBatch("rukn_companies",sbCompanyIdByName,
+    list.map(p=>p.company).filter(Boolean),sbCompanyRow,
+    (name,id)=>{sbCompanyNameById[id]=name;
+      if(!S.companies.includes(name))S.companies.push(name);});}
 function sbMapProduct(row){row=row||{};
   const cat=sbCatNameById[row.category_id]||"";
   const company=sbCompanyNameById[row.company_id]||"";
@@ -1281,17 +1305,17 @@ async function sbRefreshCatsCompanies(){if(!sbConfigured())return false;
   ml.forEach(c=>{sbCompanyIdByName[c.name_ar]=c.id;
     sbCompanyNameById[c.id]=c.name_ar;});
   save();return true;}
-async function sbUpsertProducts(list){if(!sbConfigured()||!list.length)return {saved:[],failed:[]};
-  for(const p of list){await sbEnsureCategory(p.cat);
-    await sbEnsureCompany(p.company);}
+async function sbUpsertProducts(list,onProgress){if(!sbConfigured()||!list.length)return {saved:[],failed:[]};
   /* إزالة تكرار الكود داخل الدفعة نفسها: الأخير يكسب */
   const byKey=new Map();
   list.forEach(p=>byKey.set(p._sbId!=null?"id:"+p._sbId
     :(p.code?"code:"+p.code:"obj:"+byKey.size),p));
   const items=[...byKey.values()];
+  await sbEnsureCatsCompanies(items);
   const extras=["icon_cat","is_offer","old_price"];
-  const saved=[],failed=[];
-  const adopt=(p,row)=>{if(!row||row.id==null)return;
+  const saved=[],failed=[];let done=0;
+  const progress=()=>{if(onProgress)onProgress(done,items.length);};
+  const adopt=(p,row)=>{if(!row||row.id==null)return false;
     const oldId=p.id;p._sbId=row.id;p.id=String(row.id);
     if(row.category_id!=null)p._catId=row.category_id;
     if(row.company_id!=null)p._companyId=row.company_id;
@@ -1304,16 +1328,44 @@ async function sbUpsertProducts(list){if(!sbConfigured()||!list.length)return {s
         (o.items||[]).forEach(it=>{if(it.id===oldId)it.id=p.id;});});
       if(typeof adminSel!=="undefined"&&adminSel.has(oldId)){
         adminSel.delete(oldId);adminSel.add(p.id);}}
-    saved.push(row);};
-  /* منتج بلا _sbId لكن له كود موجود في القاعدة: حدّث بالكود واعتمد
-     معرف الصف الموجود، لا تُدرج نسخة ثانية تصطدم بقيد التفرد */
-  for(const p of items){
-    try{
-      const row=sbProductRow(p);
-      const conflict=row.id!=null?"id":(row.code?"code":null);
-      const r=await sbPost("rukn_products",row,extras,conflict);
-      adopt(p,Array.isArray(r)?r[0]:r);
-    }catch(e){failed.push({product:p,error:e});}}
+    saved.push(row);return true;};
+  /* حفظ مجموعة واحدة: دفعة POST واحدة، وعند فشلها صفًا صفًا لعزل المسبب.
+     منتج بلا _sbId لكن له كود موجود: on_conflict=code يحدّث ولا يكرر */
+  const saveGroup=async(group,conflict)=>{
+    for(let i=0;i<group.length;i+=100){
+      const chunk=[];
+      group.slice(i,i+100).forEach(p=>{
+        try{chunk.push({p,row:sbProductRow(p)});}
+        catch(e){failed.push({product:p,error:e});done++;}});
+      if(!chunk.length){progress();continue;}
+      let rows=null;
+      try{const r=await sbPost("rukn_products",chunk.map(c=>c.row),extras,conflict);
+        rows=Array.isArray(r)?r:(r?[r]:[]);}
+      catch(e){rows=null;}
+      if(rows){
+        const byId={},byCode={};
+        rows.forEach(r=>{if(r.id!=null)byId[String(r.id)]=r;
+          if(r.code)byCode[r.code]=r;});
+        chunk.forEach((c,idx)=>{
+          const row=(c.row.id!=null&&byId[String(c.row.id)])
+            ||(c.row.code&&byCode[c.row.code])
+            ||(rows.length===chunk.length?rows[idx]:null);
+          /* صف لم يرجع من الخادم = لم يُحفظ، لا نجاح صامت */
+          if(!row||!adopt(c.p,row))
+            failed.push({product:c.p,error:new Error("لم يؤكد الخادم حفظ المنتج")});
+          done++;});
+      }else{
+        for(const c of chunk){
+          try{const r=await sbPost("rukn_products",c.row,extras,conflict);
+            const row=Array.isArray(r)?r[0]:r;
+            if(!adopt(c.p,row))throw new Error("لم يؤكد الخادم حفظ المنتج");}
+          catch(e){failed.push({product:c.p,error:e});}
+          done++;progress();}
+      }
+      progress();}};
+  await saveGroup(items.filter(p=>p._sbId!=null),"id");
+  await saveGroup(items.filter(p=>p._sbId==null&&p.code),"code");
+  await saveGroup(items.filter(p=>p._sbId==null&&!p.code),null);
   return {saved,failed};}
 async function sbDeleteProducts(list){if(!sbConfigured())return;
   const ids=list.map(p=>p._sbId).filter(x=>x!=null);
@@ -1327,7 +1379,9 @@ function sbRestore(snap){const d=JSON.parse(snap);
   S.products=d.products;S.offers=d.offers;S.cart=d.cart;
   S.cats=d.cats;S.companies=d.companies;}
 async function sbSyncProducts(list,snap){if(!sbConfigured())return true;
-  try{const r=await sbUpsertProducts(list);save();
+  try{const r=await sbUpsertProducts(list,list.length>20
+      ?(done,total)=>toast("جارٍ حفظ "+done+" من "+total+" منتج — لا تغلق الصفحة"):null);
+    save();
     if(r.failed.length){
       /* نجاح جزئي: لا نتراجع عن الناجح، ونبلغ بالعددين */
       if(typeof view==="undefined"||view!=="productEdit")render();
@@ -2547,7 +2601,7 @@ function adminSettings(){const st=S.settings;
       :'<input id="tx_'+f[0]+'" value="'+esc(T(f[0]))+'">')).join("")
   +'<button class="ghostbtn" onclick="resetTexts()">↩️ إعادة تعيين النصوص للافتراضي</button></div>'
   +'<button class="bigbtn" onclick="saveSettings()">حفظ كل الإعدادات</button>'
-  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.2</p>';}
+  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.3</p>';}
 async function resetTexts(){if(!confirm("إعادة كل نصوص الواجهة للافتراضي؟"))return;
   S.settings.texts=defaultTexts();
   if(sbConfigured()){try{await sbSaveSettings();}
