@@ -3,6 +3,20 @@
 -- قبل النشر: انشر عميل 13.7 معه أو بعده مباشرة (العميل يقرأ rukn_catalog).
 begin;
 
+-- دفاعي: تطبيع قيم توفر قديمة غير مسموحة (out/soon/low/auto) كما في
+-- 005، حتى لا يصطدم أي تحديث لاحق بقيد rukn_products_availability_check
+-- إن نُفّذ هذا الملف وحده أو أُعيد تشغيله. لا أثر إن كانت القيم صالحة.
+update public.rukn_products
+set availability = case availability
+  when 'out' then 'out_of_stock'
+  when 'soon' then 'preorder'
+  when 'low' then 'available'
+  when 'auto' then 'available'
+  else case when stock_pieces > 0 then 'available' else 'out_of_stock' end
+end
+where availability is null
+   or availability not in ('available', 'out_of_stock', 'preorder');
+
 -- أعمدة العروض/المنتج الاختيارية إن لم تكن migration2/4 قد نُفذت
 alter table public.rukn_products
   add column if not exists icon_cat text,

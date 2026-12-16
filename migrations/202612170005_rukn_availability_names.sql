@@ -1,7 +1,32 @@
 -- ركن العمارية 13.7 (1): إصلاح التوفر + أسماء أول 95
--- آمن وقابل لإعادة التشغيل. لا يمس أسعارًا ولا مخزونًا.
+-- آمن وقابل لإعادة التشغيل. لا يمس أسعارًا ولا مخزونًا ولا أكوادًا.
+-- إصلاح بعد فشل حي 2026-12-17: صفوف قديمة بقيم عميل (out/soon/low/auto)
+-- تخالف قيد الأساس rukn_products_availability_check (available/
+-- out_of_stock/preorder فقط، وmigration2 لم يُنفَّذ حيًا)، وأي تحديث
+-- يلمسها يفشل 23514. لذلك التطبيع أولًا قبل أي تحديث آخر.
 begin;
--- preorder مع مخزون فعلي لا يُشترى في الخادم؛ يعود متاحًا.
+-- 1) تطبيع كل قيمة غير مسموحة إلى مكافئها المسموح.
+--    تحديث الصف لقيمة صالحة يمر بالقيد (الفحص على الصف الجديد).
+update public.rukn_products
+set availability = case availability
+  when 'out' then 'out_of_stock'
+  when 'soon' then 'preorder'
+  when 'low' then 'available'
+  when 'auto' then 'available'
+  else case when stock_pieces > 0 then 'available' else 'out_of_stock' end
+end
+where availability is null
+   or availability not in ('available', 'out_of_stock', 'preorder');
+-- 2) تثبيت القيد بالاسم والقيم الصحيحة (يزيل أي نسخة أوسع من
+--    migration2 إن وُجدت، وكل الصفوف صالحة الآن فلا يفشل التحقق).
+alter table public.rukn_products
+  drop constraint if exists rukn_products_availability_check;
+alter table public.rukn_products
+  drop constraint if exists rukn_products_availability_chk;
+alter table public.rukn_products
+  add constraint rukn_products_availability_check
+  check (availability in ('available', 'out_of_stock', 'preorder'));
+-- 3) preorder مع مخزون فعلي لا يُشترى في الخادم؛ يعود متاحًا.
 -- من مخزونه صفر يبقى preorder كما هو.
 update public.rukn_products
 set availability='available'
