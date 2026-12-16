@@ -239,7 +239,7 @@ body.dark .offbadge{background:#3b1220;color:#fda4af;border-color:#5b2135}
 }
 
 
-/* إصدار 13.3: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
+/* إصدار 13.4: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
 .aprod{grid-template-columns:26px 64px minmax(0,1fr)}
 .aprod.sel{background:var(--chip);border-radius:14px;margin-inline:-8px;padding-inline:8px}
 .aprod-check{width:22px;height:22px;margin-top:6px;flex:none}
@@ -252,6 +252,12 @@ body.dark .offbadge{background:#3b1220;color:#fda4af;border-color:#5b2135}
 .bulkbar input[type=number]{width:150px;flex:none;padding:8px 10px}
 .bulkbar .check{margin:0}
 .bulkbar .check input{width:22px;height:22px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:4px}
+.fgrid label.f{margin:6px 0 4px}.fgrid select{width:100%}
+.qtychips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.qtychip{min-height:40px;padding:7px 12px;border-radius:999px;background:var(--chip);color:var(--text);font-weight:800;font-size:13px;border:1px solid var(--line)}
+.qtychip.on{background:var(--brand,#044d24);color:#fff;border-color:transparent}
+@media(max-width:380px){.fgrid{grid-template-columns:1fr 1fr;gap:6px}}
 @media(min-width:700px){.specgrid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:380px){.aprod{grid-template-columns:24px 52px minmax(0,1fr);gap:8px}.aprod .tile{width:52px;height:52px}.bulkbar input[type=number]{width:128px}}
 </style>
@@ -281,7 +287,7 @@ body.dark .offbadge{background:#3b1220;color:#fda4af;border-color:#5b2135}
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
-/* ركن العمارية — إصدار 13.3 — كل شيء داخل التطبيق بعيدًا عن واتساب.
+/* ركن العمارية — إصدار 13.4 — كل شيء داخل التطبيق بعيدًا عن واتساب.
    ============================================================
    ربط Supabase (يا خالد، هنا فقط):
    مشروع Rukn Al Amaria الحي مربوط أدناه بالمفتاح المنشور فقط.
@@ -371,6 +377,7 @@ function normalizeProduct(p,i){p=p||{};const ppc=Math.max(1,Math.round(+p.pieces
   if(p._sbId!=null)out._sbId=p._sbId;
   if(p._catId!=null)out._catId=p._catId;
   if(p._companyId!=null)out._companyId=p._companyId;
+  if(p._created)out._created=p._created;
   return out;}
 function seedProducts(){return SEED.map((s,i)=>normalizeProduct({id:"p"+(i+1),code:"RK-"+String(i+1).padStart(3,"0"),
   barcode:"6281000"+String(100000+i),name:s[0],cat:s[1],unit:s[2],pieceSize:s[2],piecesPerCarton:SEED_PPC[i]||6,
@@ -1095,7 +1102,7 @@ function sbMapProduct(row){row=row||{};
     availability:sbAvailFromDb(row.availability),
     offer:!!row.is_offer,
     oldPrice:row.old_price!=null?+row.old_price:null,
-    active:row.active!==false});}
+    active:row.active!==false,_created:row.created_at||""});}
 function sbMapOffer(row,items){row=row||{};items=Array.isArray(items)?items:[];
   const type=SB_OFFER_FROM_DB[row.offer_type]||"percent";
   const ids=items.map(i=>String(i.product_id));
@@ -1958,6 +1965,9 @@ function adminOrders(){return S.orders.length?S.orders.map(o=>'<div class="card"
   +'<div class="trow total"><span>الإجمالي (عند الاستلام)</span><span>'+money(o.total)+'</span></div></div>').join("")
   :'<div class="empty"><span class="big">🧾</span>لا توجد طلبات بعد</div>';}
 let adminQ="",adminCompany="كل الشركات",pfImage="",pfImageFileObj=null;
+let adminCat="كل الأقسام",adminStatus="all",adminQty="all",adminAvail="all",adminSort="name",adminDir="asc",adminShown=50;
+function adminResetShown(){adminShown=50;}
+function adminClearFilters(){adminQ="";adminCompany="كل الشركات";adminCat="كل الأقسام";adminStatus="all";adminQty="all";adminAvail="all";adminSort="name";adminDir="asc";adminShown=50;render();}
 /* مسودة نموذج المنتج: حفظ تلقائي حتى لا تضيع البيانات عند فشل الحفظ */
 const PF_DRAFT_KEY="rukn_pf_draft_v1";
 const PF_FIELDS=["pfNameEn","pfName","pfCompany","pfCat","pfCode","pfBarcode","pfDesc",
@@ -2024,6 +2034,7 @@ function toggleSelectAllVisible(checked){
   const y=window.scrollY;render();window.scrollTo(0,y);}
 async function bulkSetActive(active){const list=selectedProducts();
   if(!list.length)return toast("حدد منتجًا واحدًا على الأقل");
+  if(!confirm((active?"إظهار ":"إخفاء ")+list.length+" منتج محدد "+(active?"للعملاء؟":"عن العملاء؟")))return;
   const snap=sbSnapshot();list.forEach(p=>{p.active=active;});
   save();render();
   if(await sbSyncProducts(list,snap))
@@ -2052,35 +2063,86 @@ async function bulkPriceAdjust(){const list=selectedProducts();
   save();render();
   if(await sbSyncProducts(list,snap))
     toast("تم تعديل أسعار "+list.length+" منتج بنسبة "+pct+"٪ ✅");}
-function adminProducts(){
-  const q=adminQ.trim();
-  const list=S.products.filter(p=>(adminCompany==="كل الشركات"||p.company===adminCompany)
+
+/* ===== فلترة وترتيب منتجات الإدارة 13.4 (قابل للاختبار) ===== */
+function adminQtyGroup(p){const st=+p.stock||0;return st<=0?"zero":st<=10?"low":"ok";}
+function adminFilterProducts(products,f){f=f||{};const q=String(f.q||"").trim();
+  let list=(products||[]).filter(p=>
+    (!f.company||f.company==="كل الشركات"||p.company===f.company)
+    &&(!f.cat||f.cat==="كل الأقسام"||p.cat===f.cat)
+    &&(!f.status||f.status==="all"||(f.status==="active"?p.active!==false:p.active===false))
+    &&(!f.qty||f.qty==="all"||adminQtyGroup(p)===f.qty)
+    &&(!f.avail||f.avail==="all"||availability(p).code===f.avail)
     &&(!q||(p.name+" "+(p.nameEn||"")+" "+p.cat+" "+(p.company||"")+" "+(p.code||"")+" "+(p.barcode||"")).includes(q)));
+  const dir=f.dir==="desc"?-1:1,sort=f.sort||"name";
+  const key=p=>sort==="price"?+p.pieceRetail||0:sort==="qty"?+p.stock||0
+    :sort==="newest"?(p._created?Date.parse(p._created)||0:0):0;
+  list=list.map((p,i)=>[p,i]).sort((a,b)=>{
+    let c=sort==="name"?String(a[0].name).localeCompare(String(b[0].name),"ar"):key(a[0])-key(b[0]);
+    if(sort==="newest"&&!a[0]._created&&!b[0]._created)c=a[1]-b[1];
+    return (c||a[1]-b[1])*dir;}).map(x=>x[0]);
+  return list;}
+function adminProductStats(products){const ps=products||[];
+  return {total:ps.length,active:ps.filter(p=>p.active!==false).length,
+    zero:ps.filter(p=>adminQtyGroup(p)==="zero").length,
+    low:ps.filter(p=>adminQtyGroup(p)==="low").length,
+    ok:ps.filter(p=>adminQtyGroup(p)==="ok").length,
+    stockValue:r2(ps.reduce((a,p)=>a+Math.max(0,+p.stock||0)*(+p.pieceRetail||0),0))};}
+function adminProducts(){
+  const f={q:adminQ,company:adminCompany,cat:adminCat,status:adminStatus,qty:adminQty,avail:adminAvail,sort:adminSort,dir:adminDir};
+  const list=adminFilterProducts(S.products,f);
+  const base=adminFilterProducts(S.products,{...f,qty:"all"});
+  const qc={all:base.length,zero:0,low:0,ok:0};base.forEach(p=>qc[adminQtyGroup(p)]++);
+  const stats=adminProductStats(S.products);
+  const shown=list.slice(0,adminShown);
   adminVisibleIds=list.map(p=>p.id);
   adminSel.forEach(id=>{if(!S.products.some(p=>p.id===id))adminSel.delete(id);});
   const selCount=selectedProducts().length;
   const allVisible=list.length>0&&list.every(p=>adminSel.has(p.id));
   const sellLabel={both:"حبة وكرتون",piece:"حبة فقط",carton:"كرتون فقط"};
   const availLabel={auto:"تلقائي حسب المخزون",available:"متوفر",low:"كمية قليلة",out:"نفدت الكمية",soon:"قريبًا"};
+  const opt=(v,label,cur)=>'<option value="'+v+'"'+(cur===v?" selected":"")+'>'+label+'</option>';
+  const chip=(v,label)=>'<button class="qtychip'+(adminQty===v?" on":"")+'" onclick="adminQty=\''+v+'\';adminResetShown();render()">'+label+' ('+qc[v]+')</button>';
   return '<button class="bigbtn" style="margin-top:0" onclick="openProduct(null)">➕ إضافة منتج جديد</button>'
-  +'<div class="search" style="margin-top:12px"><span>🔎</span><input placeholder="ابحث بالاسم أو الشركة أو الكود أو الباركود…" value="'+esc(adminQ)+'" oninput="adminQ=this.value;render();const i=document.querySelector(\'.search input\');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></div>'
-  +'<label class="f">فلترة بالشركة</label><select onchange="adminCompany=this.value;render()">'
-  +['كل الشركات',...(S.companies||[])].map(c=>'<option'+(adminCompany===c?" selected":"")+'>'+esc(c)+'</option>').join("")+'</select>'
+  +'<div class="stats" style="margin-top:12px">'
+  +'<div class="stat"><b>'+stats.total+'</b><span>إجمالي المنتجات</span></div>'
+  +'<div class="stat"><b>'+stats.active+'</b><span>مفعّل ويظهر للعملاء</span></div>'
+  +'<div class="stat"><b>'+stats.zero+'</b><span>صفر كمية (نفدت)</span></div>'
+  +'<div class="stat"><b>'+stats.low+'</b><span>كمية قليلة (≤10)</span></div>'
+  +'<div class="stat"><b>'+money(stats.stockValue)+'</b><span>قيمة المخزون تقريبًا بسعر تجزئة الحبة</span></div></div>'
+  +'<div class="search"><span>🔎</span><input placeholder="ابحث بالاسم أو الشركة أو الكود أو الباركود…" value="'+esc(adminQ)+'" oninput="adminQ=this.value;adminResetShown();render();const i=document.querySelector(\'.search input\');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></div>'
+  +'<div class="qtychips" aria-label="فلترة بالكمية">'+chip("all","الكل")+chip("zero","صفر — نفدت")+chip("low","قليلة ≤10")+chip("ok","متوفرة")+'</div>'
+  +'<div class="fgrid">'
+  +'<div><label class="f">الشركة</label><select onchange="adminCompany=this.value;adminResetShown();render()">'
+  +['كل الشركات',...(S.companies||[])].map(c=>'<option'+(adminCompany===c?" selected":"")+'>'+esc(c)+'</option>').join("")+'</select></div>'
+  +'<div><label class="f">القسم</label><select onchange="adminCat=this.value;adminResetShown();render()">'
+  +['كل الأقسام',...new Set([...(S.cats||[]),...S.products.map(p=>p.cat).filter(Boolean)])].map(c=>'<option'+(adminCat===c?" selected":"")+'>'+esc(c)+'</option>').join("")+'</select></div>'
+  +'<div><label class="f">الحالة</label><select onchange="adminStatus=this.value;adminResetShown();render()">'
+  +opt("all","الكل",adminStatus)+opt("active","مفعّل — ظاهر",adminStatus)+opt("hidden","موقوف — مخفي",adminStatus)+'</select></div>'
+  +'<div><label class="f">التوفر</label><select onchange="adminAvail=this.value;adminResetShown();render()">'
+  +opt("all","الكل",adminAvail)+opt("available","متوفر",adminAvail)+opt("low","كمية قليلة",adminAvail)+opt("out","نفدت الكمية",adminAvail)+opt("soon","قريبًا",adminAvail)+opt("expired","منتهي الصلاحية",adminAvail)+opt("hidden","موقوف",adminAvail)+'</select></div>'
+  +'<div><label class="f">الترتيب</label><select onchange="adminSort=this.value;adminResetShown();render()">'
+  +opt("name","بالاسم",adminSort)+opt("price","بسعر الحبة",adminSort)+opt("qty","بالكمية",adminSort)+opt("newest","الأحدث",adminSort)+'</select></div>'
+  +'<div><label class="f">الاتجاه</label><select onchange="adminDir=this.value;adminResetShown();render()">'
+  +opt("asc","تصاعدي",adminDir)+opt("desc","تنازلي",adminDir)+'</select></div></div>'
+  +'<div class="btnrow"><button class="ghostbtn" onclick="adminClearFilters()">🧹 مسح الفلاتر</button>'
+  +'<span class="pill new">النتائج: '+list.length+' من '+stats.total+'</span></div>'
   +'<div class="btnrow"><button class="ghostbtn" onclick="exportProducts(\'xlsx\')">⬇️ تصدير الكل إكسل</button>'
   +'<button class="ghostbtn" onclick="exportProducts(\'csv\')">⬇️ تصدير الكل CSV</button></div>'
   +'<div class="bulkbar">'
-  +'<label class="check"><input type="checkbox" onchange="toggleSelectAllVisible(this.checked)"'+(allVisible?" checked":"")+'> تحديد الظاهر ('+list.length+')</label>'
+  +'<label class="check"><input type="checkbox" onchange="toggleSelectAllVisible(this.checked)"'+(allVisible?" checked":"")+'> تحديد كل المفلتر ('+list.length+')</label>'
   +'<span class="pill '+(selCount?"new":"")+'">المحدد: '+selCount+'</span>'
-  +'<button class="minibtn" onclick="bulkSetActive(true)">✅ تفعيل المحدد</button>'
-  +'<button class="minibtn" onclick="bulkSetActive(false)">⏸️ إيقاف المحدد</button>'
+  +'<button class="minibtn" onclick="bulkSetActive(true)">👁️ إظهار المحدد</button>'
+  +'<button class="minibtn" onclick="bulkSetActive(false)">🙈 إخفاء المحدد</button>'
   +'<button class="minibtn danger" onclick="bulkDelete()">🗑️ حذف المحدد</button>'
   +'<button class="minibtn" onclick="exportSelected(\'xlsx\')">⬇️ إكسل المحدد</button>'
   +'<button class="minibtn" onclick="exportSelected(\'csv\')">⬇️ CSV المحدد</button>'
   +'<input type="number" inputmode="decimal" id="bulkPct" placeholder="نسبة ٪: 5 أو -10" value="'+esc(bulkPctVal)+'" oninput="bulkPctVal=this.value">'
   +'<button class="minibtn" onclick="bulkPriceAdjust()">💰 تعديل أسعار المحدد بالنسبة</button>'
+  +'<p class="note" style="flex-basis:100%;margin:0">«تحديد كل المفلتر» يشمل كل النتائج المطابقة للفلاتر ('+list.length+')، لا المعروض على الشاشة فقط ('+shown.length+'). لإخفاء صفر الكمية: اختر فلتر «صفر — نفدت» ثم حدّد الكل ثم «إخفاء المحدد».</p>'
   +'</div>'
-  +'<div class="card" style="margin-top:12px"><b>المنتجات ('+list.length+') — كل التفاصيل ظاهرة دون فتح كل منتج</b>'
-  +(list.length?list.map(p=>{const av=availability(p),ppc=piecesPer(p);
+  +'<div class="card" style="margin-top:12px"><b>المنتجات ('+list.length+') — معروض '+shown.length+' — كل التفاصيل ظاهرة دون فتح كل منتج</b>'
++(shown.length?shown.map(p=>{const av=availability(p),ppc=piecesPer(p);
     const cartons=Math.floor(p.stock/ppc),remPieces=p.stock-cartons*ppc;
     const cell=(label,val,full)=>'<div'+(full?' class="full"':"")+'><span>'+label+'</span>'+val+'</div>';
     const details=[
@@ -2115,7 +2177,7 @@ function adminProducts(){
     +'</div></div>';}).join("")
     :'<p class="note">'+(sbConfigured()&&!S.products.length
       ?"الكتالوج فارغ حاليًا — لم تُضف منتجات بعد في قاعدة البيانات. أضف منتجًا جديدًا أو استورد من إكسل."
-      :"لا منتجات مطابقة")+'</p>')+'</div>';}
+      :"لا منتجات مطابقة")+'</p>')+(list.length>shown.length?'<button class="bigbtn" onclick="adminShown+=50;render()">عرض المزيد ('+(list.length-shown.length)+' متبقٍ)</button>':"")+'</div>';}
 function pfCalc(){const el=$("pfSummary");if(!el)return;
   const ppc=Math.max(1,parseInt($("pfPpc").value,10)||1);
   const piece=parseFloat($("pfPiecePrice").value)||0;
@@ -2601,7 +2663,7 @@ function adminSettings(){const st=S.settings;
       :'<input id="tx_'+f[0]+'" value="'+esc(T(f[0]))+'">')).join("")
   +'<button class="ghostbtn" onclick="resetTexts()">↩️ إعادة تعيين النصوص للافتراضي</button></div>'
   +'<button class="bigbtn" onclick="saveSettings()">حفظ كل الإعدادات</button>'
-  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.3</p>';}
+  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.4</p>';}
 async function resetTexts(){if(!confirm("إعادة كل نصوص الواجهة للافتراضي؟"))return;
   S.settings.texts=defaultTexts();
   if(sbConfigured()){try{await sbSaveSettings();}
@@ -2663,7 +2725,7 @@ function init(){load();$("logoIc").innerHTML=LOGO;$("splashLogo").innerHTML=LOGO
       sbCompleteOAuth(op).then(start,start);
     }else start();}}
 if(typeof document!=="undefined")init();
-if(typeof module!=="undefined"&&module.exports){module.exports={SEED,seedProducts,seedOffers,normalizeProduct,availability,offerActive,offerDesc,computeOffers,freshState,migrate,defaultSettings,defaultTexts,unitPrice,packPrice,allowedPack,stateType,cartKey,cartLines,totals,placeOrder,registerUser,loginUser,parseCSV,parseXlsx,validateImport,applyImport,templateRows,exportRows,toCSV,makeXlsx,SUPABASE,sbConfigured,sbMapProduct,sbMapOffer,sbProductRow,sbOfferRow,sbCategoryRow,sbCompanyRow,sbSettingsRows,sbAvailToDb,sbAvailFromDb,sbApplySettings,appThemeOf,filterList,PF_DRAFT_KEY,pfDraftSaveTo,pfDraftLoadFrom,pfDraftClearIn,applyPricePercent,selectedExportRows,isStoreAdmin,sbSetLocalUser,sbParseOAuthParams,sbProviderKnownEnabled,sbUpsertProducts};}
+if(typeof module!=="undefined"&&module.exports){module.exports={SEED,seedProducts,seedOffers,normalizeProduct,availability,offerActive,offerDesc,computeOffers,freshState,migrate,defaultSettings,defaultTexts,unitPrice,packPrice,allowedPack,stateType,cartKey,cartLines,totals,placeOrder,registerUser,loginUser,parseCSV,parseXlsx,validateImport,applyImport,templateRows,exportRows,toCSV,makeXlsx,SUPABASE,sbConfigured,sbMapProduct,sbMapOffer,sbProductRow,sbOfferRow,sbCategoryRow,sbCompanyRow,sbSettingsRows,sbAvailToDb,sbAvailFromDb,sbApplySettings,appThemeOf,filterList,PF_DRAFT_KEY,pfDraftSaveTo,pfDraftLoadFrom,pfDraftClearIn,applyPricePercent,selectedExportRows,adminFilterProducts,adminProductStats,adminQtyGroup,isStoreAdmin,sbSetLocalUser,sbParseOAuthParams,sbProviderKnownEnabled,sbUpsertProducts};}
 </script>
 </body>
 </html>
