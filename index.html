@@ -245,7 +245,7 @@ body.dark .offbadge{background:#3b1220;color:#fda4af;border-color:#5b2135}
 }
 
 
-/* إصدار 13.16: طلبات ومناديب توصيل — حالات واضحة بزر الخطوة التالية، تعيين مندوب، شاشة مندوب، تحصيل وتسوية يومية. 13.15: قالب بطاقة ثابت بوضوح متاجر كبرى بهوية اللوجو: صورة 1:1، سعر أكبر من الاسم، أخضر للخصم فقط، شارة واحدة، عدّاد مكان زر الإضافة. إصدار 13.14: علامة AM بلا اسم أيقونة تطبيق ومتصفح ورأس صغير، واللوجو الكامل للفاتورة والبداية. 13.13: لوجو ركن العمارية الحقيقي AM افتراضيًا وهوية أزرق/أحمر/أخضر. 13.12: صفحة إدارة منفصلة admin.html للمالك فقط بنفس كود التطبيق. 13.11: واجهة رئيسية نظيفة وصور أقسام من منتجاتها وفلتر شركات منسدل. 13.10: نافذة في السلة ومشاركة برابط واشترِ الآن. 13.9: صفحة منتج احترافية وسعر شامل الضريبة موضّح. 13.8: لوجو وبيانات شركة ورقم ضريبي وفاتورة شراء وإيميل. 13.7: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
+/* إصدار 13.17: المندوب يستلم طلبات متعددة مرتبة بالأقدم مع عدّاد ومبلغ تحصيل إجمالي، والمالك يرى عدد ما مع المندوب قبل التعيين. 13.16: طلبات ومناديب توصيل — حالات واضحة بزر الخطوة التالية، تعيين مندوب، شاشة مندوب، تحصيل وتسوية يومية. 13.15: قالب بطاقة ثابت بوضوح متاجر كبرى بهوية اللوجو: صورة 1:1، سعر أكبر من الاسم، أخضر للخصم فقط، شارة واحدة، عدّاد مكان زر الإضافة. إصدار 13.14: علامة AM بلا اسم أيقونة تطبيق ومتصفح ورأس صغير، واللوجو الكامل للفاتورة والبداية. 13.13: لوجو ركن العمارية الحقيقي AM افتراضيًا وهوية أزرق/أحمر/أخضر. 13.12: صفحة إدارة منفصلة admin.html للمالك فقط بنفس كود التطبيق. 13.11: واجهة رئيسية نظيفة وصور أقسام من منتجاتها وفلتر شركات منسدل. 13.10: نافذة في السلة ومشاركة برابط واشترِ الآن. 13.9: صفحة منتج احترافية وسعر شامل الضريبة موضّح. 13.8: لوجو وبيانات شركة ورقم ضريبي وفاتورة شراء وإيميل. 13.7: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
 .aprod{grid-template-columns:26px 64px minmax(0,1fr)}
 .aprod.sel{background:var(--chip);border-radius:14px;margin-inline:-8px;padding-inline:8px}
 .aprod-check{width:22px;height:22px;margin-top:6px;flex:none}
@@ -2220,6 +2220,17 @@ function driverSettlement(orders,driverId,day){
 function driversToday(orders,drivers,day){
   return (drivers||[]).map(d=>Object.assign({driver:d},
     driverSettlement(orders,d._sbId||d.id,day)));}
+/* طلبات متعددة مع مندوب واحد: كل طلب مستقل، مرتبة بالأقدم إسنادًا */
+function driverActiveOrders(orders,driverId){
+  return (orders||[]).filter(o=>o.driverId
+    &&String(o.driverId)===String(driverId)
+    &&!["تم التسليم","ملغي"].includes(o.status))
+    .slice().sort((a,b)=>String(a.assignedAt||a.date||"")
+      .localeCompare(String(b.assignedAt||b.date||"")));}
+function driverLoad(orders,driverId){
+  const list=driverActiveOrders(orders,driverId);
+  return {driverId,count:list.length,orders:list,
+    collectTotal:r2(list.reduce((x,o)=>x+(+o.total||0),0))};}
 let sbDeliveryMode="unknown";
 function sbOrderDeliveryRow(o){return {status:SB_STATUS_TO[o.status]||"pending",
   driver_id:/^[0-9a-f-]{36}$/i.test(String(o.driverId||""))?o.driverId:null,
@@ -2269,7 +2280,7 @@ function makeBackup(state){const data={};
     state[k]==null?(k==="settings"?{}:[]):state[k]));});
   data.catImages=JSON.parse(JSON.stringify(state.catImages||{}));
   data.closingSettings=JSON.parse(JSON.stringify(state.closingSettings||{}));
-  return {app:"rukn-alamaria",kind:"full-backup",version:"13.16",
+  return {app:"rukn-alamaria",kind:"full-backup",version:"13.17",
     exportedAt:new Date().toISOString(),data};}
 function backupCounts(b){const d=(b&&b.data)||{};const out={};
   BACKUP_SECTIONS.forEach(k=>{out[k]=Array.isArray(d[k])?d[k].length
@@ -3044,7 +3055,9 @@ function orderNextHTML(o,forDriver){
   if(nx.action==="assign"){
     const ds=(S.drivers||[]).filter(d=>d.active!==false);
     return ds.length?'<div class="collectbox"><select id="drv_'+esc(o.id)+'">'
-      +ds.map(d=>'<option value="'+esc(d.id)+'">🛵 '+esc(d.name)+' · '+esc(d.phone||"")+'</option>').join("")
+      +ds.map(d=>{const ld=driverLoad(S.orders,d._sbId||d.id);
+        return '<option value="'+esc(d.id)+'">🛵 '+esc(d.name)+' · '+esc(d.phone||"")
+        +' · معه '+ld.count+' طلب ('+money(ld.collectTotal)+')</option>';}).join("")
       +'</select><button class="nextbtn" style="margin-top:0" onclick="assignOrderDriver(\''+o.id+'\')">سلّم الطلب للمندوب</button></div>'
       :'<p class="note">لا مناديب بعد — أضف مندوبًا من تبويب «المناديب» أولًا.</p>';}
   if(nx.action==="deliver")return '<div class="collectbox">'
@@ -3120,6 +3133,8 @@ function adminDrivers(){
   +(rows.length?rows.map(r=>'<div class="card"><b>🛵 '+esc(r.driver.name)+'</b> '
     +'<span class="punit">'+esc(r.driver.phone||"")+' · '+esc(r.driver.email||"")
     +(r.driver._sbId?' · مرتبط بحسابه ✅':' · غير مرتبط بحساب بعد ⚠️')+'</span>'
+    +'<div class="trow"><span>معه الآن</span><b>'+driverLoad(S.orders,r.driver._sbId||r.driver.id).count+' طلب · تحصيل '
+    +money(driverLoad(S.orders,r.driver._sbId||r.driver.id).collectTotal)+'</b></div>'
     +'<div class="trow"><span>سلّم اليوم</span><b>'+r.count+' طلب</b></div>'
     +'<div class="trow"><span>نقدي حصّله (يُسلَّم للمحل)</span><b>'+money(r.cashTotal)+'</b></div>'
     +'<div class="trow"><span>شبكة حصّلها</span><b>'+money(r.cardTotal)+'</b></div>'
@@ -3178,13 +3193,18 @@ function vDriver(){
     +'<button class="bigbtn" onclick="doLogin()">تسجيل دخول المندوب</button></div></div>';return;}
   startDriverPolling();
   const mine=myDriverOrders();
-  const active=mine.filter(o=>!["تم التسليم","ملغي"].includes(o.status));
+  const active=mine.filter(o=>!["تم التسليم","ملغي"].includes(o.status))
+    .slice().sort((a,b)=>String(a.assignedAt||a.date||"")
+      .localeCompare(String(b.assignedAt||b.date||"")));
+  const collectTotal=r2(active.reduce((x,o)=>x+(+o.total||0),0));
   const done=mine.filter(o=>o.status==="تم التسليم"&&riyadhDay(o.deliveredAt||o.date)===todayRiyadh());
   const settle=driverSettlement(mine,sbVerifiedUserId||(mine[0]&&mine[0].driverId),todayRiyadh());
   $("view").innerHTML='<h2 class="sec">🛵 طلباتي للتوصيل</h2>'
   +'<div class="stats"><div class="stat"><b>'+active.length+'</b><span>طلب معي الآن</span></div>'
   +'<div class="stat"><b>'+done.length+'</b><span>سلّمت اليوم</span></div>'
+  +'<div class="stat"><b>'+money(collectTotal)+'</b><span>إجمالي تحصيل طلباتي</span></div>'
   +'<div class="stat"><b>'+money(settle.cashTotal)+'</b><span>نقدي معي للمحل</span></div></div>'
+  +'<p class="note">طلباتك مرتبة بالأقدم إسنادًا، وكل طلب حالته مستقلة — سلّم بأي ترتيب يناسب طريقك.</p>'
   +'<button class="ghostbtn" onclick="refreshDriverOrders(true)">🔄 تحديث الطلبات</button>'
   +(active.length?active.map(o=>'<div class="card"><b>'+o.id+' — '+esc(o.name)+'</b> '
     +'<span class="status">'+o.status+'</span>'
@@ -4490,7 +4510,7 @@ function adminSettings(){const st=S.settings;
   +'<input type="file" accept=".json,application/json" onchange="previewBackup(this)">'
   +'<div id="backupPreview"></div></div>'
   +'<button class="bigbtn" onclick="saveSettings()">حفظ كل الإعدادات</button>'
-  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.16</p>';}
+  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.17</p>';}
 let pendingBackup=null;
 function exportBackup(){const b=makeBackup(S);
   downloadFile("نسخة-ركن-العمارية-"+todayRiyadh()+".json",
@@ -4633,7 +4653,7 @@ function init(){load();$("logoIc").innerHTML='<img src="'+DEFAULT_LOGO+'" alt="�
     }else start();}}
 if(typeof document!=="undefined")init();
 if(typeof module!=="undefined"&&module.exports){module.exports={SEED,seedProducts,seedOffers,normalizeProduct,availability,offerActive,offerDesc,computeOffers,freshState,migrate,defaultSettings,defaultTexts,unitPrice,packPrice,allowedPack,stateType,cartKey,cartLines,totals,placeOrder,registerUser,loginUser,parseCSV,parseXlsx,validateImport,applyImport,templateRows,exportRows,toCSV,makeXlsx,SUPABASE,sbConfigured,sbMapProduct,sbMapOffer,sbProductRow,sbOfferRow,sbCategoryRow,sbCompanyRow,sbSettingsRows,sbAvailToDb,sbAvailFromDb,sbApplySettings,appThemeOf,filterList,PF_DRAFT_KEY,pfDraftSaveTo,pfDraftLoadFrom,pfDraftClearIn,applyPricePercent,selectedExportRows,adminFilterProducts,adminProductStats,adminQtyGroup,isStoreAdmin,sbSetLocalUser,sbParseOAuthParams,sbProviderKnownEnabled,sbUpsertProducts,riyadhDay,shiftDay,salesSummary,salesPeriods,salesByDay,topProducts,salesBreakdown,expectedCash,closingCalc,closingsMonthTotals,findClosing,closingText,sbMapOrder,IMPORT_HEADERS,stocktakeLine,stocktakeReport,applyStocktake,stocktakeText,STOCKTAKE_HEADERS,stocktakeSheetRows,stocktakeTemplateRows,parseStocktakeRows,stocktakeImportConflicts,applyStocktakeImport,PURCHASE_HEADERS,purchaseTemplateRows,parsePurchaseRows,purchaseTotals,applyPurchase,cancelPurchase,BACKUP_SECTIONS,makeBackup,backupCounts,
-parseBackup,applyBackupLocal,newOrdersSince,orderSeenIds,validVatNumber,taxInPrice,discountInfo,unitPriceNote,similarProducts,productRef,productLink,parseProductRef,findProductByRef,shareText,catRepImage,maxPackFor,reorderPlan,companyInfo,logoSrc,markSrc,DEFAULT_LOGO,DEFAULT_MARK,invoiceModel,invoiceText,invoiceMailto,adminPageDecision,ORDER_STEPS,ORDER_MEANING,nextOrderAction,transitionOrder,driverSettlement,driversToday,sbOrderDeliveryRow,SB_STATUS_FROM,SB_STATUS_TO};}
+parseBackup,applyBackupLocal,newOrdersSince,orderSeenIds,validVatNumber,taxInPrice,discountInfo,unitPriceNote,similarProducts,productRef,productLink,parseProductRef,findProductByRef,shareText,catRepImage,maxPackFor,reorderPlan,companyInfo,logoSrc,markSrc,DEFAULT_LOGO,DEFAULT_MARK,invoiceModel,invoiceText,invoiceMailto,adminPageDecision,ORDER_STEPS,ORDER_MEANING,nextOrderAction,transitionOrder,driverSettlement,driversToday,driverActiveOrders,driverLoad,sbOrderDeliveryRow,SB_STATUS_FROM,SB_STATUS_TO};}
 </script>
 </body>
 </html>
