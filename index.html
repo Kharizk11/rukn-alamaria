@@ -239,7 +239,7 @@ body.dark .offbadge{background:#3b1220;color:#fda4af;border-color:#5b2135}
 }
 
 
-/* إصدار 13.0: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
+/* إصدار 13.1: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
 .aprod{grid-template-columns:26px 64px minmax(0,1fr)}
 .aprod.sel{background:var(--chip);border-radius:14px;margin-inline:-8px;padding-inline:8px}
 .aprod-check{width:22px;height:22px;margin-top:6px;flex:none}
@@ -281,7 +281,7 @@ body.dark .offbadge{background:#3b1220;color:#fda4af;border-color:#5b2135}
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
-/* ركن العمارية — إصدار 13.0 — كل شيء داخل التطبيق بعيدًا عن واتساب.
+/* ركن العمارية — إصدار 13.1 — كل شيء داخل التطبيق بعيدًا عن واتساب.
    ============================================================
    ربط Supabase (يا خالد، هنا فقط):
    مشروع Rukn Al Amaria الحي مربوط أدناه بالمفتاح المنشور فقط.
@@ -1275,21 +1275,18 @@ async function sbRefreshCatsCompanies(){if(!sbConfigured())return false;
   ml.forEach(c=>{sbCompanyIdByName[c.name_ar]=c.id;
     sbCompanyNameById[c.id]=c.name_ar;});
   save();return true;}
-async function sbUpsertProducts(list){if(!sbConfigured()||!list.length)return [];
+async function sbUpsertProducts(list){if(!sbConfigured()||!list.length)return {saved:[],failed:[]};
   for(const p of list){await sbEnsureCategory(p.cat);
     await sbEnsureCompany(p.company);}
-  const rows=list.map(sbProductRow);let saved;
+  /* إزالة تكرار الكود داخل الدفعة نفسها: الأخير يكسب */
+  const byKey=new Map();
+  list.forEach(p=>byKey.set(p._sbId!=null?"id:"+p._sbId
+    :(p.code?"code:"+p.code:"obj:"+byKey.size),p));
+  const items=[...byKey.values()];
   const extras=["icon_cat","is_offer","old_price"];
-  if(rows.every(r=>r.id!=null)){
-    saved=await sbPost("rukn_products",rows,extras,"id");
-  }else{saved=[];
-    for(const row of rows){
-      const r=await sbPost("rukn_products",row,extras,row.id!=null?"id":null);
-      saved.push(Array.isArray(r)?r[0]:r);}}
-  (Array.isArray(saved)?saved:[]).forEach((row,i)=>{
-    if(!row||row.id==null||!list[i])return;
-    const p=list[i],oldId=p.id;
-    p._sbId=row.id;p.id=String(row.id);
+  const saved=[],failed=[];
+  const adopt=(p,row)=>{if(!row||row.id==null)return;
+    const oldId=p.id;p._sbId=row.id;p.id=String(row.id);
     if(row.category_id!=null)p._catId=row.category_id;
     if(row.company_id!=null)p._companyId=row.company_id;
     if(oldId!==p.id){
@@ -1300,8 +1297,18 @@ async function sbUpsertProducts(list){if(!sbConfigured()||!list.length)return []
         if(o.getProductId===oldId)o.getProductId=p.id;
         (o.items||[]).forEach(it=>{if(it.id===oldId)it.id=p.id;});});
       if(typeof adminSel!=="undefined"&&adminSel.has(oldId)){
-        adminSel.delete(oldId);adminSel.add(p.id);}}});
-  return saved;}
+        adminSel.delete(oldId);adminSel.add(p.id);}}
+    saved.push(row);};
+  /* منتج بلا _sbId لكن له كود موجود في القاعدة: حدّث بالكود واعتمد
+     معرف الصف الموجود، لا تُدرج نسخة ثانية تصطدم بقيد التفرد */
+  for(const p of items){
+    try{
+      const row=sbProductRow(p);
+      const conflict=row.id!=null?"id":(row.code?"code":null);
+      const r=await sbPost("rukn_products",row,extras,conflict);
+      adopt(p,Array.isArray(r)?r[0]:r);
+    }catch(e){failed.push({product:p,error:e});}}
+  return {saved,failed};}
 async function sbDeleteProducts(list){if(!sbConfigured())return;
   const ids=list.map(p=>p._sbId).filter(x=>x!=null);
   if(!ids.length)return;
@@ -1314,7 +1321,15 @@ function sbRestore(snap){const d=JSON.parse(snap);
   S.products=d.products;S.offers=d.offers;S.cart=d.cart;
   S.cats=d.cats;S.companies=d.companies;}
 async function sbSyncProducts(list,snap){if(!sbConfigured())return true;
-  try{await sbUpsertProducts(list);save();return true;}
+  try{const r=await sbUpsertProducts(list);save();
+    if(r.failed.length){
+      /* نجاح جزئي: لا نتراجع عن الناجح، ونبلغ بالعددين */
+      if(typeof view==="undefined"||view!=="productEdit")render();
+      toast("اتحفظ "+r.saved.length+" منتج، وتعذر حفظ "+r.failed.length
+        +" ("+r.failed.map(f=>f.product.code||f.product.name).slice(0,5).join("، ")
+        +") — راجعهم وحاول تاني");
+      return false;}
+    return true;}
   catch(e){if(snap)sbRestore(snap);save();
     /* لا نعيد رسم نموذج المنتج عند الفشل حتى لا تضيع البيانات المكتوبة */
     if(typeof view==="undefined"||view!=="productEdit")render();
@@ -2521,7 +2536,7 @@ function adminSettings(){const st=S.settings;
       :'<input id="tx_'+f[0]+'" value="'+esc(T(f[0]))+'">')).join("")
   +'<button class="ghostbtn" onclick="resetTexts()">↩️ إعادة تعيين النصوص للافتراضي</button></div>'
   +'<button class="bigbtn" onclick="saveSettings()">حفظ كل الإعدادات</button>'
-  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.0</p>';}
+  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.1</p>';}
 async function resetTexts(){if(!confirm("إعادة كل نصوص الواجهة للافتراضي؟"))return;
   S.settings.texts=defaultTexts();
   if(sbConfigured()){try{await sbSaveSettings();}
@@ -2583,7 +2598,7 @@ function init(){load();$("logoIc").innerHTML=LOGO;$("splashLogo").innerHTML=LOGO
       sbCompleteOAuth(op).then(start,start);
     }else start();}}
 if(typeof document!=="undefined")init();
-if(typeof module!=="undefined"&&module.exports){module.exports={SEED,seedProducts,seedOffers,normalizeProduct,availability,offerActive,offerDesc,computeOffers,freshState,migrate,defaultSettings,defaultTexts,unitPrice,packPrice,stateType,cartKey,cartLines,totals,placeOrder,registerUser,loginUser,parseCSV,parseXlsx,validateImport,applyImport,templateRows,exportRows,toCSV,makeXlsx,SUPABASE,sbConfigured,sbMapProduct,sbMapOffer,sbProductRow,sbOfferRow,sbCategoryRow,sbCompanyRow,sbSettingsRows,sbAvailToDb,sbAvailFromDb,sbApplySettings,appThemeOf,filterList,PF_DRAFT_KEY,pfDraftSaveTo,pfDraftLoadFrom,pfDraftClearIn,applyPricePercent,selectedExportRows,isStoreAdmin,sbSetLocalUser,sbParseOAuthParams,sbProviderKnownEnabled};}
+if(typeof module!=="undefined"&&module.exports){module.exports={SEED,seedProducts,seedOffers,normalizeProduct,availability,offerActive,offerDesc,computeOffers,freshState,migrate,defaultSettings,defaultTexts,unitPrice,packPrice,stateType,cartKey,cartLines,totals,placeOrder,registerUser,loginUser,parseCSV,parseXlsx,validateImport,applyImport,templateRows,exportRows,toCSV,makeXlsx,SUPABASE,sbConfigured,sbMapProduct,sbMapOffer,sbProductRow,sbOfferRow,sbCategoryRow,sbCompanyRow,sbSettingsRows,sbAvailToDb,sbAvailFromDb,sbApplySettings,appThemeOf,filterList,PF_DRAFT_KEY,pfDraftSaveTo,pfDraftLoadFrom,pfDraftClearIn,applyPricePercent,selectedExportRows,isStoreAdmin,sbSetLocalUser,sbParseOAuthParams,sbProviderKnownEnabled,sbUpsertProducts};}
 </script>
 </body>
 </html>
