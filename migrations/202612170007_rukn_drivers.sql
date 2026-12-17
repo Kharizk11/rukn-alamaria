@@ -1,4 +1,4 @@
--- ركن العمارية 13.16: مناديب التوصيل ومتابعة الطلبات (مصححة)
+-- ركن العمارية 13.16: مناديب التوصيل ومتابعة الطلبات (مصححة 2 — قيد أدوار شامل)
 -- كل الجداول ببادئة rukn_ كما في الأساس: rukn_orders لا orders،
 -- وrukn_profiles لا profiles، وrukn_order_items لا order_items.
 -- إن ظهر خطأ «relation public.orders does not exist» فالنص المنفَّذ
@@ -19,10 +19,16 @@ begin
   end if;
 end $$;
 
--- دور المندوب
+-- قيد الأدوار شامل: أدوار الأساس والعميل الحالية
+-- (owner/admin/staff/driver/wholesale/retail — ومنها الصفوف الحية
+-- owner وretail) مضافًا إليها أدوار مستقبلية محجوزة
+-- (manager/warehouse/sales/customer). لا يُعدَّل أي صف موجود؛
+-- إدراج دور في القيد لا يمنحه صلاحية بذاته (الصلاحيات في
+-- rukn_is_staff/rukn_is_admin وسياسات RLS كما هي).
 alter table public.rukn_profiles drop constraint if exists rukn_profiles_role_check;
 alter table public.rukn_profiles add constraint rukn_profiles_role_check
-  check (role in ('owner','admin','staff','driver','wholesale','retail'));
+  check (role in ('owner','admin','manager','warehouse','sales','staff',
+                  'driver','customer','retail','wholesale'));
 
 create or replace function public.rukn_is_driver()
 returns boolean language sql stable security definer
