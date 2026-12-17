@@ -1,6 +1,11 @@
--- ركن العمارية 13.20: بيع بالكيلو للحوم والسالمون (008)
+-- ركن العمارية 13.20: بيع بالكيلو للحوم والسالمون (008 مصححة: إسقاط وإعادة rukn_catalog)
 -- سعر الكيلو = price_piece_retail/wholesale الحالي (كان سعر «الحبة» وحجمها كيلو)، والمخزون بالكيلو.
 begin;
+
+-- view rukn_catalog (من 006) تعتمد على stock_pieces، فيجب إسقاطها قبل
+-- تغيير نوعه وإعادة إنشائها بنفس الأعمدة والصلاحيات وإخفاء الجملة،
+-- وكل ذلك داخل نفس المعاملة فلا يراها العميل غائبة.
+drop view if exists public.rukn_catalog;
 alter table public.rukn_products drop constraint if exists rukn_products_sell_unit_check;
 alter table public.rukn_products add constraint rukn_products_sell_unit_check check (sell_unit in ('piece','carton','both','kg'));
 alter table public.rukn_products alter column stock_pieces type numeric(12,3);
@@ -9,6 +14,37 @@ alter table public.rukn_order_items add constraint rukn_order_items_unit_check c
 alter table public.rukn_order_items alter column qty type numeric(12,3);
 alter table public.rukn_order_items alter column qty_pieces type numeric(12,3);
 alter table public.rukn_inventory_movements alter column qty_pieces type numeric(12,3);
+alter table public.rukn_inventory_movements alter column stock_before type numeric(12,3);
+alter table public.rukn_inventory_movements alter column stock_after type numeric(12,3);
+-- إعادة إنشاء rukn_catalog كما في 006 حرفيًا (أعمدة وصلاحيات وإخفاء جملة)
+alter table public.rukn_products
+  add column if not exists icon_cat text,
+  add column if not exists is_offer boolean not null default false,
+  add column if not exists old_price numeric(12,2),
+  add column if not exists purchase_price numeric(12,2);
+create view public.rukn_catalog
+with (security_invoker = false) as
+select p.id, p.code, p.barcode, p.name_ar, p.name_en, p.description_ar,
+  p.category_id, p.company_id, p.branch_id, p.sell_unit,
+  p.pieces_per_carton, p.unit_label,
+  p.price_piece_retail,
+  case when coalesce(public.rukn_my_role(),'') in
+        ('wholesale','staff','admin','owner')
+       then p.price_piece_wholesale end as price_piece_wholesale,
+  p.price_carton_retail,
+  case when coalesce(public.rukn_my_role(),'') in
+        ('wholesale','staff','admin','owner')
+       then p.price_carton_wholesale end as price_carton_wholesale,
+  p.stock_pieces, p.expiry_date, p.availability, p.image_url,
+  p.sort_order, p.active, p.created_at, p.updated_at,
+  p.icon_cat, p.is_offer, p.old_price,
+  case when public.rukn_is_staff() then p.purchase_price end
+    as purchase_price
+from public.rukn_products p
+where p.active or public.rukn_is_staff();
+revoke all on public.rukn_catalog from public;
+grant select on public.rukn_catalog to anon, authenticated, service_role;
+
 -- المنتجات السبعة: توب سايد/كتف/ريش/أنجوس×2/تندرلين/سالمون — بلا تغيير أي سعر أو مخزون أو كود
 update public.rukn_products set sell_unit='kg', unit_label='كيلو'
  where code in ('058','1354','1358','1353','1385','1654','3288');
@@ -26,8 +62,8 @@ declare
   v_best_saving numeric := 0; v_best_alloc numeric[] := '{}';
   v_best_applied jsonb := '[]'::jsonb;
   v_mask int; v_total_masks int; v_i int; v_j int; v_k int;
-  v_rem int[]; v_alloc numeric[]; v_applied jsonb; v_saving numeric;
-  v_cand_alloc numeric[]; v_cand_consume int[]; v_cand_saving numeric;
+  v_rem numeric[]; v_alloc numeric[]; v_applied jsonb; v_saving numeric;
+  v_cand_alloc numeric[]; v_cand_consume numeric[]; v_cand_saving numeric;
   v_scoped int[]; v_tot numeric; v_disc numeric;
   v_buy int; v_get int; v_groups int; v_bq int; v_gq int;
   v_items jsonb; v_sets int; v_normal numeric; v_ok boolean;
@@ -403,7 +439,7 @@ begin
     select
       coalesce(x.product_id, x.id) as product_id,
       lower(coalesce(nullif(x.unit, ''), 'piece')) as unit,
-      sum(coalesce(x.qty, x.quantity))::int as qty
+      sum(coalesce(x.qty, x.quantity)) as qty
     from jsonb_to_recordset(p_items)
       as x(product_id uuid, id uuid, unit text, qty numeric, quantity numeric)
     group by coalesce(x.product_id, x.id),
@@ -534,5 +570,4 @@ select 'لحوم مجمدة','Frozen Meat','frozen-meat',5,true
 where not exists (select 1 from public.rukn_categories where name_ar='لحوم مجمدة');
 update public.rukn_products set category_id=(select id from public.rukn_categories where name_ar='لحوم مجمدة' limit 1)
  where code in ('058','88','109','1031','1046','1353','1354','1358','1369','1370','1385','1386','1654','2031','2525');
-commit;
 commit;
