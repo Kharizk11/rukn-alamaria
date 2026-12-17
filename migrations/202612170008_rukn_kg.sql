@@ -1,4 +1,4 @@
--- ركن العمارية 13.20: بيع بالكيلو للحوم والسالمون (008 مصححة 2: قسم لحوم مجمدة بمعرّف uuid صريح)
+-- ركن العمارية 13.20: بيع بالكيلو للحوم والسالمون (008 مصححة 3: أقواس CASE في شروط IF + مصححة 2 قسم لحوم مجمدة بمعرّف uuid صريح)
 -- سعر الكيلو = price_piece_retail/wholesale الحالي (كان سعر «الحبة» وحجمها كيلو)، والمخزون بالكيلو.
 begin;
 
@@ -178,11 +178,11 @@ begin
         v_buy := null; v_get := null;
         for v_j in 1..v_n loop
           if v_prod[v_j] = (o.items->0->>'product_id')::uuid
-             and v_unit[v_j] = case when o.pack='carton' then 'carton' else 'piece' end
+             and v_unit[v_j] = (case when o.pack='carton' then 'carton' else 'piece' end)
           then v_buy := v_j; end if;
           if v_prod[v_j] = coalesce(o.get_product_id,
                (o.items->0->>'product_id')::uuid)
-             and v_unit[v_j] = case when o.pack='carton' then 'carton' else 'piece' end
+             and v_unit[v_j] = (case when o.pack='carton' then 'carton' else 'piece' end)
           then v_get := v_j; end if;
         end loop;
         if v_buy is null or v_get is null then continue; end if;
