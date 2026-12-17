@@ -1,9 +1,23 @@
--- ركن العمارية 13.16: مناديب التوصيل ومتابعة الطلبات
+-- ركن العمارية 13.16: مناديب التوصيل ومتابعة الطلبات (مصححة)
+-- كل الجداول ببادئة rukn_ كما في الأساس: rukn_orders لا orders،
+-- وrukn_profiles لا profiles، وrukn_order_items لا order_items.
+-- إن ظهر خطأ «relation public.orders does not exist» فالنص المنفَّذ
+-- ليس هذا الملف؛ انسخ الملف الخام كاملًا دون إعادة كتابة.
 -- يُنفَّذ مرة واحدة في SQL Editor. قبل تنفيذه يعمل الإسناد/التحصيل محليًا
 -- على جهاز المحل فقط، ولا يصل جهاز المندوب.
 -- المندوب: يرى طلباته المسندة فقط، لا إدارة ولا أسعار جملة (rukn_catalog
 -- لا يمنح الجملة إلا wholesale/staff/admin/owner) ولا طلبات غيره.
 begin;
+
+-- فحص مسبق: جداول الأساس موجودة بأسمائها الفعلية قبل أي تغيير
+do $$
+begin
+  if to_regclass('public.rukn_orders') is null
+     or to_regclass('public.rukn_order_items') is null
+     or to_regclass('public.rukn_profiles') is null then
+    raise exception 'جداول ركن الأساسية غير موجودة (rukn_orders/rukn_order_items/rukn_profiles) — نفّذ migration الأساس أولًا';
+  end if;
+end $$;
 
 -- دور المندوب
 alter table public.rukn_profiles drop constraint if exists rukn_profiles_role_check;
@@ -14,6 +28,8 @@ create or replace function public.rukn_is_driver()
 returns boolean language sql stable security definer
 set search_path = public, pg_temp
 as $$ select coalesce(public.rukn_my_role() = 'driver', false) $$;
+revoke all on function public.rukn_is_driver() from public, anon;
+grant execute on function public.rukn_is_driver() to authenticated, service_role;
 
 -- أعمدة الإسناد والتسليم والتحصيل على الطلب
 alter table public.rukn_orders
@@ -56,6 +72,10 @@ create policy rukn_order_events_select on public.rukn_order_events
     or exists (select 1 from public.rukn_orders o
                where o.id = order_id
                  and (o.customer_id = auth.uid() or o.driver_id = auth.uid())));
+-- منح صريح للجدول الجديد (السياسة وحدها لا تكفي دون grant)
+revoke all on public.rukn_order_events from public, anon;
+grant select on public.rukn_order_events to authenticated;
+grant all on public.rukn_order_events to service_role;
 
 -- المندوب يقرأ طلباته المسندة وبنودها فقط (لا تحديث مباشر: عبر RPC أدناه)
 drop policy if exists rukn_orders_select on public.rukn_orders;
