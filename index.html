@@ -20,7 +20,7 @@ input,select,textarea{font-family:inherit;font-size:16px;color:var(--text);backg
 header{position:sticky;top:0;z-index:30;background:linear-gradient(120deg,var(--deep),var(--brand2) 65%,var(--brand));color:#fff;border-bottom:3px solid var(--gold);box-shadow:0 4px 16px rgba(3,61,28,.25);padding:10px 14px calc(10px + env(safe-area-inset-top,0px));padding-top:calc(10px + env(safe-area-inset-top,0px))}
 .hrow{display:flex;align-items:center;gap:10px;max-width:900px;margin:auto}
 .logo{width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;color:var(--brand2);flex:none;box-shadow:inset 0 0 0 2px var(--gold2)}
-.logo svg{width:38px;height:38px}.logo img{width:100%;height:100%;object-fit:contain;border-radius:14px}#splash .slogo img{width:100%;height:100%;object-fit:contain;border-radius:36px}.invoice{background:#fff;color:#111;border:1px solid var(--line);border-radius:14px;padding:16px}.invoice table{width:100%;border-collapse:collapse;font-size:13px}.invoice th,.invoice td{border-bottom:1px solid #e5e7eb;padding:6px 4px;text-align:right}.invoice .ihead{display:flex;gap:12px;align-items:center}.invoice .ihead img{width:64px;height:64px;object-fit:contain}.invbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.invbtns button{flex:1;min-width:110px}
+.logo svg{width:38px;height:38px}.logo img{width:100%;height:100%;object-fit:contain;border-radius:14px}#splash .slogo img{width:100%;height:100%;object-fit:contain;border-radius:36px}.invoice{background:#fff;color:#14273d;border:1px solid var(--line);border-radius:16px;padding:16px;overflow:hidden;max-width:100%}.invoice .ihead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.invoice .ihead img{width:76px;height:64px;object-fit:contain;flex:none}.invoice .ihead .iname{font-size:20px;font-weight:900;color:#123a6d}.invoice .isub{color:#5b7186;font-size:13px;line-height:1.7}.invoice .iband{height:5px;border-radius:3px;background:linear-gradient(90deg,#123a6d 55%,#c1272d 55% 82%,#3f9142 82%);margin:12px 0}.invvat{background:#eef4fb;border:1.5px dashed #1d4e89;border-radius:12px;padding:8px 12px;font-weight:800;color:#123a6d;text-align:center;margin:10px 0;overflow-wrap:anywhere}.invvat b{direction:ltr;display:inline-block;letter-spacing:1px}.invwarn{background:#fff4e5;border:1.5px dashed #d97706;color:#92400e;border-radius:12px;padding:8px 12px;font-weight:800;text-align:center;margin:10px 0}.invbox{background:#f7fafd;border:1px solid #dce6f0;border-radius:12px;padding:10px 12px;margin:10px 0;line-height:1.8;font-size:14px;overflow-wrap:anywhere}.invitem{border:1px solid #e2ebf4;border-radius:12px;padding:10px 12px;margin:8px 0}.invitem .inm{font-weight:800;line-height:1.6;overflow-wrap:anywhere}.invitem .icode{color:#64788c;font-size:12px}.invitem .irow{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:13.5px;color:#33506e}.invitem .irow b{color:#123a6d}.invitem .itot{margin-inline-start:auto;font-weight:900;color:#123a6d;font-size:15px}.invtot{background:#f7fafd;border:1px solid #dce6f0;border-radius:12px;padding:10px 12px;margin-top:10px}.invtot .trow{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:14px}.invtot .grand{border-top:2px solid #123a6d;margin-top:6px;padding-top:8px;font-size:19px;font-weight:900;color:#123a6d}.invfoot{text-align:center;color:#64788c;font-size:12.5px;margin-top:12px;line-height:1.8}.invbarcode{text-align:center;margin-top:8px}.invbarcode svg{max-width:220px;width:70%;height:44px}.invbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.invbtns button{flex:1;min-width:104px}
 .htitle{flex:1;min-width:0}.htitle b{font-size:20px;display:block;line-height:1.2;color:#fff}.htitle span{font-size:12px;color:var(--gold2);font-weight:700}
 .iconbtn{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(231,198,90,.55);font-size:17px;display:grid;place-items:center;position:relative;flex:none}
 .badge{position:absolute;top:-4px;inset-inline-start:-4px;background:var(--danger);color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px;font-weight:700}
@@ -245,7 +245,7 @@ body.dark .offbadge{background:#3b1220;color:#fda4af;border-color:#5b2135}
 }
 
 
-/* إصدار 13.17: المندوب يستلم طلبات متعددة مرتبة بالأقدم مع عدّاد ومبلغ تحصيل إجمالي، والمالك يرى عدد ما مع المندوب قبل التعيين. 13.16: طلبات ومناديب توصيل — حالات واضحة بزر الخطوة التالية، تعيين مندوب، شاشة مندوب، تحصيل وتسوية يومية. 13.15: قالب بطاقة ثابت بوضوح متاجر كبرى بهوية اللوجو: صورة 1:1، سعر أكبر من الاسم، أخضر للخصم فقط، شارة واحدة، عدّاد مكان زر الإضافة. إصدار 13.14: علامة AM بلا اسم أيقونة تطبيق ومتصفح ورأس صغير، واللوجو الكامل للفاتورة والبداية. 13.13: لوجو ركن العمارية الحقيقي AM افتراضيًا وهوية أزرق/أحمر/أخضر. 13.12: صفحة إدارة منفصلة admin.html للمالك فقط بنفس كود التطبيق. 13.11: واجهة رئيسية نظيفة وصور أقسام من منتجاتها وفلتر شركات منسدل. 13.10: نافذة في السلة ومشاركة برابط واشترِ الآن. 13.9: صفحة منتج احترافية وسعر شامل الضريبة موضّح. 13.8: لوجو وبيانات شركة ورقم ضريبي وفاتورة شراء وإيميل. 13.7: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
+/* إصدار 13.18: فاتورة احترافية بلا قص على الجوال، رقم ضريبي بارز، طباعة حرارية 80/58 وA4 وتصدير صورة/نص من قسم الطلبات. 13.17: المندوب يستلم طلبات متعددة مرتبة بالأقدم مع عدّاد ومبلغ تحصيل إجمالي، والمالك يرى عدد ما مع المندوب قبل التعيين. 13.16: طلبات ومناديب توصيل — حالات واضحة بزر الخطوة التالية، تعيين مندوب، شاشة مندوب، تحصيل وتسوية يومية. 13.15: قالب بطاقة ثابت بوضوح متاجر كبرى بهوية اللوجو: صورة 1:1، سعر أكبر من الاسم، أخضر للخصم فقط، شارة واحدة، عدّاد مكان زر الإضافة. إصدار 13.14: علامة AM بلا اسم أيقونة تطبيق ومتصفح ورأس صغير، واللوجو الكامل للفاتورة والبداية. 13.13: لوجو ركن العمارية الحقيقي AM افتراضيًا وهوية أزرق/أحمر/أخضر. 13.12: صفحة إدارة منفصلة admin.html للمالك فقط بنفس كود التطبيق. 13.11: واجهة رئيسية نظيفة وصور أقسام من منتجاتها وفلتر شركات منسدل. 13.10: نافذة في السلة ومشاركة برابط واشترِ الآن. 13.9: صفحة منتج احترافية وسعر شامل الضريبة موضّح. 13.8: لوجو وبيانات شركة ورقم ضريبي وفاتورة شراء وإيميل. 13.7: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
 .aprod{grid-template-columns:26px 64px minmax(0,1fr)}
 .aprod.sel{background:var(--chip);border-radius:14px;margin-inline:-8px;padding-inline:8px}
 .aprod-check{width:22px;height:22px;margin-top:6px;flex:none}
@@ -789,7 +789,7 @@ function invoiceModel(order,st){order=order||{};const c=companyInfo(st);
     fulfill:order.fulfill||"pickup",pay:order.pay||"عند الاستلام",
     status:order.status||"",customerType:order.customerType||"retail",
     items,subBefore,discount,sub,fee,tax,taxRate:+order.taxRate||0,
-    taxIncluded:order.taxIncluded!==false,total,
+    taxIncluded:order.taxIncluded!==false,total,taxBase:r2(total-tax-(order.taxIncluded===false?0:0)),
     appliedOffers:order.appliedOffers||[]};}
 function invoiceText(order,st){const m=invoiceModel(order,st),c=m.company;
   const cur=c.currency,mm=n=>(+n).toFixed(2).replace(/\.00$/,"")+" "+cur;
@@ -816,6 +816,14 @@ function invoiceMailto(order,st,to){const m=invoiceModel(order,st);
   return "mailto:"+encodeURIComponent(to||m.email)
     +"?subject="+encodeURIComponent("فاتورة شراء "+m.company.name+" — طلب "+m.id)
     +"&body="+encodeURIComponent(invoiceText(order,st));}
+/* باركود Code39 لرقم الطلب بلا مكتبة خارجية */
+const CODE39={"0":"nnnwwnwnn","1":"wnnwnnnnw","2":"nnwwnnnnw","3":"wnwwnnnnn","4":"nnnwwnnnw","5":"wnnwwnnnn","6":"nnwwwnnnn","7":"nnnwnnwnw","8":"wnnwnnwnn","9":"nnwwnnwnn","A":"wnnnnwnnw","B":"nnwnnwnnw","C":"wnwnnwnnn","D":"nnnnwwnnw","E":"wnnnwwnnn","F":"nnwnwwnnn","G":"nnnnnwwnw","H":"wnnnnwwnn","I":"nnwnnwwnn","J":"nnnnwwwnn","K":"wnnnnnnww","L":"nnwnnnnww","M":"wnwnnnnwn","N":"nnnnwnnww","O":"wnnnwnnwn","P":"nnwnwnnwn","Q":"nnnnnnwww","R":"wnnnnnwwn","S":"nnwnnnwwn","T":"nnnnwnwwn","U":"wwnnnnnnw","V":"nwwnnnnnw","W":"wwwnnnnnn","X":"nwnnwnnnw","Y":"wwnnwnnnn","Z":"nwwnwnnnn","-":"nwnnnnwnw",".":"wwnnnnwnn"," ":"nwwnnnwnn","*":"nwnnwnwnn"};
+function code39Svg(text){const t="*"+String(text||"").toUpperCase().replace(/[^0-9A-Z\-. ]/g,"-")+"*";
+  let x=0,bars="";for(const ch of t){const pat=CODE39[ch]||CODE39["-"];
+    for(let i=0;i<9;i++){const w=pat[i]==="w"?3:1;
+      if(i%2===0)bars+='<rect x="'+x+'" y="0" width="'+w+'" height="44" fill="#111"/>';
+      x+=w;}x+=1;}
+  return '<svg viewBox="0 0 '+x+' 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+t+'">'+bars+"</svg>";}
 
 /* ===== حسابات محلية للتجربة ===== */
 function hashPass(phone,pass){let h=5381;const t=phone+"|"+pass+"|rukn-demo";for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))>>>0;return "h"+h.toString(16);}
@@ -2280,7 +2288,7 @@ function makeBackup(state){const data={};
     state[k]==null?(k==="settings"?{}:[]):state[k]));});
   data.catImages=JSON.parse(JSON.stringify(state.catImages||{}));
   data.closingSettings=JSON.parse(JSON.stringify(state.closingSettings||{}));
-  return {app:"rukn-alamaria",kind:"full-backup",version:"13.17",
+  return {app:"rukn-alamaria",kind:"full-backup",version:"13.18",
     exportedAt:new Date().toISOString(),data};}
 function backupCounts(b){const d=(b&&b.data)||{};const out={};
   BACKUP_SECTIONS.forEach(k=>{out[k]=Array.isArray(d[k])?d[k].length
@@ -3117,8 +3125,13 @@ function adminOrders(){
   +(o.status!=="تم التسليم"&&o.status!=="ملغي"
     ?'<button class="ghostbtn" onclick="if(confirm(\'إلغاء الطلب؟\'))setStatus(\''+o.id+'\',\'ملغي\')">إلغاء الطلب</button>':"")
   +orderTimeline(o)
-  +'<div class="invbtns"><button class="ghostbtn" onclick="showInvoice(\''+o.id+'\')">🧾 الفاتورة</button>'
-  +'<button class="ghostbtn" onclick="emailInvoice(\''+o.id+'\')">✉️ إعادة إرسال بالإيميل</button></div></div>').join("")
+  +'<div class="invbtns"><button class="ghostbtn" onclick="showInvoice(\''+o.id+'\',true)">🧾 الفاتورة</button>'
+  +'<button class="ghostbtn" onclick="printInvoice(\''+o.id+'\',\'thermal80\')">🧾 حرارية 80</button>'
+  +'<button class="ghostbtn" onclick="printInvoice(\''+o.id+'\',\'thermal58\')">🧾 حرارية 58</button>'
+  +'<button class="ghostbtn" onclick="printInvoice(\''+o.id+'\',\'a4\')">🖨️ A4 / PDF</button>'
+  +'<button class="ghostbtn" onclick="exportInvoice(\''+o.id+'\',\'png\')">🖼️ صورة</button>'
+  +'<button class="ghostbtn" onclick="exportInvoice(\''+o.id+'\',\'txt\')">📄 نص</button>'
+  +'<button class="ghostbtn" onclick="emailInvoice(\''+o.id+'\')">✉️ إيميل</button></div></div>').join("")
   :'<div class="empty"><span class="big">🧾</span>لا طلبات في هذه الحالة</div>');}
 function adminDrivers(){
   const day=todayRiyadh(),rows=driversToday(S.orders,S.drivers,day);
@@ -3314,52 +3327,103 @@ async function saveClosing(){captureClosingDraft();const d=closingDraft;
 
 /* ===== فاتورة الشراء: عرض وطباعة وإيميل 13.8 ===== */
 function findOrder(id){return S.orders.find(o=>String(o.id)===String(id))||null;}
-function invoiceHTML(order){const m=invoiceModel(order,S.settings),c=m.company;
+function invoiceHTML(order,opts){opts=opts||{};const m=invoiceModel(order,opts.settings||S.settings),c=m.company;
   const row=(a,b)=>'<div class="trow"><span>'+a+'</span><span>'+b+'</span></div>';
+  const title=c.vatNumber?"فاتورة ضريبية مبسطة":"فاتورة شراء";
   return '<div class="invoice"><div class="ihead">'
   +(c.logoUrl?'<img src="'+esc(c.logoUrl)+'" alt="لوجو ركن العمارية" onerror="this.remove()">':"")
-  +'<div><b style="font-size:19px">'+esc(c.name)+'</b><br>فاتورة شراء — طلب '+esc(m.id)
-  +'<br><small>'+esc(m.date)+'</small>'
-  +(c.vatNumber?'<br><small>الرقم الضريبي: '+esc(c.vatNumber)+'</small>':"")
-  +(c.commercialRegister?'<br><small>السجل التجاري: '+esc(c.commercialRegister)+'</small>':"")
-  +(c.address?'<br><small>'+esc(c.address)+'</small>':"")
-  +(c.phone||c.email?'<br><small>'+esc([c.phone,c.email].filter(Boolean).join(" · "))+'</small>':"")
-  +'</div></div><hr><p>العميل: <b>'+esc(m.name)+'</b> · '+esc(m.phone)
+  +'<div style="flex:1;min-width:170px"><div class="iname">'+esc(c.name)+'</div>'
+  +'<div class="isub"><b>'+title+' — طلب '+esc(m.id)+'</b><br>'+esc(m.date)
+  +(c.commercialRegister?'<br>السجل التجاري: '+esc(c.commercialRegister):"")
+  +(c.address?'<br>'+esc(c.address):"")
+  +(c.phone||c.email?'<br>'+esc([c.phone,c.email].filter(Boolean).join(" · ")):"")
+  +'</div></div></div><div class="iband"></div>'
+  +(c.vatNumber?'<div class="invvat">الرقم الضريبي: <b>'+esc(c.vatNumber)+'</b></div>'
+    :(opts.admin?'<div class="invwarn">⚠️ أضف الرقم الضريبي من الإعدادات ليظهر في الفاتورة</div>':""))
+  +'<div class="invbox">العميل: <b>'+esc(m.name)+'</b>'
+  +(m.phone?' · <span dir="ltr">'+esc(m.phone)+'</span>':"")
   +(m.email?' · '+esc(m.email):"")+'<br>'
-  +(m.fulfill==="delivery"?'توصيل: '+esc(m.address):'استلام من الفرع'+(m.branch?' — '+esc(m.branch):""))
-  +' · '+(m.customerType==="wholesale"?"أسعار جملة":"أسعار تجزئة")+'</p>'
-  +'<table><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr>'
-  +m.items.map(i=>'<tr><td>'+esc(i.name)+(i.code?'<br><small>'+esc(i.code)+'</small>':"")
-    +'</td><td>'+i.qty+' '+esc(i.packLabel)+'</td><td>'+money(i.price)+'</td><td>'
-    +money(i.net)+(i.discount?'<br><small class="save">خصم '+money(i.discount)+'</small>':"")
-    +'</td></tr>').join("")+'</table>'
+  +(m.fulfill==="delivery"?'🚚 توصيل إلى: '+esc(m.address||"—")
+    :'🏪 استلام من الفرع'+(m.branch?' — '+esc(m.branch):""))
+  +' · '+(m.customerType==="wholesale"?"أسعار جملة":"أسعار تجزئة")+'</div>'
+  +m.items.map(i=>'<div class="invitem"><div class="inm">'+esc(i.name)
+    +(i.code?' <span class="icode">('+esc(i.code)+')</span>':"")+'</div>'
+    +'<div class="irow"><span>الكمية <b>'+i.qty+' '+esc(i.packLabel)+'</b></span>'
+    +'<span>السعر <b>'+money(i.price)+'</b></span>'
+    +(i.discount?'<span class="save">خصم '+money(i.discount)+'</span>':"")
+    +'<span class="itot">'+money(i.net)+'</span></div></div>').join("")
+  +'<div class="invtot">'
   +row("المجموع قبل العروض",money(m.subBefore))
   +(m.discount?row("خصم العروض",'<span class="save">−'+money(m.discount)+'</span>'):"")
   +m.appliedOffers.map(o=>row("🔥 "+esc(o.name),'<span class="save">−'+money(o.saving)+'</span>')).join("")
   +row("المجموع بعد العروض",money(m.sub))
-  +(m.taxRate?row("ضريبة القيمة المضافة "+m.taxRate+"٪"+(m.taxIncluded?" (شاملة)":""),money(m.tax)):"")
+  +(m.taxRate&&m.taxIncluded?row("المبلغ قبل الضريبة",money(m.taxBase)):"")
+  +(m.taxRate?row("ضريبة القيمة المضافة "+m.taxRate+"٪"+(m.taxIncluded?" (شاملة في الأسعار)":""),money(m.tax)):"")
   +row("التوصيل",m.fee?money(m.fee):"مجاني")
-  +'<div class="trow total"><span>الإجمالي</span><span>'+money(m.total)+'</span></div>'
-  +row("الدفع",esc(m.pay))+row("حالة الطلب",esc(m.status))+'</div>';}
-function showInvoice(id){const o=findOrder(id);if(!o)return toast("الطلب غير موجود");
+  +'<div class="trow grand"><span>الإجمالي'+(m.taxIncluded&&m.taxRate?" شامل الضريبة":"")+'</span><span>'+money(m.total)+'</span></div>'
+  +row("الدفع",esc(m.pay))+row("حالة الطلب",esc(m.status))+'</div>'
+  +'<div class="invbarcode">'+code39Svg(m.id)+'<div class="icode">'+esc(m.id)+'</div></div>'
+  +'<div class="invfoot">شكرًا لتسوقكم من '+esc(c.name)+' 🌿<br>الأسعار شاملة ضريبة القيمة المضافة</div></div>';}
+function invoicePrintDoc(order,st,format,admin){const m=invoiceModel(order,st),c=m.company;
+  const thermal=format==="thermal80"||format==="thermal58";
+  const page=format==="thermal80"?"80mm auto":format==="thermal58"?"58mm auto":"A4";
+  const width=format==="thermal80"?"72mm":format==="thermal58"?"48mm":"190mm";
+  const css='@page{size:'+page+';margin:'+(thermal?"2mm":"12mm")+'}'
+    +'body{font-family:system-ui,Tahoma,Arial,sans-serif;margin:0 auto;color:#111;width:'+width+'}'
+    +'.invoice{border:0;padding:0}.invbtns{display:none}'
+    +(thermal?'.invoice{font-size:12.5px}.invoice .ihead{flex-direction:column;text-align:center;gap:2px}'
+      +'.invoice .ihead img{width:110px;height:auto}.invoice .iname{font-size:17px;color:#000}'
+      +'.iband{background:#000;height:2px}.invvat{border-color:#000;background:#fff;color:#000}'
+      +'.invbox,.invitem,.invtot{background:#fff;border:0;border-bottom:1px dashed #000;border-radius:0;padding:6px 0}'
+      +'.invitem .itot,.invtot .grand{color:#000}.invtot .grand{border-top:2px solid #000}'
+      +'.sign{margin-top:26px;border-top:1px solid #000;padding-top:4px;text-align:center}'
+      :'.sign{margin-top:44px;display:flex;justify-content:space-between}.sign div{border-top:1px solid #333;padding-top:5px;width:38%;text-align:center}');
+  return '<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">'
+    +'<title>فاتورة '+esc(m.id)+'</title><style>'+css+'</style></head><body>'
+    +invoiceHTML(order,{settings:st,admin:!!admin})
+    +(thermal?'<div class="sign">توقيع الاستلام</div>'
+      :'<div class="sign"><div>توقيع المستلم</div><div>توقيع '+esc(c.name)+'</div></div>')
+    +'</body></html>';}
+function showInvoice(id,admin){const o=findOrder(id);if(!o)return toast("الطلب غير موجود");
+  const q="'"+o.id+"'";
   $("sheet").innerHTML='<button class="x" onclick="closeModal()">✕</button>'
-  +invoiceHTML(o)
-  +'<div class="invbtns"><button class="bigbtn" onclick="reorderSheet(\''+o.id+'\')">🔁 إعادة الطلب</button>'
-  +'<button class="ghostbtn" onclick="printInvoice(\''+o.id+'\')">🖨️ طباعة / حفظ PDF</button>'
-  +'<button class="ghostbtn" onclick="copyInvoice(\''+o.id+'\')">نسخ نصي</button>'
-  +'<button class="ghostbtn" onclick="emailInvoice(\''+o.id+'\')">✉️ إرسال بالإيميل</button></div>';
+  +invoiceHTML(o,{admin:!!admin})
+  +'<div class="invbtns"><button class="bigbtn" onclick="reorderSheet('+q+')">🔁 إعادة الطلب</button>'
+  +(admin?'<button class="ghostbtn" onclick="printInvoice('+q+',\'thermal80\')">🧾 حرارية 80مم</button>'
+    +'<button class="ghostbtn" onclick="printInvoice('+q+',\'thermal58\')">🧾 حرارية 58مم</button>':"")
+  +'<button class="ghostbtn" onclick="printInvoice('+q+',\'a4\')">🖨️ طباعة A4 / PDF</button>'
+  +'<button class="ghostbtn" onclick="exportInvoice('+q+',\'png\')">🖼️ تصدير صورة</button>'
+  +'<button class="ghostbtn" onclick="exportInvoice('+q+',\'txt\')">📄 تصدير نص</button>'
+  +'<button class="ghostbtn" onclick="emailInvoice('+q+')">✉️ إرسال بالإيميل</button></div>';
   $("modal").classList.add("open");}
 function copyInvoice(id){const o=findOrder(id);if(o)copyText(invoiceText(o,S.settings),"نُسخت الفاتورة ✅");}
-function printInvoice(id){const o=findOrder(id);if(!o)return;
+function printInvoice(id,format){const o=findOrder(id);if(!o)return;
+  const doc=invoicePrintDoc(o,S.settings,format||"a4",true);
   const w=window.open("","_blank");
-  if(!w)return copyInvoice(id);
-  w.document.write('<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">'
-  +'<title>فاتورة '+esc(o.id)+'</title><style>body{font-family:sans-serif;margin:24px;color:#111}'
-  +'.invoice table{width:100%;border-collapse:collapse}.invoice th,.invoice td{border-bottom:1px solid #ddd;padding:7px;text-align:right}'
-  +'.trow{display:flex;justify-content:space-between;padding:5px 0}.total{font-weight:800;font-size:18px}'
-  +'.ihead{display:flex;gap:12px;align-items:center}.ihead img{width:72px;height:72px;object-fit:contain}</style></head><body>'
-  +invoiceHTML(o)+'</body></html>');
-  w.document.close();w.focus();setTimeout(()=>w.print(),300);}
+  if(!w){downloadFile("فاتورة-"+o.id+".html",new TextEncoder().encode(doc),"text/html;charset=utf-8");
+    return toast("حُفظت الفاتورة ملفًا — افتحه واطبعه");}
+  w.document.write(doc);w.document.close();w.focus();setTimeout(()=>w.print(),350);}
+function exportInvoice(id,kind){const o=findOrder(id);if(!o)return;
+  if(kind==="txt")return downloadFile("فاتورة-"+o.id+".txt",
+    new TextEncoder().encode(invoiceText(o,S.settings)),"text/plain;charset=utf-8");
+  if(kind!=="png")return printInvoice(id,"a4");
+  const m=invoiceModel(o,S.settings),lines=invoiceText(o,S.settings).split("\n");
+  const cv=document.createElement("canvas");cv.width=820;
+  cv.height=170+lines.length*30+90;const g=cv.getContext("2d");
+  g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);
+  g.fillStyle="#123a6d";g.fillRect(0,0,cv.width,14);
+  g.fillStyle="#c1272d";g.fillRect(0,14,cv.width,6);
+  g.direction="rtl";g.textAlign="right";g.fillStyle="#123a6d";
+  g.font="900 34px Tahoma,Arial";g.fillText(m.company.name,cv.width-36,72);
+  g.font="700 21px Tahoma,Arial";g.fillStyle="#33506e";
+  g.fillText("فاتورة — طلب "+m.id,cv.width-36,108);
+  if(m.company.vatNumber)g.fillText("الرقم الضريبي: "+m.company.vatNumber,cv.width-36,140);
+  g.font="20px Tahoma,Arial";g.fillStyle="#14273d";
+  lines.forEach((L,i)=>g.fillText(L,cv.width-36,190+i*30));
+  g.font="900 28px Tahoma,Arial";g.fillStyle="#123a6d";
+  g.fillText("الإجمالي: "+money(m.total),cv.width-36,cv.height-36);
+  cv.toBlob(async b=>{if(!b)return toast("تعذر تصدير الصورة");
+    downloadFile("فاتورة-"+o.id+".png",new Uint8Array(await b.arrayBuffer()),"image/png");},"image/png");}
 async function emailInvoice(id){const o=findOrder(id);if(!o)return toast("الطلب غير موجود");
   let to=o.email||(currentUser()&&currentUser().email)||"";
   if(!to){to=(prompt("بريد العميل لإرسال الفاتورة:")||"").trim().toLowerCase();
@@ -4510,7 +4574,7 @@ function adminSettings(){const st=S.settings;
   +'<input type="file" accept=".json,application/json" onchange="previewBackup(this)">'
   +'<div id="backupPreview"></div></div>'
   +'<button class="bigbtn" onclick="saveSettings()">حفظ كل الإعدادات</button>'
-  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.17</p>';}
+  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.18</p>';}
 let pendingBackup=null;
 function exportBackup(){const b=makeBackup(S);
   downloadFile("نسخة-ركن-العمارية-"+todayRiyadh()+".json",
@@ -4653,7 +4717,7 @@ function init(){load();$("logoIc").innerHTML='<img src="'+DEFAULT_LOGO+'" alt="�
     }else start();}}
 if(typeof document!=="undefined")init();
 if(typeof module!=="undefined"&&module.exports){module.exports={SEED,seedProducts,seedOffers,normalizeProduct,availability,offerActive,offerDesc,computeOffers,freshState,migrate,defaultSettings,defaultTexts,unitPrice,packPrice,allowedPack,stateType,cartKey,cartLines,totals,placeOrder,registerUser,loginUser,parseCSV,parseXlsx,validateImport,applyImport,templateRows,exportRows,toCSV,makeXlsx,SUPABASE,sbConfigured,sbMapProduct,sbMapOffer,sbProductRow,sbOfferRow,sbCategoryRow,sbCompanyRow,sbSettingsRows,sbAvailToDb,sbAvailFromDb,sbApplySettings,appThemeOf,filterList,PF_DRAFT_KEY,pfDraftSaveTo,pfDraftLoadFrom,pfDraftClearIn,applyPricePercent,selectedExportRows,adminFilterProducts,adminProductStats,adminQtyGroup,isStoreAdmin,sbSetLocalUser,sbParseOAuthParams,sbProviderKnownEnabled,sbUpsertProducts,riyadhDay,shiftDay,salesSummary,salesPeriods,salesByDay,topProducts,salesBreakdown,expectedCash,closingCalc,closingsMonthTotals,findClosing,closingText,sbMapOrder,IMPORT_HEADERS,stocktakeLine,stocktakeReport,applyStocktake,stocktakeText,STOCKTAKE_HEADERS,stocktakeSheetRows,stocktakeTemplateRows,parseStocktakeRows,stocktakeImportConflicts,applyStocktakeImport,PURCHASE_HEADERS,purchaseTemplateRows,parsePurchaseRows,purchaseTotals,applyPurchase,cancelPurchase,BACKUP_SECTIONS,makeBackup,backupCounts,
-parseBackup,applyBackupLocal,newOrdersSince,orderSeenIds,validVatNumber,taxInPrice,discountInfo,unitPriceNote,similarProducts,productRef,productLink,parseProductRef,findProductByRef,shareText,catRepImage,maxPackFor,reorderPlan,companyInfo,logoSrc,markSrc,DEFAULT_LOGO,DEFAULT_MARK,invoiceModel,invoiceText,invoiceMailto,adminPageDecision,ORDER_STEPS,ORDER_MEANING,nextOrderAction,transitionOrder,driverSettlement,driversToday,driverActiveOrders,driverLoad,sbOrderDeliveryRow,SB_STATUS_FROM,SB_STATUS_TO};}
+parseBackup,applyBackupLocal,newOrdersSince,orderSeenIds,validVatNumber,taxInPrice,discountInfo,unitPriceNote,similarProducts,productRef,productLink,parseProductRef,findProductByRef,shareText,catRepImage,maxPackFor,reorderPlan,companyInfo,logoSrc,markSrc,DEFAULT_LOGO,DEFAULT_MARK,invoiceModel,invoiceText,invoiceMailto,invoiceHTML,invoicePrintDoc,code39Svg,adminPageDecision,ORDER_STEPS,ORDER_MEANING,nextOrderAction,transitionOrder,driverSettlement,driversToday,driverActiveOrders,driverLoad,sbOrderDeliveryRow,SB_STATUS_FROM,SB_STATUS_TO};}
 </script>
 </body>
 </html>
