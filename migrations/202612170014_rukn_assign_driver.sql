@@ -1,8 +1,43 @@
--- ركن العمارية 13.34: إصلاح تسليم الطلبات للمندوب
+-- ركن العمارية 13.34: إصلاح تسليم الطلبات للمندوب (014 مصححة: أعمدة المندوب)
 -- إسناد محروس من الخادم (لا إسناد لمن ليس مندوبًا)، وإصلاح الطلبات
 -- القديمة المسندة باسم/جوال المندوب بلا driver_id فلم تصل جهازه.
+-- التنفيذ الحي الأول فشل: column o.driver_phone does not exist — أي أن
+-- أعمدة المندوب من 007 غير موجودة فعليًا في rukn_orders الحية. لذلك
+-- يضيف هذا الملف أعمدة 007 بنفس تعريفاتها if not exists قبل أي استخدام،
+-- فيعمل سواء وُجدت الأعمدة أم لم توجد، ولا يغيّر بيانات قائمة.
 -- يُنفَّذ مرة واحدة في SQL Editor، وقابل لإعادة التشغيل.
 begin;
+
+-- أعمدة الإسناد والتسليم والتحصيل (تعريفات 007 حرفيًا، إصلاح ذاتي)
+alter table public.rukn_orders
+  add column if not exists driver_id uuid references public.rukn_profiles(id) on delete set null,
+  add column if not exists driver_name text,
+  add column if not exists driver_phone text,
+  add column if not exists delivery_stage text
+    check (delivery_stage is null or delivery_stage in
+      ('assigned','picked','enroute','delivered','failed')),
+  add column if not exists assigned_at timestamptz,
+  add column if not exists picked_at timestamptz,
+  add column if not exists enroute_at timestamptz,
+  add column if not exists delivered_at timestamptz,
+  add column if not exists collected_amount numeric(12,2)
+    check (collected_amount is null or collected_amount >= 0),
+  add column if not exists collected_method text
+    check (collected_method is null or collected_method in ('cash','card')),
+  add column if not exists delivery_note text,
+  add column if not exists fail_reason text,
+  add column if not exists events jsonb not null default '[]'::jsonb;
+
+create index if not exists rukn_orders_driver_idx
+  on public.rukn_orders (driver_id, status);
+
+-- دالة المندوب كما في 007 (تأكيد وجودها قبل استخدامها أدناه)
+create or replace function public.rukn_is_driver()
+returns boolean language sql stable security definer
+set search_path = public, pg_temp
+as $$ select coalesce(public.rukn_my_role() = 'driver', false) $$;
+revoke all on function public.rukn_is_driver() from public, anon;
+grant execute on function public.rukn_is_driver() to authenticated, service_role;
 
 -- إصلاح رجعي: طلب فيه اسم/جوال مندوب ولا driver_id، طابِقه بحساب مندوب
 update public.rukn_orders o
