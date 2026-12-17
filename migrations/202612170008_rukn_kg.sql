@@ -1,4 +1,4 @@
--- ركن العمارية 13.20: بيع بالكيلو للحوم والسالمون (008 مصححة: إسقاط وإعادة rukn_catalog)
+-- ركن العمارية 13.20: بيع بالكيلو للحوم والسالمون (008 مصححة 2: قسم لحوم مجمدة بمعرّف uuid صريح)
 -- سعر الكيلو = price_piece_retail/wholesale الحالي (كان سعر «الحبة» وحجمها كيلو)، والمخزون بالكيلو.
 begin;
 
@@ -565,9 +565,20 @@ revoke all on function public.rukn_place_order(jsonb, jsonb, text, text, uuid) f
 grant execute on function public.rukn_place_order(jsonb, jsonb, text, text, uuid)
   to anon, authenticated, service_role;
 -- قسم «لحوم مجمدة» مستقل للحوم فقط (قطعيات ومفروم خام وكبدة؛ لا دجاج ولا مصنعات)
-insert into public.rukn_categories (name_ar,name_en,slug,sort_order,active)
-select 'لحوم مجمدة','Frozen Meat','frozen-meat',5,true
-where not exists (select 1 from public.rukn_categories where name_ar='لحوم مجمدة');
-update public.rukn_products set category_id=(select id from public.rukn_categories where name_ar='لحوم مجمدة' limit 1)
- where code in ('058','88','109','1031','1046','1353','1354','1358','1369','1370','1385','1386','1654','2031','2525');
+-- مخطط الأساس: rukn_categories.id uuid default gen_random_uuid()، وslug text unique، وname_ar text.
+-- لا يُكتب أي slug نصي في عمود uuid أبدًا؛ المطابقة بالاسم العربي ثم slug، والنقل بأكواد المنتجات كنص.
+do $$
+declare v_cat uuid;
+begin
+  select id into v_cat from public.rukn_categories
+   where name_ar='لحوم مجمدة' or slug='frozen-meat'
+   order by (name_ar='لحوم مجمدة') desc limit 1;
+  if v_cat is null then
+    insert into public.rukn_categories (id,name_ar,name_en,slug,sort_order,active)
+    values (gen_random_uuid(),'لحوم مجمدة','Frozen Meat','frozen-meat',5,true)
+    returning id into v_cat;
+  end if;
+  update public.rukn_products set category_id=v_cat
+   where code::text in ('058','88','109','1031','1046','1353','1354','1358','1369','1370','1385','1386','1654','2031','2525');
+end $$;
 commit;
