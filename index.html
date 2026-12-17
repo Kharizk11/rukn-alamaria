@@ -117,6 +117,7 @@ body.dark .status{color:#7ee2a8}
 .osteps i.on{background:var(--ok)}
 .ostep-labels{display:flex;gap:4px;margin:-6px 0 10px}.ostep-labels span{flex:1;text-align:center;font-size:10.5px;color:var(--muted)}.ostep-labels span.on{color:var(--ok);font-weight:800}
 .nextbtn{width:100%;padding:13px;border:0;border-radius:14px;background:var(--brand2);color:#fff;font-weight:900;font-size:16px;margin-top:10px}
+.locbtn{display:inline-block;background:#e8f0fe;color:#123a6d;border:1px solid #b9cdf2;border-radius:10px;padding:8px 12px;font-weight:700;text-decoration:none;margin:6px 0}
 .drvbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.drvbtns a,.drvbtns button{flex:1;min-width:100px;text-align:center;text-decoration:none;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--text);font-weight:800}
 .collectbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
@@ -245,7 +246,7 @@ body.dark .offbadge{background:#3b1220;color:#fda4af;border-color:#5b2135}
 }
 
 
-/* إصدار 13.28: المتجر يفتح دائمًا على الرئيسية (بحث/بانر/أقسام/عروض/منتجات) لا على آخر تبويب محفوظ في الرابط، مع بقاء تبويب الأقسام. 13.27: شرح استعمال قطعيات اللحوم والسالمون «تستعمل في إيه؟» في صفحة المنتج وسطر قصير على الكارت. 13.26: وزن الميزان بالجرام — 10.510 تعني 10 كيلو و510 جرام، وتُقبل 10510 و10,510، مع تأكيد الوزن والسعر قبل الاعتماد وبلا ضياع جرامات. 13.25: إعادة تنظيم الأقسام — دجاج مجمد وحده، صدور مجمدة وحدها، برجر بجميع أنواعه وحده، مصنعات وحدها (صور عامة جديدة للمصنعات والبرجر)، مع بقاء دجاج مبرد ولحوم مجمدة. 13.24: صور أقسام عامة جميلة بلا عبوات ولا أسماء شركات (صدور فقط، دجاجة مبردة، لحوم، بطاطس وباقي الأقسام) افتراضية، والمرفوعة من خالد تسبقها. 13.23: وزن الكيلو تقريبي عند الطلب والسعر النهائي حسب الميزان — المحل يكتب الوزن الفعلي عند التجهيز فيتحدث السعر والإجمالي والفاتورة والمخزون، ولا تسليم/تحصيل قبل اعتماده. 13.22: أزرار وزن واضحة نصف كيلو/كيلو/2 كيلو في بطاقة وصفحة منتجات الكيلو والسعر يتغير فورًا. 13.21: إصلاح اهتزاز الشاشة — رأس ثابت الارتفاع وبحث وضريبة غير مثبتين ومنع تجاوز أفقي. 13.20: بيع بالكيلو للحوم والسالمون (وزن 0.5/1/2 أو إدخال، سعر كيلو جملة/تجزئة شامل الضريبة، خصم مخزون بالكيلو). 13.19: رأس مدمج، شريط ضريبة مرة واحدة بلا تثبيت، بحث صغير يختفي عند النزول ويعود عند الصعود فتأخذ المنتجات الشاشة. 13.18: فاتورة احترافية بلا قص على الجوال، رقم ضريبي بارز، طباعة حرارية 80/58 وA4 وتصدير صورة/نص من قسم الطلبات. 13.17: المندوب يستلم طلبات متعددة مرتبة بالأقدم مع عدّاد ومبلغ تحصيل إجمالي، والمالك يرى عدد ما مع المندوب قبل التعيين. 13.16: طلبات ومناديب توصيل — حالات واضحة بزر الخطوة التالية، تعيين مندوب، شاشة مندوب، تحصيل وتسوية يومية. 13.15: قالب بطاقة ثابت بوضوح متاجر كبرى بهوية اللوجو: صورة 1:1، سعر أكبر من الاسم، أخضر للخصم فقط، شارة واحدة، عدّاد مكان زر الإضافة. إصدار 13.14: علامة AM بلا اسم أيقونة تطبيق ومتصفح ورأس صغير، واللوجو الكامل للفاتورة والبداية. 13.13: لوجو ركن العمارية الحقيقي AM افتراضيًا وهوية أزرق/أحمر/أخضر. 13.12: صفحة إدارة منفصلة admin.html للمالك فقط بنفس كود التطبيق. 13.11: واجهة رئيسية نظيفة وصور أقسام من منتجاتها وفلتر شركات منسدل. 13.10: نافذة في السلة ومشاركة برابط واشترِ الآن. 13.9: صفحة منتج احترافية وسعر شامل الضريبة موضّح. 13.8: لوجو وبيانات شركة ورقم ضريبي وفاتورة شراء وإيميل. 13.7: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
+/* إصدار 13.29: إحصائيات المندوب (اليوم/الشهر: منجز/تعذّر/تحصيل نقدي وشبكة) وموقع العميل عند الطلب (GPS أو رابط خرائط، اختياري) يصل للمندوب وخالد بزر فتح الخرائط. 13.28: المتجر يفتح دائمًا على الرئيسية (بحث/بانر/أقسام/عروض/منتجات) لا على آخر تبويب محفوظ في الرابط، مع بقاء تبويب الأقسام. 13.27: شرح استعمال قطعيات اللحوم والسالمون «تستعمل في إيه؟» في صفحة المنتج وسطر قصير على الكارت. 13.26: وزن الميزان بالجرام — 10.510 تعني 10 كيلو و510 جرام، وتُقبل 10510 و10,510، مع تأكيد الوزن والسعر قبل الاعتماد وبلا ضياع جرامات. 13.25: إعادة تنظيم الأقسام — دجاج مجمد وحده، صدور مجمدة وحدها، برجر بجميع أنواعه وحده، مصنعات وحدها (صور عامة جديدة للمصنعات والبرجر)، مع بقاء دجاج مبرد ولحوم مجمدة. 13.24: صور أقسام عامة جميلة بلا عبوات ولا أسماء شركات (صدور فقط، دجاجة مبردة، لحوم، بطاطس وباقي الأقسام) افتراضية، والمرفوعة من خالد تسبقها. 13.23: وزن الكيلو تقريبي عند الطلب والسعر النهائي حسب الميزان — المحل يكتب الوزن الفعلي عند التجهيز فيتحدث السعر والإجمالي والفاتورة والمخزون، ولا تسليم/تحصيل قبل اعتماده. 13.22: أزرار وزن واضحة نصف كيلو/كيلو/2 كيلو في بطاقة وصفحة منتجات الكيلو والسعر يتغير فورًا. 13.21: إصلاح اهتزاز الشاشة — رأس ثابت الارتفاع وبحث وضريبة غير مثبتين ومنع تجاوز أفقي. 13.20: بيع بالكيلو للحوم والسالمون (وزن 0.5/1/2 أو إدخال، سعر كيلو جملة/تجزئة شامل الضريبة، خصم مخزون بالكيلو). 13.19: رأس مدمج، شريط ضريبة مرة واحدة بلا تثبيت، بحث صغير يختفي عند النزول ويعود عند الصعود فتأخذ المنتجات الشاشة. 13.18: فاتورة احترافية بلا قص على الجوال، رقم ضريبي بارز، طباعة حرارية 80/58 وA4 وتصدير صورة/نص من قسم الطلبات. 13.17: المندوب يستلم طلبات متعددة مرتبة بالأقدم مع عدّاد ومبلغ تحصيل إجمالي، والمالك يرى عدد ما مع المندوب قبل التعيين. 13.16: طلبات ومناديب توصيل — حالات واضحة بزر الخطوة التالية، تعيين مندوب، شاشة مندوب، تحصيل وتسوية يومية. 13.15: قالب بطاقة ثابت بوضوح متاجر كبرى بهوية اللوجو: صورة 1:1، سعر أكبر من الاسم، أخضر للخصم فقط، شارة واحدة، عدّاد مكان زر الإضافة. إصدار 13.14: علامة AM بلا اسم أيقونة تطبيق ومتصفح ورأس صغير، واللوجو الكامل للفاتورة والبداية. 13.13: لوجو ركن العمارية الحقيقي AM افتراضيًا وهوية أزرق/أحمر/أخضر. 13.12: صفحة إدارة منفصلة admin.html للمالك فقط بنفس كود التطبيق. 13.11: واجهة رئيسية نظيفة وصور أقسام من منتجاتها وفلتر شركات منسدل. 13.10: نافذة في السلة ومشاركة برابط واشترِ الآن. 13.9: صفحة منتج احترافية وسعر شامل الضريبة موضّح. 13.8: لوجو وبيانات شركة ورقم ضريبي وفاتورة شراء وإيميل. 13.7: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
 .aprod{grid-template-columns:26px 64px minmax(0,1fr)}
 .aprod.sel{background:var(--chip);border-radius:14px;margin-inline:-8px;padding-inline:8px}
 .aprod-check{width:22px;height:22px;margin-top:6px;flex:none}
@@ -793,7 +794,11 @@ function placeOrder(state,info){const t=totals(state,info.fulfill);if(!t.lines.l
     if(!availability(p).canBuy)return {error:"«"+p.name+"» غير متاح حاليًا ("+availability(p).label+")"};
     if(need[id]>p.stock+1e-9)return {error:"الكمية المتاحة من «"+p.name+"» هي "+p.stock+" "+(isKg(p)?"كيلو":"حبة")+" فقط"};}
   state.seq+=1;const order={id:"RA-"+state.seq,date:new Date().toISOString(),
-    name:info.name,phone:info.phone,email:info.email||"",address:info.address||"",fulfill:info.fulfill,pay:info.pay||"عند الاستلام",
+    name:info.name,phone:info.phone,email:info.email||"",address:info.address||"",
+    locationLat:info.location&&info.location.lat!=null?info.location.lat:null,
+    locationLng:info.location&&info.location.lng!=null?info.location.lng:null,
+    locationUrl:info.location?locationMapsUrl(info.location):"",
+    fulfill:info.fulfill,pay:info.pay||"عند الاستلام",
     items:t.lines.map(l=>({id:l.p.id,code:l.p.code||"",name:l.p.name,unit:l.p.unit,pack:l.pack,
       packLabel:l.pack==="kg"?"كيلو":l.pack==="carton"?"كرتون ("+piecesPer(l.p)+" حبة)":"حبة",pieces:l.pieces,
       qty:l.qty,approxQty:l.pack==="kg"?l.qty:null,actualQty:null,price:l.price,total:l.total,discount:l.discount,net:l.net})),
@@ -877,6 +882,7 @@ function invoiceModel(order,st){order=order||{};const c=companyInfo(st);
   return {company:c,id:order.id||"",date,name:order.name||"",phone:order.phone||"",
     email:order.email||"",address:order.address||"",branch:order.branch||"",
     fulfill:order.fulfill||"pickup",pay:order.pay||"عند الاستلام",
+    locationUrl:locationMapsUrl(orderLocation(order)),
     status:order.status||"",customerType:order.customerType||"retail",
     items,subBefore,discount,sub,fee,tax,taxRate:+order.taxRate||0,
     taxIncluded:order.taxIncluded!==false,total,taxBase:r2(total-tax-(order.taxIncluded===false?0:0)),
@@ -891,6 +897,7 @@ function invoiceText(order,st){const m=invoiceModel(order,st),c=m.company;
   if(c.email)L.push("البريد: "+c.email);
   L.push("العميل: "+m.name+" · "+m.phone+(m.email?" · "+m.email:""));
   L.push(m.fulfill==="delivery"?"توصيل: "+m.address:"استلام من الفرع"+(m.branch?" — "+m.branch:""));
+  if(m.locationUrl)L.push("موقع العميل: "+m.locationUrl);
   L.push("------------------------------");
   m.items.forEach(i=>L.push(i.name+(i.code?" ("+i.code+")":"")+" × "+(i.pack==="kg"?fmtKg(i.qty):i.qty)+" "+i.packLabel
     +(i.pack==="kg"?(i.actualQty!=null?" (تقريبي "+fmtKg(i.approxQty)+" كيلو، فعلي "+scaleWeightText(i.actualQty)
@@ -1797,12 +1804,25 @@ async function sbPlaceOrder(info,lines){
   const resp=await sbFetch("/rest/v1/rpc/rukn_place_order",{method:"POST",
     body:JSON.stringify({p_items:items,
       p_customer:{name:info.name,phone:info.phone,address:info.address||"",
-        notes:[info.note||"",info.branch?("فرع الاستلام: "+info.branch):""].filter(Boolean).join(" · "),
+        location_lat:info.location&&info.location.lat!=null?info.location.lat:null,
+        location_lng:info.location&&info.location.lng!=null?info.location.lng:null,
+        location_url:info.location?locationMapsUrl(info.location):null,
+        notes:[info.note||"",info.branch?("فرع الاستلام: "+info.branch):"",
+          info.location?("📍 موقع العميل: "+locationMapsUrl(info.location)):""]
+          .filter(Boolean).join(" · "),
         payment_method:"cash"},
       p_idempotency_key:sbIdempotencyKey(fingerprint),
       p_delivery:info.fulfill==="pickup"?"pickup":"delivery",
       p_branch:null})});
   try{localStorage.removeItem(SB_PENDING_KEY);}catch(e){}
+  /* حفظ الموقع بأعمدته بعد تنفيذ migration 012؛ قبلها يبقى الرابط في ملاحظة الطلب */
+  const row0=Array.isArray(resp)?resp[0]:resp;
+  if(info.location&&row0&&row0.id!=null){
+    try{await sbFetch("/rest/v1/rpc/rukn_set_order_location",{method:"POST",
+      body:JSON.stringify({p_order_id:row0.id,
+        p_lat:info.location.lat!=null?info.location.lat:null,
+        p_lng:info.location.lng!=null?info.location.lng:null,
+        p_url:locationMapsUrl(info.location)})});}catch(e){}}
   return resp;}
 async function sbCancelOrder(orderId){
   return sbFetch("/rest/v1/rpc/rukn_cancel_order",{method:"POST",
@@ -1938,7 +1958,9 @@ const SB_PAY_LABEL={cash:"عند الاستلام",card_on_delivery:"شبكة ع
 function sbMapOrder(row,items){row=row||{};
   return {id:"RA-"+(row.order_number!=null?row.order_number:row.id),_sbId:row.id,_sb:true,
     date:row.created_at||"",name:row.customer_name||"",phone:row.customer_phone||"",
-    address:row.address||"",fulfill:row.delivery_method||"delivery",
+    address:row.address||"",locationLat:row.location_lat!=null?+row.location_lat:null,
+    locationLng:row.location_lng!=null?+row.location_lng:null,locationUrl:row.location_url||"",
+    fulfill:row.delivery_method||"delivery",
     pay:SB_PAY_LABEL[row.payment_method]||row.payment_method||"عند الاستلام",
     payMethod:row.payment_method||"cash",paymentStatus:row.payment_status||"unpaid",
     customerType:row.customer_type==="wholesale"?"wholesale":"retail",
@@ -2337,6 +2359,74 @@ function driverLoad(orders,driverId){
   const list=driverActiveOrders(orders,driverId);
   return {driverId,count:list.length,orders:list,
     collectTotal:r2(list.reduce((x,o)=>x+(+o.total||0),0))};}
+/* ===== 13.29 إحصائيات المندوب: اليوم والشهر (قابل للاختبار) =====
+   المنجز بيوم التسليم، والتعذّر بيوم حدث الفشل (طلب فشل ثم سُلّم يُحسب في الاثنين بصدق)،
+   والتحصيل نقدي/شبكة منفصلان دائمًا بلا خلط. */
+function driverStatsFromList(list,today){today=today||todayRiyadh();
+  const month=today.slice(0,7);
+  const period=(pred)=>{const done=(list||[]).filter(o=>o.status==="تم التسليم"
+      &&pred(riyadhDay(o.deliveredAt||o.date)));
+    const failed=(list||[]).filter(o=>{const ev=(o.events||[])
+        .filter(e=>e.action==="fail"&&pred(riyadhDay(e.at)));
+      if(ev.length)return true;
+      return o.deliveryStage==="failed"&&!!o.failReason
+        &&pred(riyadhDay(o.assignedAt||o.date));});
+    const cash=done.filter(o=>(o.collectedMethod||"cash")==="cash");
+    const card=done.filter(o=>o.collectedMethod==="card");
+    const sum=a=>r2(a.reduce((x,o)=>x+(o.collectedAmount!=null?+o.collectedAmount:+o.total||0),0));
+    return {done:done.length,failed:failed.length,
+      cashCount:cash.length,cashTotal:sum(cash),
+      cardCount:card.length,cardTotal:sum(card),total:sum(done)};};
+  return {today:period(d=>d===today),month:period(d=>String(d).slice(0,7)===month)};}
+function driverStats(orders,driverId,today){
+  return driverStatsFromList((orders||[]).filter(o=>o.driverId
+    &&String(o.driverId)===String(driverId)),today);}
+/* ===== 13.29 موقع العميل: GPS أو رابط خرائط (قابل للاختبار) =====
+   اختياري دائمًا ولا يعطّل الطلب. نقبل إحداثيات من روابط خرائط جوجل/آبل/واز
+   أو «lat,lng» أو geo:، والروابط القصيرة كما هي بعد التحقق من النطاق. */
+const MAPS_HOSTS=["maps.app.goo.gl","goo.gl","maps.apple.com","www.openstreetmap.org",
+  "openstreetmap.org","waze.com","www.waze.com"];
+function validLatLng(lat,lng){return isFinite(lat)&&isFinite(lng)
+  &&lat>=-90&&lat<=90&&lng>=-180&&lng<=180&&!(lat===0&&lng===0);}
+function parseLocationInput(v){
+  if(v&&typeof v==="object"){const lat=+v.lat,lng=+v.lng;
+    if(validLatLng(lat,lng))return {lat:Math.round(lat*1e7)/1e7,lng:Math.round(lng*1e7)/1e7,url:""};
+    if(v.url)return parseLocationInput(v.url);return null;}
+  const t=String(v==null?"":v).trim();if(!t)return null;
+  let m=t.match(/^geo:(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/i)
+    ||t.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+  if(m){const lat=+m[1],lng=+m[2];
+    return validLatLng(lat,lng)?{lat,lng,url:""}:null;}
+  let u;try{u=new URL(t);}catch(e){return null;}
+  if(u.protocol!=="https:"&&u.protocol!=="http:")return null;
+  const host=u.hostname.toLowerCase();
+  const isGoogle=/(^|\.)google\.[a-z.]+$/.test(host)&&/\/maps/.test(u.pathname);
+  if(!isGoogle&&!MAPS_HOSTS.includes(host))return null;
+  const text=decodeURIComponent(u.pathname+"?"+u.search);
+  m=text.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/)
+    ||text.match(/[?&](?:q|query|ll|center|destination)=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/)
+    ||text.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
+  if(m&&validLatLng(+m[1],+m[2]))return {lat:+m[1],lng:+m[2],url:t};
+  return {lat:null,lng:null,url:t};}
+function locationMapsUrl(loc){const l=parseLocationInput(loc);if(!l)return "";
+  if(l.lat!=null)return "https://www.google.com/maps/search/?api=1&query="+l.lat+","+l.lng;
+  return l.url||"";}
+function orderLocation(o){if(!o)return null;
+  if(validLatLng(+o.locationLat,+o.locationLng)&&o.locationLat!=null)
+    return {lat:+o.locationLat,lng:+o.locationLng,url:o.locationUrl||""};
+  if(o.locationUrl)return parseLocationInput(o.locationUrl);
+  if(o.location)return parseLocationInput(o.location);
+  const m=String(o.note||"").match(/https?:\/\/[^\s·]+/g);
+  if(m)for(const url of m){const l=parseLocationInput(url);if(l)return l;}
+  return null;}
+function locationButtonHTML(o,label){const url=locationMapsUrl(orderLocation(o));
+  if(!url)return "";
+  return '<a class="locbtn" target="_blank" rel="noopener" href="'+esc(url)
+    +'" onclick="return openMapsLink(event,\''+esc(url)+'\')">📍 '+(label||"افتح موقع العميل")+'</a>';}
+function openMapsLink(ev,url){
+  if(typeof window!=="undefined"&&window.RuknNative&&RuknNative.openLink){
+    if(RuknNative.openLink(url)){if(ev)ev.preventDefault();return false;}}
+  return true;}
 let sbDeliveryMode="unknown";
 function sbOrderDeliveryRow(o){return {status:SB_STATUS_TO[o.status]||"pending",
   driver_id:/^[0-9a-f-]{36}$/i.test(String(o.driverId||""))?o.driverId:null,
@@ -2386,7 +2476,7 @@ function makeBackup(state){const data={};
     state[k]==null?(k==="settings"?{}:[]):state[k]));});
   data.catImages=JSON.parse(JSON.stringify(state.catImages||{}));
   data.closingSettings=JSON.parse(JSON.stringify(state.closingSettings||{}));
-  return {app:"rukn-alamaria",kind:"full-backup",version:"13.28",
+  return {app:"rukn-alamaria",kind:"full-backup",version:"13.29",
     exportedAt:new Date().toISOString(),data};}
 function backupCounts(b){const d=(b&&b.data)||{};const out={};
   BACKUP_SECTIONS.forEach(k=>{out[k]=Array.isArray(d[k])?d[k].length
@@ -2835,6 +2925,32 @@ function vCart(){const t=totals(S,"pickup");
   +'<button class="ghostbtn" onclick="if(confirm(\'تفريغ السلة؟\')){S.cart={};save();render();}">تفريغ السلة</button>'
   +'<button class="ghostbtn" onclick="go(\'home\')">متابعة التسوق</button>';}
 let fulfill="pickup";
+let checkoutLoc=null;
+function checkoutLocHTML(){const u=currentUser()||S.guest||{};
+  if(!checkoutLoc&&u.location)checkoutLoc=parseLocationInput(u.location);
+  const url=checkoutLoc?locationMapsUrl(checkoutLoc):"";
+  return '<label class="f">موقعك على الخريطة (اختياري — يساعد المندوب يوصلك بسرعة)</label>'
+  +'<div style="display:flex;gap:6px;flex-wrap:wrap">'
+  +'<button type="button" class="ghostbtn" style="width:auto;margin:0" onclick="useMyLocation()">📍 موقعي الحالي</button>'
+  +(url?'<a class="locbtn" style="margin:0" target="_blank" rel="noopener" href="'+esc(url)
+    +'" onclick="return openMapsLink(event,\''+esc(url)+'\')">معاينة الموقع</a>'
+    +'<button type="button" class="ghostbtn" style="width:auto;margin:0" onclick="checkoutLoc=null;render()">✕ حذف الموقع</button>':"")
+  +'</div>'
+  +(url?'<p class="note">✅ موقعك جاهز وسيراه المندوب مع الطلب.</p>'
+    :'<p class="note">اضغط «موقعي الحالي» واسمح بالموقع، أو الصق رابط موقعك من خرائط جوجل هنا:</p>')
+  +'<input id="coLoc" placeholder="الصق رابط الخرائط (اختياري)" value="'
+  +esc(checkoutLoc&&checkoutLoc.lat==null?checkoutLoc.url:"")+'">';}
+function useMyLocation(){
+  if(!navigator.geolocation)return toast("جهازك لا يدعم تحديد الموقع — الصق رابط الخرائط بدلًا من ذلك");
+  toast("جارٍ تحديد موقعك…");
+  navigator.geolocation.getCurrentPosition(pos=>{
+      checkoutLoc={lat:Math.round(pos.coords.latitude*1e7)/1e7,
+        lng:Math.round(pos.coords.longitude*1e7)/1e7,url:""};
+      render();toast("تم تحديد موقعك 📍");},
+    err=>toast(err&&err.code===1
+      ?"رفضت إذن الموقع — الصق رابط موقعك من الخرائط بدلًا من ذلك"
+      :"تعذر تحديد الموقع — الصق رابط موقعك من الخرائط بدلًا من ذلك"),
+    {enableHighAccuracy:true,timeout:15000,maximumAge:60000});}
 function vCheckout(){if(fulfill==="pickup"&&!S.settings.pickup)fulfill="delivery";if(fulfill==="delivery"&&!S.settings.delivery)fulfill="pickup";const t=totals(S,fulfill);if(!t.lines.length){go("cart");return;}
   const u=currentUser()||S.guest||{};
   $("view").innerHTML='<h2 class="pagehead">إتمام الطلب</h2><div class="card">'
@@ -2843,7 +2959,7 @@ function vCheckout(){if(fulfill==="pickup"&&!S.settings.pickup)fulfill="delivery
   +'<label class="f">الاسم</label><input id="coName" value="'+esc(u.name||"")+'" placeholder="اسمك الكريم">'
   +'<label class="f">رقم الجوال</label><input id="coPhone" inputmode="tel" value="'+esc(u.phone||"")+'" placeholder="05xxxxxxxx">'
   +(fulfill==="pickup"&&S.settings.branches.length?'<label class="f">فرع الاستلام</label><select id="coBranch">'+S.settings.branches.map(b=>'<option>'+esc(b.name)+'</option>').join("")+'</select>':"")
-  +(fulfill==="delivery"?'<label class="f">العنوان</label><textarea id="coAddr" rows="2" placeholder="الحي — الشارع — علامة مميزة">'+esc(u.address||"")+'</textarea>':"")
+  +(fulfill==="delivery"?'<label class="f">العنوان</label><textarea id="coAddr" rows="2" placeholder="الحي — الشارع — علامة مميزة">'+esc(u.address||"")+'</textarea>'+checkoutLocHTML():"")
   +'<label class="f">البريد الإلكتروني لإرسال الفاتورة (اختياري)</label><input id="coEmail" type="email" inputmode="email" autocomplete="email" value="'+esc(u.email||"")+'" placeholder="name@example.com">'
   +'<label class="f">ملاحظة على الطلب (اختياري)</label><input id="coNote" placeholder="مثال: الاتصال قبل الوصول">'
   +'<label class="f">طريقة الدفع</label><input value="'+esc(T('codLabel'))+'" disabled>'
@@ -2866,7 +2982,13 @@ async function submitOrder(){const name=$("coName").value.trim(),phone=$("coPhon
   const cu=currentUser();
   const email=$("coEmail")?$("coEmail").value.trim().toLowerCase():"";
   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return toast("اكتب بريدًا إلكترونيًا صحيحًا أو اتركه فارغًا");
-  const info={name,phone,email,address,fulfill,note:$("coNote").value.trim(),owner:cu?cu.phone:"guest",pay:T('codLabel'),branch:fulfill==='pickup'&&$('coBranch')?$('coBranch').value:''};
+  let location=null;
+  if(fulfill==="delivery"){
+    const pasted=$("coLoc")?$("coLoc").value.trim():"";
+    if(pasted){location=parseLocationInput(pasted);
+      if(!location)return toast("رابط الموقع غير مفهوم — الصق رابطًا من خرائط جوجل أو اتركه فارغًا");}
+    else location=checkoutLoc;}
+  const info={name,phone,email,address,location,fulfill,note:$("coNote").value.trim(),owner:cu?cu.phone:"guest",pay:T('codLabel'),branch:fulfill==='pickup'&&$('coBranch')?$('coBranch').value:''};
   if(sbConfigured()){
     const t=totals(S,fulfill);
     if(!t.lines.length)return toast("السلة فارغة");
@@ -2882,6 +3004,9 @@ async function submitOrder(){const name=$("coName").value.trim(),phone=$("coPhon
           :(serverId!=null?String(serverId):"RA-"+Date.now()),
         _sbId:row&&row.id!=null?row.id:null,
         date:new Date().toISOString(),name,phone,email,address,fulfill,pay:info.pay,
+        locationLat:location&&location.lat!=null?location.lat:null,
+        locationLng:location&&location.lng!=null?location.lng:null,
+        locationUrl:location?locationMapsUrl(location):"",
         items:t.lines.map(l=>({id:l.p.id,code:l.p.code||"",name:l.p.name,unit:l.p.unit,pack:l.pack,
           packLabel:l.pack==="kg"?"كيلو":l.pack==="carton"?"كرتون ("+piecesPer(l.p)+" حبة)":"حبة",pieces:l.pieces,
           qty:l.qty,approxQty:l.pack==="kg"?l.qty:null,actualQty:null,price:l.price,total:l.total,discount:l.discount,net:l.net})),
@@ -2892,18 +3017,18 @@ async function submitOrder(){const name=$("coName").value.trim(),phone=$("coPhon
         savings:t.savings,appliedOffers:t.appliedOffers,
         status:{pending:"جديد",confirmed:"جاهز",preparing:"قيد التجهيز",out_for_delivery:"مع المندوب",completed:"تم التسليم",cancelled:"ملغي"}[row&&row.status]||"جديد",_sb:true};
       t.lines.forEach(l=>{l.p.stock=Math.max(0,l.p.stock-l.pieces);});
-      S.orders.unshift(order);S.cart={};
-      if(!cu)S.guest={name,phone,email,address};
+      S.orders.unshift(order);S.cart={};checkoutLoc=null;
+      if(!cu)S.guest={name,phone,email,address,location};
       lastOrder=order;save();view="orders";render();window.scrollTo(0,0);
       toast("تم استلام طلبك "+order.id+" 🎉");
     }catch(e){
       toast("تعذر إرسال الطلب: "+e.message);
       if(btn){btn.disabled=false;btn.textContent="تأكيد الطلب";}}
     return;}
-  const r=placeOrder(S,info);
+  const r=placeOrder(S,info);checkoutLoc=null;
   if(!r)return toast("السلة فارغة");
   if(r.error)return toast(r.error);
-  if(!currentUser())S.guest={name,phone,email,address};lastOrder=r;save();view="orders";render();window.scrollTo(0,0);
+  if(!currentUser())S.guest={name,phone,email,address,location};lastOrder=r;save();view="orders";render();window.scrollTo(0,0);
   toast("تم استلام طلبك "+r.id+" 🎉");}
 const STEPS=ORDER_STEPS;
 function reorderPlan(order,products,type){const lines=(order&&order.items||[]).map(i=>{
@@ -3271,6 +3396,7 @@ function adminOrders(){
     +(o.assignedAt?' · أُسند '+new Date(o.assignedAt).toLocaleString("ar-SA"):"")
     +(o.deliveredAt?' · سُلّم '+new Date(o.deliveredAt).toLocaleString("ar-SA"):"")+'</p>':"")
   +(o.failReason&&o.status==="جاهز"?'<p class="note">⚠️ تعذر التسليم: '+esc(o.failReason)+'</p>':"")
+  +(orderLocation(o)?'<div>'+locationButtonHTML(o)+'</div>':"")
   +(o.note?'<p class="note">📝 '+esc(o.note)+'</p>':"")
   +o.items.map(i=>'<div class="trow"><span>'+esc(i.name)+' × '+i.qty+' '+(i.packLabel||"حبة")
     +(i.pack==="kg"?(i.actualQty!=null?' <span class="punit">(تقريبي '+(i.approxQty!=null?i.approxQty:i.qty)+' ← فعلي '+i.actualQty+')</span>'
@@ -3311,6 +3437,9 @@ function adminDrivers(){
     +'<div class="trow"><span>نقدي حصّله (يُسلَّم للمحل)</span><b>'+money(r.cashTotal)+'</b></div>'
     +'<div class="trow"><span>شبكة حصّلها</span><b>'+money(r.cardTotal)+'</b></div>'
     +'<div class="trow total"><span>إجمالي تحصيله اليوم</span><b>'+money(r.total)+'</b></div>'
+    +(()=>{const ms=driverStats(S.orders,r.driver._sbId||r.driver.id,day).month;
+      return '<div class="trow"><span>هذا الشهر</span><b>سلّم '+ms.done+' · تعذّر '+ms.failed
+      +' · نقدي '+money(ms.cashTotal)+' · شبكة '+money(ms.cardTotal)+'</b></div>';})()
     +'<p class="note">نقدي المندوب جزء من «المتوقع في الدرج» بتقفيل اليوم، لا يُضاف مرة ثانية.</p>'
     +'<button class="ghostbtn" onclick="toggleDriver(\''+r.driver.id+'\')">'
     +(r.driver.active===false?"تفعيل المندوب":"إيقاف المندوب مؤقتًا")+'</button></div>').join("")
@@ -3371,11 +3500,19 @@ function vDriver(){
   const collectTotal=r2(active.reduce((x,o)=>x+(+o.total||0),0));
   const done=mine.filter(o=>o.status==="تم التسليم"&&riyadhDay(o.deliveredAt||o.date)===todayRiyadh());
   const settle=driverSettlement(mine,sbVerifiedUserId||(mine[0]&&mine[0].driverId),todayRiyadh());
+  const stats=driverStatsFromList(mine,todayRiyadh());
+  const statCard=(title,x)=>'<div class="card"><b>📊 '+title+'</b>'
+    +'<div class="trow"><span>طلبات سلّمتها</span><b>'+x.done+'</b></div>'
+    +'<div class="trow"><span>تعذّر تسليمها</span><b>'+x.failed+'</b></div>'
+    +'<div class="trow"><span>حصّلت نقدي</span><b>'+money(x.cashTotal)+' ('+x.cashCount+' طلب)</b></div>'
+    +'<div class="trow"><span>حصّلت شبكة</span><b>'+money(x.cardTotal)+' ('+x.cardCount+' طلب)</b></div>'
+    +'<div class="trow total"><span>إجمالي تحصيلي</span><b>'+money(x.total)+'</b></div></div>';
   $("view").innerHTML='<h2 class="sec">🛵 طلباتي للتوصيل</h2>'
   +'<div class="stats"><div class="stat"><b>'+active.length+'</b><span>طلب معي الآن</span></div>'
   +'<div class="stat"><b>'+done.length+'</b><span>سلّمت اليوم</span></div>'
   +'<div class="stat"><b>'+money(collectTotal)+'</b><span>إجمالي تحصيل طلباتي</span></div>'
   +'<div class="stat"><b>'+money(settle.cashTotal)+'</b><span>نقدي معي للمحل</span></div></div>'
+  +statCard("شغلي اليوم",stats.today)+statCard("شغلي هذا الشهر",stats.month)
   +'<p class="note">طلباتك مرتبة بالأقدم إسنادًا، وكل طلب حالته مستقلة — سلّم بأي ترتيب يناسب طريقك.</p>'
   +'<button class="ghostbtn" onclick="refreshDriverOrders(true)">🔄 تحديث الطلبات</button>'
   +(active.length?active.map(o=>'<div class="card"><b>'+o.id+' — '+esc(o.name)+'</b> '
@@ -3386,8 +3523,9 @@ function vDriver(){
     +'<div class="trow total"><span>المبلغ المطلوب تحصيله</span><span>'+money(o.total)+'</span></div>'
     +(o.note?'<p class="note">📝 '+esc(o.note)+'</p>':"")
     +'<div class="drvbtns"><a href="tel:'+esc(o.phone)+'">📞 اتصال بالعميل</a>'
-    +'<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='
-    +encodeURIComponent(o.address||"")+'">🧭 ملاحة</a></div>'
+    +(orderLocation(o)?locationButtonHTML(o,"افتح موقع العميل")
+      :'<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='
+      +encodeURIComponent(o.address||"")+'">🧭 ملاحة بالعنوان</a>')+'</div>'
     +orderNextHTML(o,true)
     +(o.status==="مع المندوب"?'<button class="ghostbtn" onclick="advanceOrder(\''+o.id+'\',\'fail\',true)">تعذر التسليم</button>':"")
     +orderTimeline(o)+'</div>').join("")
@@ -4736,7 +4874,7 @@ function adminSettings(){const st=S.settings;
   +'<input type="file" accept=".json,application/json" onchange="previewBackup(this)">'
   +'<div id="backupPreview"></div></div>'
   +'<button class="bigbtn" onclick="saveSettings()">حفظ كل الإعدادات</button>'
-  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.28</p>';}
+  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.29</p>';}
 let pendingBackup=null;
 function exportBackup(){const b=makeBackup(S);
   downloadFile("نسخة-ركن-العمارية-"+todayRiyadh()+".json",
@@ -4881,7 +5019,7 @@ function init(){load();$("logoIc").innerHTML='<img src="'+DEFAULT_LOGO+'" alt="�
     }else start();}}
 if(typeof document!=="undefined")init();
 if(typeof module!=="undefined"&&module.exports){module.exports={SEED,seedProducts,seedOffers,normalizeProduct,availability,offerActive,offerDesc,computeOffers,freshState,migrate,defaultSettings,defaultTexts,unitPrice,packPrice,allowedPack,isKg,kgLabel,packName,stateType,cartKey,cartLines,totals,placeOrder,registerUser,loginUser,parseCSV,parseXlsx,validateImport,applyImport,templateRows,exportRows,toCSV,makeXlsx,SUPABASE,sbConfigured,sbMapProduct,sbMapOffer,sbProductRow,sbOfferRow,sbCategoryRow,sbCompanyRow,sbSettingsRows,sbAvailToDb,sbAvailFromDb,sbApplySettings,appThemeOf,filterList,PF_DRAFT_KEY,pfDraftSaveTo,pfDraftLoadFrom,pfDraftClearIn,applyPricePercent,selectedExportRows,adminFilterProducts,adminProductStats,adminQtyGroup,isStoreAdmin,sbSetLocalUser,sbParseOAuthParams,sbProviderKnownEnabled,sbUpsertProducts,riyadhDay,shiftDay,salesSummary,salesPeriods,salesByDay,topProducts,salesBreakdown,expectedCash,closingCalc,closingsMonthTotals,findClosing,closingText,sbMapOrder,IMPORT_HEADERS,stocktakeLine,stocktakeReport,applyStocktake,stocktakeText,STOCKTAKE_HEADERS,stocktakeSheetRows,stocktakeTemplateRows,parseStocktakeRows,stocktakeImportConflicts,applyStocktakeImport,PURCHASE_HEADERS,purchaseTemplateRows,parsePurchaseRows,purchaseTotals,applyPurchase,cancelPurchase,BACKUP_SECTIONS,makeBackup,backupCounts,
-parseBackup,applyBackupLocal,newOrdersSince,orderSeenIds,validVatNumber,taxInPrice,discountInfo,unitPriceNote,similarProducts,productRef,productLink,parseProductRef,findProductByRef,shareText,catRepImage,DEFAULT_CAT_IMAGES,defaultCatImage,catVisual,maxPackFor,reorderPlan,companyInfo,logoSrc,markSrc,DEFAULT_LOGO,DEFAULT_MARK,invoiceModel,invoiceText,invoiceMailto,invoiceHTML,invoicePrintDoc,code39Svg,adminPageDecision,ORDER_STEPS,ORDER_MEANING,nextOrderAction,transitionOrder,kgItems,weightPending,applyActualWeights,parseScaleWeight,fmtKg,scaleWeightText,MEAT_GUIDE,meatGuide,meatGuideHTML,initialStoreView,driverSettlement,driversToday,driverActiveOrders,driverLoad,sbOrderDeliveryRow,SB_STATUS_FROM,SB_STATUS_TO};}
+parseBackup,applyBackupLocal,newOrdersSince,orderSeenIds,validVatNumber,taxInPrice,discountInfo,unitPriceNote,similarProducts,productRef,productLink,parseProductRef,findProductByRef,shareText,catRepImage,DEFAULT_CAT_IMAGES,defaultCatImage,catVisual,maxPackFor,reorderPlan,companyInfo,logoSrc,markSrc,DEFAULT_LOGO,DEFAULT_MARK,invoiceModel,invoiceText,invoiceMailto,invoiceHTML,invoicePrintDoc,code39Svg,adminPageDecision,ORDER_STEPS,ORDER_MEANING,nextOrderAction,transitionOrder,kgItems,weightPending,applyActualWeights,parseScaleWeight,fmtKg,scaleWeightText,MEAT_GUIDE,meatGuide,meatGuideHTML,initialStoreView,driverSettlement,driversToday,driverActiveOrders,driverLoad,driverStats,driverStatsFromList,parseLocationInput,locationMapsUrl,orderLocation,sbOrderDeliveryRow,SB_STATUS_FROM,SB_STATUS_TO};}
 
 </script>
 </body>
