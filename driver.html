@@ -249,7 +249,7 @@ body.dark .offbadge{background:#3b1220;color:#fda4af;border-color:#5b2135}
 }
 
 
-/* إصدار 13.53: شريط سفلي ثابت ملتصق بالأسفل بلا رفع (safe-area) وحدود/ألوان اللوجو أزرق #1e4fa3 وأحمر بدل البرتقالي في النشط والأيقونات والتمييز. 13.52: رقم الإصدار في صفحة الحساب فقط للمتجر (شارة الرأس مخفية في المتجر وباقية للإدارة/المندوب لكشف الكاش). 13.51: شريط علوي نظيف للمتجر (بحث حبة + جرس عروض + سلة بأيقونات خطية، بلا لوجو/اسم/ثيم في الأعلى)، لوجو واسم الشركة في رأس الحساب مع العميل، ورئيسية صافية بيضاء بلا بانر/بحث مكرر/فروع (أقسام ثم منتجات). 13.50: نظافة متاجر كبرى بهوية ركن (تعلّم لا نسخ) — خلفية بيضاء ورأس أبيض، بحث حبة رمادية، بلاطات أقسام بصور عمودين، تنقل سفلي بسيط ٥ عناصر والنشط ذهبي، صفوف حساب بأيقونات وأسهم، كروت منتج بيضاء نظيفة؛ السرعة والأيقونات والحساب كما هي. 13.49: صفحة حساب عميل كاملة (ملف شخصي/إحصائيات/طلبات/مفضلة/عناوين وموقع/إعادة طلب/إعدادات/خروج ودعوة زائر) بأيقونات ١ وإصلاح ظهور الفروع. 13.48: أيكونات خطية نظيفة موحدة ستايل ١ (شريط سفلي حبة، النشط كحلي/ذهبي، أيكونات إدارة ومندوب وبحث ورأس بلا إيموجي) مع بقاء السرعة والصيانة. 13.47: سرعة كنون — صور كسولة/فك ترميز غير متزامن وأول 8 بأولوية، أول 24 منتجًا ثم دفعات عند التمرير، هياكل تحميل، preconnect، عرض فوري من الكاش المحلي ثم تحديث، تصغير صور Supabase مع رجوع للأصل. 13.46: تنظيم صيانة فقط بلا تغيير سلوك/تصميم — مصدر واحد index.html يولّد admin/driver بعلم وضع، build-pages.py موحّد، واختبار قبل نشر tests/prepublish.js. 13.45: صفحة منتجات الإدارة بنفس ترتيب المرجع (شريط علوي بحث، ملخص إجمالي/مفعّل/موقوف/نفدت/مميز، صف فلاتر، جدول منتج/سعر/مخزون/حالة/آخر تحديث/إجراءات، ترقيم صفحات) بهوية ركن RTL. 13.44: ستايل إدارة (شريط جانبي كحلي داكن، كروت ملخص، فلاتر، كروت منتجات بسعر ومخزون وحالة وإجراءات) بهوية ركن كحلي/ذهبي. 13.43: ستايل ماركت ١ للرئيسية (بانر نظيف، صف أقسام أفقي، كروت بزر إضافة، تنقل سفلي عائم) بهوية كحلي/ذهبي. 13.42: إخفاء سلة المتجر وشارتها من صفحة/عرض المندوب + شارة إصدار ظاهرة في الرأس لكشف النسخة القديمة من الكاش. 13.40: إسناد المندوب — إن فشل RPC بخطأ عمود (full_name) جرّب الكتابة المباشرة الموثقة بدل إلغاء الإسناد. 13.38: إصلاح الشريط الجانبي للإدارة على الكمبيوتر (عرض ثابت 232px من 760px، المحتوى بجانبه). 13.37: أقسام الإدارة على الجوال درج مغلق بزر فلا تغطي الشاشة، والشريط الجانبي للكمبيوتر فقط. 13.36: شريط جانبي لأقسام الإدارة وعرض كامل على الكمبيوتر. 13.35: بحث فوري في منتجات الإدارة بالتطبيع العربي (اسم/كود/قسم/شركة) مع زر مسح وعدّاد نتائج. 13.34: إصلاح تسليم الطلبات للمندوب — المناديب يُحمَّلون من قاعدة البيانات على أي جهاز، لا إسناد صامت لمندوب غير مرتبط بحسابه، إعادة إسناد بعد تعذر التسليم، تحقق أن المزامنة كتبت فعلًا وتراجع عند الفشل. 13.33: زر «موقعي الحالي» في إتمام الطلب يحفظ مسودة البيانات (اسم/جوال/عنوان/إيميل/ملاحظة) قبل طلب GPS ويستعيدها بعده نجاحًا أو رفضًا أو خطأً فلا يمسح شيئًا. 13.32: صفحة بحث فورية بسيطة — ضغط البحث يفتح صفحة بحث، والكتابة تظهر اقتراحات مباشرة بصورة مصغرة واسم وسعر، وضغط الاقتراح يفتح المنتج، وEnter يعرض كل النتائج في نفس الصفحة بلا نزول. 13.31: قطع لحم موزونة جاهزة كل قطعة بوزنها المكتوب يختارها العميل وتُحجز عند الطلب، جملة للمطاعم. 13.30: منتجات الكيلو بلا أي أوزان جاهزة — العميل يكتب الوزن الذي يريده فقط (كيلو/جرام) في الكارت وصفحة المنتج والسلة، والسعر يتحدث فورًا، والوزن المكتوب يُضاف كما هو بلا تقريب. 13.29: إحصائيات المندوب (اليوم/الشهر: منجز/تعذّر/تحصيل نقدي وشبكة) وموقع العميل عند الطلب (GPS أو رابط خرائط، اختياري) يصل للمندوب وخالد بزر فتح الخرائط. 13.28: المتجر يفتح دائمًا على الرئيسية (بحث/بانر/أقسام/عروض/منتجات) لا على آخر تبويب محفوظ في الرابط، مع بقاء تبويب الأقسام. 13.27: شرح استعمال قطعيات اللحوم والسالمون «تستعمل في إيه؟» في صفحة المنتج وسطر قصير على الكارت. 13.26: وزن الميزان بالجرام — 10.510 تعني 10 كيلو و510 جرام، وتُقبل 10510 و10,510، مع تأكيد الوزن والسعر قبل الاعتماد وبلا ضياع جرامات. 13.25: إعادة تنظيم الأقسام — دجاج مجمد وحده، صدور مجمدة وحدها، برجر بجميع أنواعه وحده، مصنعات وحدها (صور عامة جديدة للمصنعات والبرجر)، مع بقاء دجاج مبرد ولحوم مجمدة. 13.24: صور أقسام عامة جميلة بلا عبوات ولا أسماء شركات (صدور فقط، دجاجة مبردة، لحوم، بطاطس وباقي الأقسام) افتراضية، والمرفوعة من خالد تسبقها. 13.23: وزن الكيلو تقريبي عند الطلب والسعر النهائي حسب الميزان — المحل يكتب الوزن الفعلي عند التجهيز فيتحدث السعر والإجمالي والفاتورة والمخزون، ولا تسليم/تحصيل قبل اعتماده. 13.22: أزرار وزن واضحة نصف كيلو/كيلو/2 كيلو في بطاقة وصفحة منتجات الكيلو والسعر يتغير فورًا. 13.21: إصلاح اهتزاز الشاشة — رأس ثابت الارتفاع وبحث وضريبة غير مثبتين ومنع تجاوز أفقي. 13.20: بيع بالكيلو للحوم والسالمون (وزن 0.5/1/2 أو إدخال، سعر كيلو جملة/تجزئة شامل الضريبة، خصم مخزون بالكيلو). 13.19: رأس مدمج، شريط ضريبة مرة واحدة بلا تثبيت، بحث صغير يختفي عند النزول ويعود عند الصعود فتأخذ المنتجات الشاشة. 13.18: فاتورة احترافية بلا قص على الجوال، رقم ضريبي بارز، طباعة حرارية 80/58 وA4 وتصدير صورة/نص من قسم الطلبات. 13.17: المندوب يستلم طلبات متعددة مرتبة بالأقدم مع عدّاد ومبلغ تحصيل إجمالي، والمالك يرى عدد ما مع المندوب قبل التعيين. 13.16: طلبات ومناديب توصيل — حالات واضحة بزر الخطوة التالية، تعيين مندوب، شاشة مندوب، تحصيل وتسوية يومية. 13.15: قالب بطاقة ثابت بوضوح متاجر كبرى بهوية اللوجو: صورة 1:1، سعر أكبر من الاسم، أخضر للخصم فقط، شارة واحدة، عدّاد مكان زر الإضافة. إصدار 13.14: علامة AM بلا اسم أيقونة تطبيق ومتصفح ورأس صغير، واللوجو الكامل للفاتورة والبداية. 13.13: لوجو ركن العمارية الحقيقي AM افتراضيًا وهوية أزرق/أحمر/أخضر. 13.12: صفحة إدارة منفصلة admin.html للمالك فقط بنفس كود التطبيق. 13.11: واجهة رئيسية نظيفة وصور أقسام من منتجاتها وفلتر شركات منسدل. 13.10: نافذة في السلة ومشاركة برابط واشترِ الآن. 13.9: صفحة منتج احترافية وسعر شامل الضريبة موضّح. 13.8: لوجو وبيانات شركة ورقم ضريبي وفاتورة شراء وإيميل. 13.7: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
+/* إصدار 13.54: حذف سعر اللتر/الكيلو المحسوب من الكروت وصفحة المنتج نهائيًا، والتنك/السطل يباع بالحبة فقط بلا كرتون (تطبيع تلقائي مهما كانت بيانات القاعدة). 13.53: شريط سفلي ثابت ملتصق بالأسفل بلا رفع (safe-area) وحدود/ألوان اللوجو أزرق #1e4fa3 وأحمر بدل البرتقالي في النشط والأيقونات والتمييز. 13.52: رقم الإصدار في صفحة الحساب فقط للمتجر (شارة الرأس مخفية في المتجر وباقية للإدارة/المندوب لكشف الكاش). 13.51: شريط علوي نظيف للمتجر (بحث حبة + جرس عروض + سلة بأيقونات خطية، بلا لوجو/اسم/ثيم في الأعلى)، لوجو واسم الشركة في رأس الحساب مع العميل، ورئيسية صافية بيضاء بلا بانر/بحث مكرر/فروع (أقسام ثم منتجات). 13.50: نظافة متاجر كبرى بهوية ركن (تعلّم لا نسخ) — خلفية بيضاء ورأس أبيض، بحث حبة رمادية، بلاطات أقسام بصور عمودين، تنقل سفلي بسيط ٥ عناصر والنشط ذهبي، صفوف حساب بأيقونات وأسهم، كروت منتج بيضاء نظيفة؛ السرعة والأيقونات والحساب كما هي. 13.49: صفحة حساب عميل كاملة (ملف شخصي/إحصائيات/طلبات/مفضلة/عناوين وموقع/إعادة طلب/إعدادات/خروج ودعوة زائر) بأيقونات ١ وإصلاح ظهور الفروع. 13.48: أيكونات خطية نظيفة موحدة ستايل ١ (شريط سفلي حبة، النشط كحلي/ذهبي، أيكونات إدارة ومندوب وبحث ورأس بلا إيموجي) مع بقاء السرعة والصيانة. 13.47: سرعة كنون — صور كسولة/فك ترميز غير متزامن وأول 8 بأولوية، أول 24 منتجًا ثم دفعات عند التمرير، هياكل تحميل، preconnect، عرض فوري من الكاش المحلي ثم تحديث، تصغير صور Supabase مع رجوع للأصل. 13.46: تنظيم صيانة فقط بلا تغيير سلوك/تصميم — مصدر واحد index.html يولّد admin/driver بعلم وضع، build-pages.py موحّد، واختبار قبل نشر tests/prepublish.js. 13.45: صفحة منتجات الإدارة بنفس ترتيب المرجع (شريط علوي بحث، ملخص إجمالي/مفعّل/موقوف/نفدت/مميز، صف فلاتر، جدول منتج/سعر/مخزون/حالة/آخر تحديث/إجراءات، ترقيم صفحات) بهوية ركن RTL. 13.44: ستايل إدارة (شريط جانبي كحلي داكن، كروت ملخص، فلاتر، كروت منتجات بسعر ومخزون وحالة وإجراءات) بهوية ركن كحلي/ذهبي. 13.43: ستايل ماركت ١ للرئيسية (بانر نظيف، صف أقسام أفقي، كروت بزر إضافة، تنقل سفلي عائم) بهوية كحلي/ذهبي. 13.42: إخفاء سلة المتجر وشارتها من صفحة/عرض المندوب + شارة إصدار ظاهرة في الرأس لكشف النسخة القديمة من الكاش. 13.40: إسناد المندوب — إن فشل RPC بخطأ عمود (full_name) جرّب الكتابة المباشرة الموثقة بدل إلغاء الإسناد. 13.38: إصلاح الشريط الجانبي للإدارة على الكمبيوتر (عرض ثابت 232px من 760px، المحتوى بجانبه). 13.37: أقسام الإدارة على الجوال درج مغلق بزر فلا تغطي الشاشة، والشريط الجانبي للكمبيوتر فقط. 13.36: شريط جانبي لأقسام الإدارة وعرض كامل على الكمبيوتر. 13.35: بحث فوري في منتجات الإدارة بالتطبيع العربي (اسم/كود/قسم/شركة) مع زر مسح وعدّاد نتائج. 13.34: إصلاح تسليم الطلبات للمندوب — المناديب يُحمَّلون من قاعدة البيانات على أي جهاز، لا إسناد صامت لمندوب غير مرتبط بحسابه، إعادة إسناد بعد تعذر التسليم، تحقق أن المزامنة كتبت فعلًا وتراجع عند الفشل. 13.33: زر «موقعي الحالي» في إتمام الطلب يحفظ مسودة البيانات (اسم/جوال/عنوان/إيميل/ملاحظة) قبل طلب GPS ويستعيدها بعده نجاحًا أو رفضًا أو خطأً فلا يمسح شيئًا. 13.32: صفحة بحث فورية بسيطة — ضغط البحث يفتح صفحة بحث، والكتابة تظهر اقتراحات مباشرة بصورة مصغرة واسم وسعر، وضغط الاقتراح يفتح المنتج، وEnter يعرض كل النتائج في نفس الصفحة بلا نزول. 13.31: قطع لحم موزونة جاهزة كل قطعة بوزنها المكتوب يختارها العميل وتُحجز عند الطلب، جملة للمطاعم. 13.30: منتجات الكيلو بلا أي أوزان جاهزة — العميل يكتب الوزن الذي يريده فقط (كيلو/جرام) في الكارت وصفحة المنتج والسلة، والسعر يتحدث فورًا، والوزن المكتوب يُضاف كما هو بلا تقريب. 13.29: إحصائيات المندوب (اليوم/الشهر: منجز/تعذّر/تحصيل نقدي وشبكة) وموقع العميل عند الطلب (GPS أو رابط خرائط، اختياري) يصل للمندوب وخالد بزر فتح الخرائط. 13.28: المتجر يفتح دائمًا على الرئيسية (بحث/بانر/أقسام/عروض/منتجات) لا على آخر تبويب محفوظ في الرابط، مع بقاء تبويب الأقسام. 13.27: شرح استعمال قطعيات اللحوم والسالمون «تستعمل في إيه؟» في صفحة المنتج وسطر قصير على الكارت. 13.26: وزن الميزان بالجرام — 10.510 تعني 10 كيلو و510 جرام، وتُقبل 10510 و10,510، مع تأكيد الوزن والسعر قبل الاعتماد وبلا ضياع جرامات. 13.25: إعادة تنظيم الأقسام — دجاج مجمد وحده، صدور مجمدة وحدها، برجر بجميع أنواعه وحده، مصنعات وحدها (صور عامة جديدة للمصنعات والبرجر)، مع بقاء دجاج مبرد ولحوم مجمدة. 13.24: صور أقسام عامة جميلة بلا عبوات ولا أسماء شركات (صدور فقط، دجاجة مبردة، لحوم، بطاطس وباقي الأقسام) افتراضية، والمرفوعة من خالد تسبقها. 13.23: وزن الكيلو تقريبي عند الطلب والسعر النهائي حسب الميزان — المحل يكتب الوزن الفعلي عند التجهيز فيتحدث السعر والإجمالي والفاتورة والمخزون، ولا تسليم/تحصيل قبل اعتماده. 13.22: أزرار وزن واضحة نصف كيلو/كيلو/2 كيلو في بطاقة وصفحة منتجات الكيلو والسعر يتغير فورًا. 13.21: إصلاح اهتزاز الشاشة — رأس ثابت الارتفاع وبحث وضريبة غير مثبتين ومنع تجاوز أفقي. 13.20: بيع بالكيلو للحوم والسالمون (وزن 0.5/1/2 أو إدخال، سعر كيلو جملة/تجزئة شامل الضريبة، خصم مخزون بالكيلو). 13.19: رأس مدمج، شريط ضريبة مرة واحدة بلا تثبيت، بحث صغير يختفي عند النزول ويعود عند الصعود فتأخذ المنتجات الشاشة. 13.18: فاتورة احترافية بلا قص على الجوال، رقم ضريبي بارز، طباعة حرارية 80/58 وA4 وتصدير صورة/نص من قسم الطلبات. 13.17: المندوب يستلم طلبات متعددة مرتبة بالأقدم مع عدّاد ومبلغ تحصيل إجمالي، والمالك يرى عدد ما مع المندوب قبل التعيين. 13.16: طلبات ومناديب توصيل — حالات واضحة بزر الخطوة التالية، تعيين مندوب، شاشة مندوب، تحصيل وتسوية يومية. 13.15: قالب بطاقة ثابت بوضوح متاجر كبرى بهوية اللوجو: صورة 1:1، سعر أكبر من الاسم، أخضر للخصم فقط، شارة واحدة، عدّاد مكان زر الإضافة. إصدار 13.14: علامة AM بلا اسم أيقونة تطبيق ومتصفح ورأس صغير، واللوجو الكامل للفاتورة والبداية. 13.13: لوجو ركن العمارية الحقيقي AM افتراضيًا وهوية أزرق/أحمر/أخضر. 13.12: صفحة إدارة منفصلة admin.html للمالك فقط بنفس كود التطبيق. 13.11: واجهة رئيسية نظيفة وصور أقسام من منتجاتها وفلتر شركات منسدل. 13.10: نافذة في السلة ومشاركة برابط واشترِ الآن. 13.9: صفحة منتج احترافية وسعر شامل الضريبة موضّح. 13.8: لوجو وبيانات شركة ورقم ضريبي وفاتورة شراء وإيميل. 13.7: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
 .aprod{grid-template-columns:26px 64px minmax(0,1fr)}
 .aprod.sel{background:var(--chip);border-radius:14px;margin-inline:-8px;padding-inline:8px}
 .aprod-check{width:22px;height:22px;margin-top:6px;flex:none}
@@ -775,7 +775,7 @@ body:not(.adminpage):not(.driverpage) header .verBadge{display:none!important}
 body.dark .acctversion{color:var(--muted)}
 .acctversion .verBadge{color:#8a6a1f}
 
-/* 13.53 شريط سفلي ثابت ملتصق بالأسفل بلا رفع + حدود وألوان اللوجو أزرق/أحمر بدل البرتقالي */
+/* 13.54 شريط سفلي ثابت ملتصق بالأسفل بلا رفع + حدود وألوان اللوجو أزرق/أحمر بدل البرتقالي */
 :root{--logo-blue:#1e4fa3;--logo-red:#c1272d}
 #tabbar{position:fixed!important;left:0!important;right:0!important;bottom:0!important;margin:0!important;transform:translateZ(0);border:0;border-top:3px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,var(--logo-blue) 55%,var(--logo-red) 55%) border-box;box-shadow:0 -2px 12px rgba(30,79,163,.10);padding:4px 6px env(safe-area-inset-bottom,0px);backdrop-filter:none}
 body.dark #tabbar{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,var(--logo-blue) 55%,var(--logo-red) 55%) border-box}
@@ -822,7 +822,7 @@ nav.admintabs .tab.on,.adminpager button.on{background:var(--logo-blue);border-c
   <div class="dsearch"><input id="deskSearch" readonly placeholder="ابحث عن منتج أو كود أو باركود…" onclick="openSearch()"></div>
   <div class="dnav"><button data-dtab="home" onclick="go('home')">الرئيسية</button><button data-dtab="cats" onclick="go('cats')">الأقسام</button><button data-dtab="favs" onclick="go('favs')">المفضلة</button><button data-dtab="orders" onclick="go('orders')">طلباتي</button><button data-dtab="account" onclick="go('account')">حسابي</button></div>
   <button class="iconbtn" id="themeBtn" aria-label="الوضع الليلي"><svg class="uic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
-  <span class="verBadge" id="verBadge" title="إصدار التطبيق">13.53</span>
+  <span class="verBadge" id="verBadge" title="إصدار التطبيق">13.54</span>
   <button class="iconbtn bellbtn" onclick="openCategory('عروض')" aria-label="العروض والإشعارات"><svg class="uic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></button>
   <button class="iconbtn" id="cartBtn" onclick="openCart()" aria-label="السلة"><svg class="uic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6l1.7-8H6"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="badge" id="cartBadge" style="display:none">0</span></button>
 </div></header>
@@ -840,7 +840,7 @@ nav.admintabs .tab.on,.adminpager button.on{background:var(--logo-blue);border-c
 <script>
 "use strict";
 /* ============================================================
-   خريطة الصيانة (13.53) — مصدر واحد، ثلاث واجهات، بلا نسخ منطق:
+   خريطة الصيانة (13.54) — مصدر واحد، ثلاث واجهات، بلا نسخ منطق:
    - مشترك: الأسعار/الطلب، Supabase/Auth، الطلبات والمناديب (بيانات)،
      المبيعات/التقفيل، الجرد، النسخ الاحتياطي. أي تعديل هنا يصل للثلاثة.
    - متجر (index): الرئيسية/الأقسام/البحث/المنتج/السلة/إتمام الطلب.
@@ -932,7 +932,9 @@ function hideSplash(){const el=document.getElementById("splash");if(el)el.classL
 const KEY="rukn_alamaria_v1";
 const SEED_PPC=[6,12,6,8,8,6,6,6,12,6,8,10,8,8,12,12,4,6,8,12,8,12,6,6,12,12];
 function r2(n){return Math.round((+n||0)*100)/100;}
-function normalizeProduct(p,i){p=p||{};const ppc=Math.max(1,Math.round(+p.piecesPerCarton||1));
+function isBulkPiece(p){return /تنك|تنكة|سطل/.test(String((p&&p.name)||"")+" "+String((p&&p.pieceSize)||"")+" "+String((p&&p.unit)||""));}
+function normalizeProduct(p,i){p=p||{};const bulk=isBulkPiece(p)&&p.sellUnit!=="kg";
+  const ppc=bulk?1:Math.max(1,Math.round(+p.piecesPerCarton||1));
   const pieceRetail=+p.pieceRetail||+p.piecePrice||+p.retail||0;
   const pieceWholesale=+p.pieceWholesale||+p.wholesale||pieceRetail;
   const cartonRetail=+p.cartonRetail||+p.cartonPrice||r2(pieceRetail*ppc*0.95);
@@ -942,7 +944,7 @@ function normalizeProduct(p,i){p=p||{};const ppc=Math.max(1,Math.round(+p.pieces
     code:p.code||"",barcode:p.barcode||"",name:p.name||"منتج",nameEn:p.nameEn||p.name_en||"",cat:p.cat==null?"مجمدات":p.cat,
     company:p.company||p.brand||"",desc:p.desc||"",image:p.image||"",iconCat:p.iconCat||p.cat||"مجمدات",
     unit:p.unit||p.pieceSize||"حبة",pieceSize:p.pieceSize||p.unit||"حبة",
-    sellUnit:["piece","carton","both","kg"].includes(p.sellUnit)?p.sellUnit:"both",
+    sellUnit:bulk?"piece":["piece","carton","both","kg"].includes(p.sellUnit)?p.sellUnit:"both",
     piecesPerCarton:ppc,piecePrice,pieceRetail,pieceWholesale,
     cartonPrice:cartonRetail,cartonRetail,cartonWholesale,
     stock:Math.max(0,Math.round((+p.stock||0)*1000)/1000),
@@ -1039,7 +1041,7 @@ function packName(pack){return pack==="kg"?"كيلو":pack==="carton"?"كرتو�
 function cartKey(id,pack,pieceId){return id+"|"+(pack==="carton"?"carton":pack==="kg"?"kg":"piece")+(pieceId?"|"+pieceId:"");}
 function parseCartKey(k){const a=String(k).split("|");return {id:a[0],pack:a[1]==="carton"?"carton":a[1]==="kg"?"kg":"piece",pieceId:a[2]||null};}
 function piecesPer(p){return Math.max(1,Math.round(+p.piecesPerCarton||1));}
-function allowedPack(p,pack){if(p.sellUnit==="kg")return "kg";if(p.sellUnit==="carton")return "carton";if(p.sellUnit==="piece")return "piece";
+function allowedPack(p,pack){if(isBulkPiece(p)&&p.sellUnit!=="kg")return "piece";if(p.sellUnit==="kg")return "kg";if(p.sellUnit==="carton")return "carton";if(p.sellUnit==="piece")return "piece";
   return pack==="carton"?"carton":"piece";}
 function isExpired(p,now){if(!p.expiry)return false;const d=new Date(p.expiry+"T23:59:59");return !isNaN(d)&&d<(now||new Date());}
 function expirySoon(p){if(!p.expiry||isExpired(p))return false;return (new Date(p.expiry)-new Date())<45*864e5;}
@@ -1079,18 +1081,10 @@ function reserveMeatPieces(state,order){let n=0;(order.items||[]).forEach(i=>{if
  if(pc&&pc.status==="available"){pc.status="reserved";pc.orderId=order.id;n++;}});return n;}
 function releaseMeatPieces(state,order){let n=0;(state.meatPieces||[]).forEach(pc=>{
  if(String(pc.orderId)===String(order.id)&&pc.status==="reserved"){pc.status="available";pc.orderId=null;n++;}});return n;}
-/* 13.15 شريط سعر الوحدة: للكيلو/اللتر إن عُرف الوزن، وإلا الحبة داخل الكرتون */
+/* 13.54: لا سعر لتر/كيلو محسوب أبدًا — الشريط للحبة داخل الكرتون أو سعر الكرتون فقط */
 function unitPriceNote(p,pack,type){pack=allowedPack(p,pack);const price=packPrice(p,pack,type);
-  if(pack==="kg")return {kind:"perWeight",label:"للكيلو",value:r2(price)};
   if(pack==="carton"&&piecesPer(p)>1)return {kind:"perPiece",value:r2(price/piecesPer(p))};
-  const m=String(p.pieceSize||p.unit||"").match(/([0-9]+(?:\.[0-9]+)?)\s*(كجم|كيلو|جم|جرام|غرام|لتر|مل)/);
-  if(m){const n=+m[1],u=m[2];let per=0,label="";
-    if(u==="كجم"||u==="كيلو"){per=price/n;label="للكيلو";}
-    else if(u==="لتر"){per=price/n;label="للتر";}
-    else if(u==="مل"){per=price/(n/1000);label="للتر";}
-    else{per=price/(n/1000);label="للكيلو";}
-    if(per>0&&isFinite(per))return {kind:"perWeight",label,value:r2(per)};}
-  if(p.sellUnit==="both"&&pack==="piece")return {kind:"carton",value:packPrice(p,"carton",type),pieces:piecesPer(p)};
+  if(p.sellUnit==="both"&&pack==="piece"&&!isBulkPiece(p))return {kind:"carton",value:packPrice(p,"carton",type),pieces:piecesPer(p)};
   return {kind:"none",value:0};}
 function cartLines(state){return Object.keys(state.cart).map(key=>{const {id,pieceId}=parseCartKey(key);
   const p=state.products.find(x=>x.id===id);if(!p)return null;
@@ -2952,7 +2946,7 @@ function makeBackup(state){const data={};
   data.meatPieces=JSON.parse(JSON.stringify(state.meatPieces||[]));
   data.catImages=JSON.parse(JSON.stringify(state.catImages||{}));
   data.closingSettings=JSON.parse(JSON.stringify(state.closingSettings||{}));
-  return {app:"rukn-alamaria",kind:"full-backup",version:"13.53",
+  return {app:"rukn-alamaria",kind:"full-backup",version:"13.54",
     exportedAt:new Date().toISOString(),data};}
 function backupCounts(b){const d=(b&&b.data)||{};const out={};
   BACKUP_SECTIONS.forEach(k=>{out[k]=Array.isArray(d[k])?d[k].length
@@ -3181,7 +3175,7 @@ function vTrader(){const u=currentUser();const isTrader=u&&u.type==="wholesale";
   +["أسعار مميزة للكمية — حبة وكرتون","طلبات سريعة من التطبيق","متابعة الطلبات وحالتها","عروض خاصة للتجار تطبق تلقائيًا"].map(x=>'<div class="trow"><span>✔️ '+x+'</span></div>').join("")
   +'<p class="note">الزائر يتصفح بأسعار التجزئة، وأسعار الجملة تظهر للتاجر المسجل دخوله.</p>'
   +'<button class="ghostbtn" onclick="chooseType(\'retail\');go(\'home\')">المتابعة بأسعار التجزئة للأفراد</button></div>';}
-function selPack(p){if(p.sellUnit==="kg")return "kg";if(p.sellUnit==="carton")return "carton";if(p.sellUnit==="piece")return "piece";
+function selPack(p){if(isBulkPiece(p)&&p.sellUnit!=="kg")return "piece";if(p.sellUnit==="kg")return "kg";if(p.sellUnit==="carton")return "carton";if(p.sellUnit==="piece")return "piece";
   return packSel[p.id]==="carton"?"carton":"piece";}
 /* 13.47: صور مصغرة إن أمكن (Supabase render) مع رجوع للأصل عند الفشل؛ صور GitHub بلا خدمة تصغير فتبقى كما هي */
 function imgSrc(u,w){u=String(u||"");const m=u.match(/^(https:\/\/[^/]+)\/storage\/v1\/object\/public\/(.+)$/);
@@ -3193,7 +3187,7 @@ function offerBadges(p){const os=(S.offers||[]).filter(o=>offerAppliesTo(o,p));
 function priceHTML(p,pack){pack=allowedPack(p,pack||selPack(p));const t=curType();
   const price=packPrice(p,pack,t),d=discountInfo(p,pack,t),un=unitPriceNote(p,pack,t);
   const strip=un.kind==="perPiece"?"الحبة داخل الكرتون ≈ "+money(un.value)
-:pack==="kg"?(meatPiecesFor(S,p,true).length?meatPiecesFor(S,p,true).length+" قطعة موزونة متاحة — اختر قطعتك":"لا قطع متاحة حاليًا"):un.kind==="perWeight"?money(un.value)+" / "+un.label
+:pack==="kg"?(meatPiecesFor(S,p,true).length?meatPiecesFor(S,p,true).length+" قطعة موزونة متاحة — اختر قطعتك":"لا قطع متاحة حاليًا")
     :un.kind==="carton"?"الكرتون "+money(un.value)+" ("+un.pieces+" حبة)":"";
   return '<div class="price">'+money(price)+' <small>/ '+(pack==="kg"?"كيلو":packName(pack))+'</small>'
   +(d.old?'<span class="old">'+money(d.old)+'</span><span class="discpct">−'+d.pct+'٪</span>':"")+'</div>'
@@ -3228,7 +3222,7 @@ function pCard(p,i){const pack=selPack(p),av=availability(p,S);
   +badge
   +'<button class="favbtn'+(isFav(p.id)?" on":"")+'" aria-label="المفضلة" onclick="event.stopPropagation();toggleFav(\''+p.id+'\')">'+(isFav(p.id)?"♥":"♡")+'</button></div>'
   +'<div class="pname" onclick="detail(\''+p.id+'\')">'+esc(p.name)+'</div>'
-  +'<div class="punit">'+esc([p.company,p.pieceSize||p.unit,piecesPer(p)>1?"كرتون ×"+piecesPer(p):""].filter(Boolean).join(" · "))+'</div>'
+  +'<div class="punit">'+esc([p.company,p.pieceSize||p.unit,piecesPer(p)>1&&p.sellUnit!=="piece"&&!isBulkPiece(p)?"كرتون ×"+piecesPer(p):""].filter(Boolean).join(" · "))+'</div>'
   +(meatGuide(p)?'<div class="meatuse">🥩 '+esc(meatGuide(p).short)+'</div>':"")
   +packSeg(p)+priceHTML(p,pack)
   +'<div class="taxnote">'+(tax?"✓ شامل الضريبة":"")+'</div>'
@@ -3772,7 +3766,7 @@ function vAccount(){const u=currentUser();
   +(u?acctRow("logout","تسجيل الخروج","","doLogout()","",true):"")
   +'</div>';
   h+='<div id="acctBranches">'+branchesHTML()+'</div>'
-  +'<p class="note acctversion">إصدار التطبيق <span class="verBadge" id="verBadgeAcct" title="إصدار التطبيق">13.53</span></p>'
+  +'<p class="note acctversion">إصدار التطبيق <span class="verBadge" id="verBadgeAcct" title="إصدار التطبيق">13.54</span></p>'
   +'<p class="note" style="text-align:center">'+esc(T('footerNote'))+'</p>';
   $("view").innerHTML=h;}
 async function doRegister(){
@@ -5636,7 +5630,7 @@ function adminSettings(){const st=S.settings;
   +'<input type="file" accept=".json,application/json" onchange="previewBackup(this)">'
   +'<div id="backupPreview"></div></div>'
   +'<button class="bigbtn" onclick="saveSettings()">حفظ كل الإعدادات</button>'
-  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.53</p>';}
+  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.54</p>';}
 let pendingBackup=null;
 function exportBackup(){const b=makeBackup(S);
   downloadFile("نسخة-ركن-العمارية-"+todayRiyadh()+".json",
@@ -5780,7 +5774,7 @@ function init(){load();$("logoIc").innerHTML='<img src="'+DEFAULT_LOGO+'" alt="�
       sbCompleteOAuth(op).then(start,start);
     }else start();}}
 if(typeof document!=="undefined")init();
-if(typeof module!=="undefined"&&module.exports){module.exports={SEED,seedProducts,seedOffers,normalizeProduct,availability,offerActive,offerDesc,computeOffers,freshState,migrate,defaultSettings,defaultTexts,unitPrice,packPrice,allowedPack,isKg,kgLabel,packName,stateType,cartKey,cartLines,totals,placeOrder,registerUser,loginUser,parseCSV,parseXlsx,validateImport,applyImport,templateRows,exportRows,toCSV,makeXlsx,SUPABASE,sbConfigured,sbMapProduct,sbMapOffer,sbProductRow,sbOfferRow,sbCategoryRow,sbCompanyRow,sbSettingsRows,sbAvailToDb,sbAvailFromDb,sbApplySettings,appThemeOf,filterList,PF_DRAFT_KEY,pfDraftSaveTo,pfDraftLoadFrom,pfDraftClearIn,applyPricePercent,selectedExportRows,adminFilterProducts,adminProductStats,adminQtyGroup,isStoreAdmin,sbSetLocalUser,sbParseOAuthParams,sbProviderKnownEnabled,sbUpsertProducts,riyadhDay,shiftDay,salesSummary,salesPeriods,salesByDay,topProducts,salesBreakdown,expectedCash,closingCalc,closingsMonthTotals,findClosing,closingText,sbMapOrder,IMPORT_HEADERS,stocktakeLine,stocktakeReport,applyStocktake,stocktakeText,STOCKTAKE_HEADERS,stocktakeSheetRows,stocktakeTemplateRows,parseStocktakeRows,stocktakeImportConflicts,applyStocktakeImport,PURCHASE_HEADERS,purchaseTemplateRows,parsePurchaseRows,purchaseTotals,applyPurchase,cancelPurchase,BACKUP_SECTIONS,makeBackup,backupCounts,
+if(typeof module!=="undefined"&&module.exports){module.exports={SEED,seedProducts,seedOffers,normalizeProduct,availability,offerActive,offerDesc,computeOffers,freshState,migrate,defaultSettings,defaultTexts,unitPrice,packPrice,allowedPack,isBulkPiece,isKg,kgLabel,packName,stateType,cartKey,cartLines,totals,placeOrder,registerUser,loginUser,parseCSV,parseXlsx,validateImport,applyImport,templateRows,exportRows,toCSV,makeXlsx,SUPABASE,sbConfigured,sbMapProduct,sbMapOffer,sbProductRow,sbOfferRow,sbCategoryRow,sbCompanyRow,sbSettingsRows,sbAvailToDb,sbAvailFromDb,sbApplySettings,appThemeOf,filterList,PF_DRAFT_KEY,pfDraftSaveTo,pfDraftLoadFrom,pfDraftClearIn,applyPricePercent,selectedExportRows,adminFilterProducts,adminProductStats,adminQtyGroup,isStoreAdmin,sbSetLocalUser,sbParseOAuthParams,sbProviderKnownEnabled,sbUpsertProducts,riyadhDay,shiftDay,salesSummary,salesPeriods,salesByDay,topProducts,salesBreakdown,expectedCash,closingCalc,closingsMonthTotals,findClosing,closingText,sbMapOrder,IMPORT_HEADERS,stocktakeLine,stocktakeReport,applyStocktake,stocktakeText,STOCKTAKE_HEADERS,stocktakeSheetRows,stocktakeTemplateRows,parseStocktakeRows,stocktakeImportConflicts,applyStocktakeImport,PURCHASE_HEADERS,purchaseTemplateRows,parsePurchaseRows,purchaseTotals,applyPurchase,cancelPurchase,BACKUP_SECTIONS,makeBackup,backupCounts,
 parseBackup,applyBackupLocal,newOrdersSince,orderSeenIds,validVatNumber,taxInPrice,discountInfo,unitPriceNote,similarProducts,productRef,productLink,parseProductRef,findProductByRef,shareText,catRepImage,DEFAULT_CAT_IMAGES,defaultCatImage,catVisual,maxPackFor,reorderPlan,companyInfo,logoSrc,markSrc,DEFAULT_LOGO,DEFAULT_MARK,invoiceModel,invoiceText,invoiceMailto,invoiceHTML,invoicePrintDoc,code39Svg,adminPageDecision,ORDER_STEPS,ORDER_MEANING,nextOrderAction,transitionOrder,kgItems,weightPending,applyActualWeights,parseScaleWeight,fmtKg,scaleWeightText,meatPiecesFor,meatPiecePrice,parseMeatWeights,addMeatPieces,reserveMeatPieces,releaseMeatPieces,MEAT_GUIDE,meatGuide,meatGuideHTML,initialStoreView,searchNorm,searchProducts,driverSettlement,driversToday,driverActiveOrders,driverLoad,driverStats,driverStatsFromList,parseLocationInput,locationMapsUrl,orderLocation,captureCheckoutDraft,checkoutField,CHECKOUT_FIELDS,sbOrderDeliveryRow,SB_STATUS_FROM,SB_STATUS_TO,isUuid,driverLinked,mergeDrivers};}
 
 </script>
