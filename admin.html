@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>إدارة ركن العمارية</title>
+<link rel="preconnect" href="https://kqahtcycfofwipndrhio.supabase.co" crossorigin>
+<link rel="preconnect" href="https://kharizk11.github.io" crossorigin>
+<link rel="dns-prefetch" href="https://kqahtcycfofwipndrhio.supabase.co">
 <link rel="icon" type="image/png" href="logo-mark.png">
 <link rel="apple-touch-icon" href="logo-mark.png">
 <style>
@@ -246,7 +249,7 @@ body.dark .offbadge{background:#3b1220;color:#fda4af;border-color:#5b2135}
 }
 
 
-/* إصدار 13.46: تنظيم صيانة فقط بلا تغيير سلوك/تصميم — مصدر واحد index.html يولّد admin/driver بعلم وضع، build-pages.py موحّد، واختبار قبل نشر tests/prepublish.js. 13.45: صفحة منتجات الإدارة بنفس ترتيب المرجع (شريط علوي بحث، ملخص إجمالي/مفعّل/موقوف/نفدت/مميز، صف فلاتر، جدول منتج/سعر/مخزون/حالة/آخر تحديث/إجراءات، ترقيم صفحات) بهوية ركن RTL. 13.44: ستايل إدارة (شريط جانبي كحلي داكن، كروت ملخص، فلاتر، كروت منتجات بسعر ومخزون وحالة وإجراءات) بهوية ركن كحلي/ذهبي. 13.43: ستايل ماركت ١ للرئيسية (بانر نظيف، صف أقسام أفقي، كروت بزر إضافة، تنقل سفلي عائم) بهوية كحلي/ذهبي. 13.42: إخفاء سلة المتجر وشارتها من صفحة/عرض المندوب + شارة إصدار ظاهرة في الرأس لكشف النسخة القديمة من الكاش. 13.40: إسناد المندوب — إن فشل RPC بخطأ عمود (full_name) جرّب الكتابة المباشرة الموثقة بدل إلغاء الإسناد. 13.38: إصلاح الشريط الجانبي للإدارة على الكمبيوتر (عرض ثابت 232px من 760px، المحتوى بجانبه). 13.37: أقسام الإدارة على الجوال درج مغلق بزر فلا تغطي الشاشة، والشريط الجانبي للكمبيوتر فقط. 13.36: شريط جانبي لأقسام الإدارة وعرض كامل على الكمبيوتر. 13.35: بحث فوري في منتجات الإدارة بالتطبيع العربي (اسم/كود/قسم/شركة) مع زر مسح وعدّاد نتائج. 13.34: إصلاح تسليم الطلبات للمندوب — المناديب يُحمَّلون من قاعدة البيانات على أي جهاز، لا إسناد صامت لمندوب غير مرتبط بحسابه، إعادة إسناد بعد تعذر التسليم، تحقق أن المزامنة كتبت فعلًا وتراجع عند الفشل. 13.33: زر «موقعي الحالي» في إتمام الطلب يحفظ مسودة البيانات (اسم/جوال/عنوان/إيميل/ملاحظة) قبل طلب GPS ويستعيدها بعده نجاحًا أو رفضًا أو خطأً فلا يمسح شيئًا. 13.32: صفحة بحث فورية بسيطة — ضغط البحث يفتح صفحة بحث، والكتابة تظهر اقتراحات مباشرة بصورة مصغرة واسم وسعر، وضغط الاقتراح يفتح المنتج، وEnter يعرض كل النتائج في نفس الصفحة بلا نزول. 13.31: قطع لحم موزونة جاهزة كل قطعة بوزنها المكتوب يختارها العميل وتُحجز عند الطلب، جملة للمطاعم. 13.30: منتجات الكيلو بلا أي أوزان جاهزة — العميل يكتب الوزن الذي يريده فقط (كيلو/جرام) في الكارت وصفحة المنتج والسلة، والسعر يتحدث فورًا، والوزن المكتوب يُضاف كما هو بلا تقريب. 13.29: إحصائيات المندوب (اليوم/الشهر: منجز/تعذّر/تحصيل نقدي وشبكة) وموقع العميل عند الطلب (GPS أو رابط خرائط، اختياري) يصل للمندوب وخالد بزر فتح الخرائط. 13.28: المتجر يفتح دائمًا على الرئيسية (بحث/بانر/أقسام/عروض/منتجات) لا على آخر تبويب محفوظ في الرابط، مع بقاء تبويب الأقسام. 13.27: شرح استعمال قطعيات اللحوم والسالمون «تستعمل في إيه؟» في صفحة المنتج وسطر قصير على الكارت. 13.26: وزن الميزان بالجرام — 10.510 تعني 10 كيلو و510 جرام، وتُقبل 10510 و10,510، مع تأكيد الوزن والسعر قبل الاعتماد وبلا ضياع جرامات. 13.25: إعادة تنظيم الأقسام — دجاج مجمد وحده، صدور مجمدة وحدها، برجر بجميع أنواعه وحده، مصنعات وحدها (صور عامة جديدة للمصنعات والبرجر)، مع بقاء دجاج مبرد ولحوم مجمدة. 13.24: صور أقسام عامة جميلة بلا عبوات ولا أسماء شركات (صدور فقط، دجاجة مبردة، لحوم، بطاطس وباقي الأقسام) افتراضية، والمرفوعة من خالد تسبقها. 13.23: وزن الكيلو تقريبي عند الطلب والسعر النهائي حسب الميزان — المحل يكتب الوزن الفعلي عند التجهيز فيتحدث السعر والإجمالي والفاتورة والمخزون، ولا تسليم/تحصيل قبل اعتماده. 13.22: أزرار وزن واضحة نصف كيلو/كيلو/2 كيلو في بطاقة وصفحة منتجات الكيلو والسعر يتغير فورًا. 13.21: إصلاح اهتزاز الشاشة — رأس ثابت الارتفاع وبحث وضريبة غير مثبتين ومنع تجاوز أفقي. 13.20: بيع بالكيلو للحوم والسالمون (وزن 0.5/1/2 أو إدخال، سعر كيلو جملة/تجزئة شامل الضريبة، خصم مخزون بالكيلو). 13.19: رأس مدمج، شريط ضريبة مرة واحدة بلا تثبيت، بحث صغير يختفي عند النزول ويعود عند الصعود فتأخذ المنتجات الشاشة. 13.18: فاتورة احترافية بلا قص على الجوال، رقم ضريبي بارز، طباعة حرارية 80/58 وA4 وتصدير صورة/نص من قسم الطلبات. 13.17: المندوب يستلم طلبات متعددة مرتبة بالأقدم مع عدّاد ومبلغ تحصيل إجمالي، والمالك يرى عدد ما مع المندوب قبل التعيين. 13.16: طلبات ومناديب توصيل — حالات واضحة بزر الخطوة التالية، تعيين مندوب، شاشة مندوب، تحصيل وتسوية يومية. 13.15: قالب بطاقة ثابت بوضوح متاجر كبرى بهوية اللوجو: صورة 1:1، سعر أكبر من الاسم، أخضر للخصم فقط، شارة واحدة، عدّاد مكان زر الإضافة. إصدار 13.14: علامة AM بلا اسم أيقونة تطبيق ومتصفح ورأس صغير، واللوجو الكامل للفاتورة والبداية. 13.13: لوجو ركن العمارية الحقيقي AM افتراضيًا وهوية أزرق/أحمر/أخضر. 13.12: صفحة إدارة منفصلة admin.html للمالك فقط بنفس كود التطبيق. 13.11: واجهة رئيسية نظيفة وصور أقسام من منتجاتها وفلتر شركات منسدل. 13.10: نافذة في السلة ومشاركة برابط واشترِ الآن. 13.9: صفحة منتج احترافية وسعر شامل الضريبة موضّح. 13.8: لوجو وبيانات شركة ورقم ضريبي وفاتورة شراء وإيميل. 13.7: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
+/* إصدار 13.47: سرعة كنون — صور كسولة/فك ترميز غير متزامن وأول 8 بأولوية، أول 24 منتجًا ثم دفعات عند التمرير، هياكل تحميل، preconnect، عرض فوري من الكاش المحلي ثم تحديث، تصغير صور Supabase مع رجوع للأصل. 13.46: تنظيم صيانة فقط بلا تغيير سلوك/تصميم — مصدر واحد index.html يولّد admin/driver بعلم وضع، build-pages.py موحّد، واختبار قبل نشر tests/prepublish.js. 13.45: صفحة منتجات الإدارة بنفس ترتيب المرجع (شريط علوي بحث، ملخص إجمالي/مفعّل/موقوف/نفدت/مميز، صف فلاتر، جدول منتج/سعر/مخزون/حالة/آخر تحديث/إجراءات، ترقيم صفحات) بهوية ركن RTL. 13.44: ستايل إدارة (شريط جانبي كحلي داكن، كروت ملخص، فلاتر، كروت منتجات بسعر ومخزون وحالة وإجراءات) بهوية ركن كحلي/ذهبي. 13.43: ستايل ماركت ١ للرئيسية (بانر نظيف، صف أقسام أفقي، كروت بزر إضافة، تنقل سفلي عائم) بهوية كحلي/ذهبي. 13.42: إخفاء سلة المتجر وشارتها من صفحة/عرض المندوب + شارة إصدار ظاهرة في الرأس لكشف النسخة القديمة من الكاش. 13.40: إسناد المندوب — إن فشل RPC بخطأ عمود (full_name) جرّب الكتابة المباشرة الموثقة بدل إلغاء الإسناد. 13.38: إصلاح الشريط الجانبي للإدارة على الكمبيوتر (عرض ثابت 232px من 760px، المحتوى بجانبه). 13.37: أقسام الإدارة على الجوال درج مغلق بزر فلا تغطي الشاشة، والشريط الجانبي للكمبيوتر فقط. 13.36: شريط جانبي لأقسام الإدارة وعرض كامل على الكمبيوتر. 13.35: بحث فوري في منتجات الإدارة بالتطبيع العربي (اسم/كود/قسم/شركة) مع زر مسح وعدّاد نتائج. 13.34: إصلاح تسليم الطلبات للمندوب — المناديب يُحمَّلون من قاعدة البيانات على أي جهاز، لا إسناد صامت لمندوب غير مرتبط بحسابه، إعادة إسناد بعد تعذر التسليم، تحقق أن المزامنة كتبت فعلًا وتراجع عند الفشل. 13.33: زر «موقعي الحالي» في إتمام الطلب يحفظ مسودة البيانات (اسم/جوال/عنوان/إيميل/ملاحظة) قبل طلب GPS ويستعيدها بعده نجاحًا أو رفضًا أو خطأً فلا يمسح شيئًا. 13.32: صفحة بحث فورية بسيطة — ضغط البحث يفتح صفحة بحث، والكتابة تظهر اقتراحات مباشرة بصورة مصغرة واسم وسعر، وضغط الاقتراح يفتح المنتج، وEnter يعرض كل النتائج في نفس الصفحة بلا نزول. 13.31: قطع لحم موزونة جاهزة كل قطعة بوزنها المكتوب يختارها العميل وتُحجز عند الطلب، جملة للمطاعم. 13.30: منتجات الكيلو بلا أي أوزان جاهزة — العميل يكتب الوزن الذي يريده فقط (كيلو/جرام) في الكارت وصفحة المنتج والسلة، والسعر يتحدث فورًا، والوزن المكتوب يُضاف كما هو بلا تقريب. 13.29: إحصائيات المندوب (اليوم/الشهر: منجز/تعذّر/تحصيل نقدي وشبكة) وموقع العميل عند الطلب (GPS أو رابط خرائط، اختياري) يصل للمندوب وخالد بزر فتح الخرائط. 13.28: المتجر يفتح دائمًا على الرئيسية (بحث/بانر/أقسام/عروض/منتجات) لا على آخر تبويب محفوظ في الرابط، مع بقاء تبويب الأقسام. 13.27: شرح استعمال قطعيات اللحوم والسالمون «تستعمل في إيه؟» في صفحة المنتج وسطر قصير على الكارت. 13.26: وزن الميزان بالجرام — 10.510 تعني 10 كيلو و510 جرام، وتُقبل 10510 و10,510، مع تأكيد الوزن والسعر قبل الاعتماد وبلا ضياع جرامات. 13.25: إعادة تنظيم الأقسام — دجاج مجمد وحده، صدور مجمدة وحدها، برجر بجميع أنواعه وحده، مصنعات وحدها (صور عامة جديدة للمصنعات والبرجر)، مع بقاء دجاج مبرد ولحوم مجمدة. 13.24: صور أقسام عامة جميلة بلا عبوات ولا أسماء شركات (صدور فقط، دجاجة مبردة، لحوم، بطاطس وباقي الأقسام) افتراضية، والمرفوعة من خالد تسبقها. 13.23: وزن الكيلو تقريبي عند الطلب والسعر النهائي حسب الميزان — المحل يكتب الوزن الفعلي عند التجهيز فيتحدث السعر والإجمالي والفاتورة والمخزون، ولا تسليم/تحصيل قبل اعتماده. 13.22: أزرار وزن واضحة نصف كيلو/كيلو/2 كيلو في بطاقة وصفحة منتجات الكيلو والسعر يتغير فورًا. 13.21: إصلاح اهتزاز الشاشة — رأس ثابت الارتفاع وبحث وضريبة غير مثبتين ومنع تجاوز أفقي. 13.20: بيع بالكيلو للحوم والسالمون (وزن 0.5/1/2 أو إدخال، سعر كيلو جملة/تجزئة شامل الضريبة، خصم مخزون بالكيلو). 13.19: رأس مدمج، شريط ضريبة مرة واحدة بلا تثبيت، بحث صغير يختفي عند النزول ويعود عند الصعود فتأخذ المنتجات الشاشة. 13.18: فاتورة احترافية بلا قص على الجوال، رقم ضريبي بارز، طباعة حرارية 80/58 وA4 وتصدير صورة/نص من قسم الطلبات. 13.17: المندوب يستلم طلبات متعددة مرتبة بالأقدم مع عدّاد ومبلغ تحصيل إجمالي، والمالك يرى عدد ما مع المندوب قبل التعيين. 13.16: طلبات ومناديب توصيل — حالات واضحة بزر الخطوة التالية، تعيين مندوب، شاشة مندوب، تحصيل وتسوية يومية. 13.15: قالب بطاقة ثابت بوضوح متاجر كبرى بهوية اللوجو: صورة 1:1، سعر أكبر من الاسم، أخضر للخصم فقط، شارة واحدة، عدّاد مكان زر الإضافة. إصدار 13.14: علامة AM بلا اسم أيقونة تطبيق ومتصفح ورأس صغير، واللوجو الكامل للفاتورة والبداية. 13.13: لوجو ركن العمارية الحقيقي AM افتراضيًا وهوية أزرق/أحمر/أخضر. 13.12: صفحة إدارة منفصلة admin.html للمالك فقط بنفس كود التطبيق. 13.11: واجهة رئيسية نظيفة وصور أقسام من منتجاتها وفلتر شركات منسدل. 13.10: نافذة في السلة ومشاركة برابط واشترِ الآن. 13.9: صفحة منتج احترافية وسعر شامل الضريبة موضّح. 13.8: لوجو وبيانات شركة ورقم ضريبي وفاتورة شراء وإيميل. 13.7: تصميم منتج أنظف، اسم إنجليزي، روابط أقسام/شركات، ثيمات أزرق/أحمر. 12.2: تحديد متعدد وتفاصيل كاملة في قائمة منتجات الإدارة */
 .aprod{grid-template-columns:26px 64px minmax(0,1fr)}
 .aprod.sel{background:var(--chip);border-radius:14px;margin-inline:-8px;padding-inline:8px}
 .aprod-check{width:22px;height:22px;margin-top:6px;flex:none}
@@ -628,6 +631,13 @@ body.dark .adminpager button{color:#f5c26b}
 .adminpager button:disabled{opacity:.45;cursor:default}
 @media(max-width:759px){.admintopbar .tbtn{padding:0 10px}.admintopbar .tbtn span{display:none}}
 
+/* 13.47 سرعة: تأجيل رسم ما تحت الشاشة + هياكل تحميل */
+.pcard,.catcard{content-visibility:auto;contain-intrinsic-size:auto 340px}
+.catcard{contain-intrinsic-size:auto 150px}
+.skel{pointer-events:none}.skel .tile,.skel .skline{background:linear-gradient(100deg,var(--chip) 40%,var(--line) 50%,var(--chip) 60%);background-size:200% 100%;animation:sk 1.2s infinite}
+.skel .skline{height:14px;border-radius:7px;margin-top:8px}.skel .skline.short{width:55%}
+@keyframes sk{to{background-position:-200% 0}}
+.plistmore{width:100%;margin-top:12px}
 </style>
 </head>
 <body>
@@ -641,7 +651,7 @@ body.dark .adminpager button{color:#f5c26b}
   <div class="dsearch"><input id="deskSearch" readonly placeholder="ابحث عن منتج أو كود أو باركود…" onclick="openSearch()"></div>
   <div class="dnav"><button data-dtab="home" onclick="go('home')">الرئيسية</button><button data-dtab="cats" onclick="go('cats')">الأقسام</button><button data-dtab="favs" onclick="go('favs')">المفضلة</button><button data-dtab="orders" onclick="go('orders')">طلباتي</button><button data-dtab="account" onclick="go('account')">حسابي</button></div>
   <button class="iconbtn" id="themeBtn" aria-label="الوضع الليلي">🌙</button>
-  <span class="verBadge" id="verBadge" title="إصدار التطبيق">13.46</span>
+  <span class="verBadge" id="verBadge" title="إصدار التطبيق">13.47</span>
   <button class="iconbtn" id="cartBtn" onclick="openCart()" aria-label="السلة">🛒<span class="badge" id="cartBadge" style="display:none">0</span></button>
 </div></header>
 <main id="view"></main><footer class="webfoot"><div class="in"><div><b id="footName">ركن العمارية</b><br><span id="footTag">جودة .. تنوع .. أسعار مميزة · كل احتياجاتك الغذائية في مكان واحد</span></div><div>كل شيء داخل الموقع · الدفع عند الاستلام<br><span id="footMode">حبة أو كرتون · عروض تطبق تلقائيًا في السلة</span></div></div></footer><div class="drawerback" id="drawerBack" onclick="closeCartDrawer()"></div><aside class="cartdrawer" id="cartDrawer" aria-label="سلة التسوق"></aside>
@@ -659,7 +669,7 @@ body.dark .adminpager button{color:#f5c26b}
 <script>
 "use strict";
 /* ============================================================
-   خريطة الصيانة (13.46) — مصدر واحد، ثلاث واجهات، بلا نسخ منطق:
+   خريطة الصيانة (13.47) — مصدر واحد، ثلاث واجهات، بلا نسخ منطق:
    - مشترك: الأسعار/الطلب، Supabase/Auth، الطلبات والمناديب (بيانات)،
      المبيعات/التقفيل، الجرد، النسخ الاحتياطي. أي تعديل هنا يصل للثلاثة.
    - متجر (index): الرئيسية/الأقسام/البحث/المنتج/السلة/إتمام الطلب.
@@ -738,7 +748,7 @@ function catRepImage(products,c){const list=(products||[]).filter(p=>p&&p.active
 const DEFAULT_CAT_IMAGES={"صدور دجاج مجمدة":"categories/cat-chicken-breast.jpg","دجاج مبرد":"categories/cat-chilled-chicken.jpg","لحوم":"categories/cat-meat.jpg","لحوم مجمدة":"categories/cat-frozen-meat.jpg","بطاطس":"categories/cat-potato.jpg","أجبان وألبان":"categories/cat-cheese-dairy.jpg","أجبان":"categories/cat-cheese-dairy.jpg","مبردات":"categories/cat-cheese-dairy.jpg","خضار وفواكه مجمدة":"categories/cat-frozen-veg.jpg","خضروات":"categories/cat-frozen-veg.jpg","فواكه":"categories/cat-frozen-veg.jpg","زيوت":"categories/cat-oils.jpg","صلصات ومستلزمات":"categories/cat-sauces.jpg","صوصات":"categories/cat-sauces.jpg","معلبات ومخللات":"categories/cat-pickles.jpg","معلبات":"categories/cat-pickles.jpg","مأكولات بحرية":"categories/cat-seafood.jpg","ربيان":"categories/cat-seafood.jpg","سكر ومواد جافة":"categories/cat-dry-goods.jpg","مواد أساسية":"categories/cat-dry-goods.jpg","دجاج":"categories/cat-frozen-chicken-pieces.jpg","دجاج مجمد":"categories/cat-frozen-chicken.jpg","مصنعات":"categories/cat-processed.jpg","برجر":"categories/cat-burger.jpg","مجمدات":"categories/cat-frozen-mix.jpg","أخرى":"categories/cat-frozen-mix.jpg","مقليات":"categories/cat-potato.jpg","عروض":"categories/cat-offers.jpg"};
 function defaultCatImage(c){return DEFAULT_CAT_IMAGES[c]||"";}
 function catVisual(c){const x=catImage(c);const img=x.image||defaultCatImage(c);
-  return img?'<img class="prodimg" loading="lazy" src="'+esc(img)+'" alt="" onerror="this.remove()">':icon(x.icon||c);}
+  return img?'<img class="prodimg" loading="lazy" decoding="async" src="'+esc(imgSrc(img,400))+'" alt="" onerror="imgFallback(this)">':icon(x.icon||c);}
 const DEFAULT_LOGO="logo-rukn.jpg";
 const DEFAULT_MARK="logo-mark.png";
 function logoSrc(st){return (st&&st.logoUrl)||DEFAULT_LOGO;}
@@ -1825,7 +1835,7 @@ async function sbSaveSettings(){if(!sbConfigured())return true;
     if(saved&&saved.id!=null)b._sbId=saved.id;}
   save();return true;}
 async function sbLoadCatalog(showToast){if(!sbConfigured())return false;
-  sbStatus="loading";render();
+  if(!(S._sbCatalog&&S.products.length)){sbStatus="loading";render();} /* كاش محلي: عرض فوري ثم تحديث بالخلفية */
   const jobs=[["cats","rukn_categories"],["companies","rukn_companies"],
     ["products","rukn_catalog"],["offers","rukn_offers"],
     ["offerItems","rukn_offer_items"],["settings","rukn_settings"],
@@ -2768,7 +2778,7 @@ function makeBackup(state){const data={};
   data.meatPieces=JSON.parse(JSON.stringify(state.meatPieces||[]));
   data.catImages=JSON.parse(JSON.stringify(state.catImages||{}));
   data.closingSettings=JSON.parse(JSON.stringify(state.closingSettings||{}));
-  return {app:"rukn-alamaria",kind:"full-backup",version:"13.46",
+  return {app:"rukn-alamaria",kind:"full-backup",version:"13.47",
     exportedAt:new Date().toISOString(),data};}
 function backupCounts(b){const d=(b&&b.data)||{};const out={};
   BACKUP_SECTIONS.forEach(k=>{out[k]=Array.isArray(d[k])?d[k].length
@@ -2999,7 +3009,11 @@ function vTrader(){const u=currentUser();const isTrader=u&&u.type==="wholesale";
   +'<button class="ghostbtn" onclick="chooseType(\'retail\');go(\'home\')">المتابعة بأسعار التجزئة للأفراد</button></div>';}
 function selPack(p){if(p.sellUnit==="kg")return "kg";if(p.sellUnit==="carton")return "carton";if(p.sellUnit==="piece")return "piece";
   return packSel[p.id]==="carton"?"carton":"piece";}
-function prodVisual(p,cls){return p.image?'<img class="prodimg" src="'+esc(p.image)+'" alt="">':icon(p.iconCat||p.cat);}
+/* 13.47: صور مصغرة إن أمكن (Supabase render) مع رجوع للأصل عند الفشل؛ صور GitHub بلا خدمة تصغير فتبقى كما هي */
+function imgSrc(u,w){u=String(u||"");const m=u.match(/^(https:\/\/[^/]+)\/storage\/v1\/object\/public\/(.+)$/);
+  return m?m[1]+"/storage/v1/render/image/public/"+m[2]+(m[2].includes("?")?"&":"?")+"width="+(w||400)+"&quality=70":u;}
+function imgFallback(el){const o=el.dataset.orig;if(o&&el.src!==o){el.src=o;}else el.remove();}
+function prodVisual(p,eager){return p.image?'<img class="prodimg" src="'+esc(imgSrc(p.image,eager?600:400))+'" data-orig="'+esc(p.image)+'" alt="" decoding="async" loading="'+(eager?"eager":"lazy")+'"'+(eager?' fetchpriority="high"':"")+' onerror="imgFallback(this)">':icon(p.iconCat||p.cat);}
 function offerBadges(p){const os=(S.offers||[]).filter(o=>offerAppliesTo(o,p));
   return os.map(o=>'<span class="offbadge">🔥 '+esc(o.name)+'</span>').join(" ");}
 function priceHTML(p,pack){pack=allowedPack(p,pack||selPack(p));const t=curType();
@@ -3030,13 +3044,13 @@ function meatGuideHTML(p){const g=meatGuide(p);if(!g)return "";
   return '<div class="meatguide"><h3>🥩 تستعمل في إيه؟</h3>'
   +row("أفضل استخدام",g.use)+row("الطراوة والدهن",g.texture)
   +row("الطريقة والوقت",g.method)+row("بديل قريب",g.alt)+'</div>';}
-function pCard(p){const pack=selPack(p),av=availability(p,S);
+function pCard(p,i){const pack=selPack(p),av=availability(p,S);
   const tax=S.settings&&S.settings.taxEnabled&&S.settings.pricesIncludeTax;
   const d=discountInfo(p,pack,curType());
   const badge=!av.canBuy?'<span class="offtag out">'+esc(av.label)+'</span>'
     :d.old?'<span class="offtag disc">خصم '+d.pct+'٪</span>'
     :av.code==="low"?'<span class="offtag low">كمية قليلة</span>':"";
-  return '<div class="pcard"><div class="tile" style="background:#fff" onclick="detail(\''+p.id+'\')">'+prodVisual(p)
+  return '<div class="pcard"><div class="tile" style="background:#fff" onclick="detail(\''+p.id+'\')">'+prodVisual(p,i!=null&&i<8)
   +badge
   +'<button class="favbtn'+(isFav(p.id)?" on":"")+'" aria-label="المفضلة" onclick="event.stopPropagation();toggleFav(\''+p.id+'\')">'+(isFav(p.id)?"♥":"♡")+'</button></div>'
   +'<div class="pname" onclick="detail(\''+p.id+'\')">'+esc(p.name)+'</div>'
@@ -3075,15 +3089,29 @@ function vHome(){let list=filterList(S.products,{cat,company,query,offerId:offer
   +companyBarHTML()
   +activeOffersHTML()+'<div id="plist"></div>'+branchesHTML();
   renderList();}
+/* 13.47: أول شاشة أولًا — 24 كارتًا ثم دفعات 48 عند الاقتراب من الأسفل (أو زر عرض المزيد) */
+let _plistKey="",_plistShown=24,_plistObs=null;
+function skeletonCards(n){return '<div class="grid" aria-hidden="true">'+Array.from({length:n||8},()=>'<div class="pcard skel"><div class="tile"></div><div class="skline"></div><div class="skline short"></div><div class="skline"></div></div>').join("")+'</div>';}
 function renderList(){let list=filterList(S.products,{cat,company,query,offerId:offerFilter});
   const el=$("plist");if(!el)return;
-  el.innerHTML=list.length?'<div class="grid">'+list.map(pCard).join("")+'</div>'
+  if(_plistObs){_plistObs.disconnect();_plistObs=null;}
+  const key=[cat,company,query,offerFilter].join("|");
+  if(key!==_plistKey){_plistKey=key;_plistShown=24;}
+  if(!list.length){el.innerHTML=(sbConfigured()&&!S.products.length&&sbStatus==="loading")
+    ?skeletonCards(8)
     :'<div class="empty"><span class="big">'+(sbConfigured()&&!S.products.length?"📦":"🔎")+'</span>'
     +(sbConfigured()&&!S.products.length
-      ?(sbStatus==="loading"?"جارٍ تحميل المنتجات…"
-        :sbStatus==="error"?"تعذر تحميل المنتجات. تحقق من الإنترنت ثم حدّث الصفحة."
+      ?(sbStatus==="error"?"تعذر تحميل المنتجات. تحقق من الإنترنت ثم حدّث الصفحة."
         :"الكتالوج فارغ حاليًا — لم تُضف منتجات بعد.")
-      :"لا توجد منتجات مطابقة")+'</div>';}
+      :"لا توجد منتجات مطابقة")+'</div>';return;}
+  const shown=Math.min(_plistShown,list.length);
+  el.innerHTML='<div class="grid" id="pgrid">'+list.slice(0,shown).map(pCard).join("")+'</div>'
+    +(list.length>shown?'<div id="plistSentinel"></div><button class="ghostbtn plistmore" onclick="plistMore()">عرض المزيد ('+(list.length-shown)+' باقي)</button>':"");
+  const sen=$("plistSentinel");
+  if(sen&&"IntersectionObserver" in window){
+    _plistObs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))plistMore();},{rootMargin:"600px"});
+    _plistObs.observe(sen);}}
+function plistMore(){_plistShown+=48;renderList();}
 function maxPackFor(p,pack,otherPieces){const left=p.stock-(otherPieces||0);return pack==="kg"?Math.floor(left*2)/2:Math.floor(left/(pack==="carton"?piecesPer(p):1));}
 function otherCartPieces(id,key){return Object.keys(S.cart).filter(k=>k!==key&&parseCartKey(k).id===id)
   .reduce((a,k)=>{const pp=S.products.find(x=>x.id===id);return a+S.cart[k]*(parseCartKey(k).pack==="carton"?piecesPer(pp):1);},0);}
@@ -5379,7 +5407,7 @@ function adminSettings(){const st=S.settings;
   +'<input type="file" accept=".json,application/json" onchange="previewBackup(this)">'
   +'<div id="backupPreview"></div></div>'
   +'<button class="bigbtn" onclick="saveSettings()">حفظ كل الإعدادات</button>'
-  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.46</p>';}
+  +'<p class="note">التغييرات تحفظ وتطبق فورًا على كل الأجهزة. إصدار 13.47</p>';}
 let pendingBackup=null;
 function exportBackup(){const b=makeBackup(S);
   downloadFile("نسخة-ركن-العمارية-"+todayRiyadh()+".json",
@@ -5499,7 +5527,7 @@ function openDeepLinkProduct(){try{const ref=parseProductRef(location.search,loc
   const p=findProductByRef(S.products,ref);if(p)detail(p.id);}catch(e){}}
 function initialStoreView(hash){return "home";}
 function init(){load();$("logoIc").innerHTML='<img src="'+DEFAULT_LOGO+'" alt="لوجو ركن العمارية" onerror="this.outerHTML=LOGO">';$("splashLogo").innerHTML=$("logoIc").innerHTML;
-  setTimeout(hideSplash,1600);
+  setTimeout(hideSplash,(S._sbCatalog&&S.products.length)?250:900);
   $("themeBtn").onclick=()=>{S.theme=S.theme==="dark"?"light":"dark";save();render();};
   $("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
   const h=(location.hash||"").replace("#","");
